@@ -8,13 +8,15 @@ import { ajouter } from './interieurs.js';
 import { S, C, PI, voile, volume, pierreNef, peinteNef } from './nef.js';
 import { charge } from './modeles.js';
 import { entree } from './odeon.js';
+import { escaliers, marche, bas, haut as sdfHaut, hautMurs, galerie, niveau, bloc, ALLEE } from './odeon_escalier.js';
 export const OX=6500;
 const AX=10.2,AM=12.9,ZF=-13,ZC=-8.6,ZB=11.2,ZA=15,ZR=20.5,XF=6.9,XB=7.6,YG=4.5,YP=4.05,YL=7.3,YC=9.6,YA=13.6,RX=5.8,RZ=7.4,CZ=1.5,OU=8.6,OZ=3,OR_=6.4,YS=1.1,OP=5.6,YO=7.8;
 export const AIR=`float vH(vec3 p){ vec2 e=vec2(p.x/5.8,(p.z-1.5)/7.4);float r=length(e); if(r<.93)return 14.3+2.4*sqrt(max(0.,1.-r*r)); float t=clamp((r-1.)/.95,0.,1.);return 13.6-2.9*t*t; }
 bool air(vec3 p){ if(p.y<0.)return false; float x=abs(p.x),z=p.z;
  if(z<-13.)return x<5.6&&z>-18.2&&p.y>1.1&&p.y<7.8;
  if(z<-8.6)return x<6.9+(z+13.)*.75&&p.y<vH(p);
- if(x>12.9||z>20.5)return false; if(p.y<4.05)return true;
+ if(x>12.9||z>20.5)return false; if(z>18.7&&x>8.8&&x<=10.85&&p.y<.17+(x-8.8)*.577)return false;
+ if(z>11.2&&x>10.85)return p.y<7.6&&p.y>(z>18.7?1.38:z<13.6?4.5:1.5+(18.7-z)*.577); if(p.y<4.05)return true;
  bool ou=z<3.?x<8.6:(x*x/73.96+(z-3.)*(z-3.)/40.96)<1.; if(p.y<4.5)return ou;
  if(z<11.2&&x>10.2)return (p.y<7.0||p.y>7.3)&&p.y<9.6+3.*sqrt(max(0.,1.-pow((z-1.3)/9.95,2.)));
  if(z>=15.)return x<7.6&&p.y<9.6+2.9*sqrt(max(0.,1.-x*x/58.));
@@ -65,9 +67,9 @@ export async function buildOdeon(scene){
   sol([E(-AM,ZC),E(AM,ZC),E(AM,ZR),E(-AM,ZR)],0);sol([E(-XF,ZF),E(XF,ZF),E(AX,ZC),E(-AX,ZC)],0);
   const haut=(z,rx,rz)=>rx*Math.sqrt(Math.max(0,1-((z-OZ)/rz)**2)); // demi-largeur de l'ouverture de la galerie
   for(const s of[-1,1]){ const A=[];for(let i=0;i<=16;i++){const t=PI/2*(1-i/16);A.push([s*OU*S(t),OZ+OR_*C(t)]);}
-    const bande=(y,nn,q,col)=>{const f=(P)=>q===im.sol?sol(P,y):quad(q,P.map(p=>[p[0],y,p[1]]),[0,nn,0]);if(col)q.mat(LAY.plaster,col);f([E(s*OU,ZC),E(s*AM,ZC),E(s*AM,OZ),E(s*OU,OZ)]);for(let i=0;i<16;i++){const a=A[i],b=A[i+1];f([E(a[0],a[1]),E(b[0],b[1]),E(s*AM,b[1]),E(s*AM,a[1])]);}f([E(0,A[16][1]),E(s*AM,A[16][1]),E(s*AM,ZR),E(0,ZR)]);};
-    bande(YG,1,im.sol);bande(YP,-1,g,CR); g.mat(LAY.plaster,CR2);for(const z of[-5.4,-1.6,2.2,6,9.8,13.6,17.2])g.box(X(s*(AM-1.95)),YP-.22,z,3.9,.22,.5,0); }
-  const par=[E(-OU,ZC),...[...Array(8)].map((_,i)=>E(-OU,ZC+(OZ-ZC)*(i+1)/9)),...arc(OU,OR_,-PI/2,PI/2,44),...[...Array(8)].map((_,i)=>E(OU,OZ-(OZ-ZC)*(i+1)/9)),E(OU,ZC)];
+    const bande=(y,nn,q,col)=>{const f=(P)=>q===im.sol?sol(P,y):quad(q,P.map(p=>[p[0],y,p[1]]),[0,nn,0]);if(col)q.mat(LAY.plaster,col);f([E(s*OU,ZC),E(s*AM,ZC),E(s*AM,OZ),E(s*OU,OZ)]);for(let i=0;i<16;i++){const a=A[i],b=A[i+1];f([E(a[0],a[1]),E(b[0],b[1]),E(s*AM,b[1]),E(s*AM,a[1])]);}f([E(0,A[16][1]),E(s*AM,A[16][1]),E(s*AM,ZB),E(0,ZB)]);f([E(0,ZB),E(s*10.85,ZB),E(s*10.85,ZR),E(0,ZR)]);};
+    bande(YG,1,im.sol);bande(YP,-1,g,CR); g.mat(LAY.plaster,CR2);for(const z of[-5.4,-1.6,2.2,6,9.8,13.6,17.2]){const w=z>ZB?1.85:3.9;g.box(X(s*(9+w/2)),YP-.22,z,w,.22,.5,0);} }
+  const par=[E(-AX,ZC+.16),E(-OU,ZC+.16),...[...Array(8)].map((_,i)=>E(-OU,ZC+(OZ-ZC)*(i+1)/9)),...arc(OU,OR_,-PI/2,PI/2,44),...[...Array(8)].map((_,i)=>E(OU,OZ-(OZ-ZC)*(i+1)/9)),E(OU,ZC+.16),E(AX,ZC+.16)];
   // parapet de la galerie : bombe, denticules, main courante de laiton
   g.mat(LAY.plaster,BL);balaye(g,par,[[-.28,YP-.14],[.02,YP-.14],[.07,YP-.05],[.10,YP+.05],[.06,YP+.10],[.05,YP+.18],[.14,YG+.02],[.16,YG+.25],[.10,YG+.42],[.16,YG+.46],[.18,YG+.56],[.14,YG+.60],[-.14,YG+.60],[-.14,YG]],1);
   { let L=[0];for(let i=1;i<par.length;i++)L.push(L[i-1]+Math.hypot(par[i][0]-par[i-1][0],par[i][1]-par[i-1][1]));const T=L[L.length-1],en=s=>{let i=1;while(i<L.length-1&&L[i]<s)i++;const t=(s-L[i-1])/(L[i]-L[i-1]),a=par[i-1],b=par[i],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz);return[a[0]+dx*t,a[1]+dz*t,dz/l,-dx/l];};
@@ -82,7 +84,7 @@ export async function buildOdeon(scene){
     for(const [y,h] of[[0,2.5],[YG,2.3]]){obj.mat(LAY.plaster,[.045,.012,.012]);voile(obj,(u,v)=>[X(s*(AX+.45+1.7*u)),y+h*v,ZC+.10+.05*S(u*44)*(1-.4*v)],40,2,{vers:p=>[p[0],p[1],p[2]+9]});obj.mat(LAY.plaster,LT).box(X(s*(AX+1.3)),y+h,ZC+.12,2.0,.05,.06);}
     // galerie : murs du fond et piles
     const w0=E(s*AM,ZC),w1=E(s*AM,ZB);if(s>0)g.mat(LAY.plaster,CR).wall(...w0,...w1,YG,YL-.3);else g.mat(LAY.plaster,CR).wall(...w1,...w0,YG,YL-.3);
-    const p0=E(s*AX,ZB),p1=E(s*XB,ZA);if(s>0)mur(p0,p1,YG,YC+.62);else mur(p1,p0,YG,YC+.62); const q0=E(s*AX,ZB),q1=E(s*AM,ZB);if(s>0)g.wall(...q1,...q0,YG,YC+3);else g.wall(...q0,...q1,YG,YC+3);
+    const p0=E(s*AX,ZB),p1=E(s*XB,ZA);if(s>0)mur(p0,p1,YG,YC+.62);else mur(p1,p0,YG,YC+.62);
     const r0=E(s*XB,ZA),r1=E(s*XB,ZR);if(s>0)g.wall(...r0,...r1,YG,YC+.75);else g.wall(...r1,...r0,YG,YC+.75);
     g.box(X(s*(AX+AM)/2),YL,ZC+.19,AM-AX,YC+.9-YL,.38);g.box(X(s*(AX+AM)/2),YL,ZB-.19,AM-AX,YC+.9-YL,.38);g.box(X(s*(XB-.19)),YG,(ZA+ZR)/2,.38,YC+.9-YG,ZR-ZA);
     // second etage de loges : plancher, trois balcons bombes, panneaux dores
@@ -150,16 +152,23 @@ export async function buildOdeon(scene){
   for(const [n,x,y] of[['muse_a',-3.05,YC+.62],['muse_b',0,YC+.78],['muse_c',3.05,YC+.62]]){const e=n==='muse_b'?1.02:.96;pose('console',OX+x,y,ZF+.02,0,1.05,BZ);pose(n,OX+x,y,ZF+.26,0,e,BZ);}
   pose('texte',OX,YO+1.42,ZF+.03,0,1.0,OR);for(const x of[-2.2,-1.5,-.8,.8,1.5,2.2])pose('rosette',OX+x,YO+1.98,ZF+.02,0,1.05,OR);
   // plafonniers de verre opale sous la galerie
-  for(const s of[-1,1])for(const [x,z] of[[11,-5.4],[11,-1.6],[11,2.2],[11,6],[11,9.8],[3.2,11.8],[7.4,11.8],[11,13.8],[3.2,15.6],[7.4,15.6],[11,17.4],[3.2,18.9],[7.4,18.9]]){LAMPES.push([s*x,3.55,z+(x===11&&z<10?1.9:0),0,0,0,1,2.6]);const zz=z+(x===11&&z<10?1.9:0);obj.mat(LAY.plaster,LT).lathe(X(s*x),zz,[[.01,YP-.16],[.17,YP-.14],[.19,YP-.05],[.19,YP]],20);im.enseigne.mat(0,[1,.88,.68]).lathe(X(s*x),zz,[[.002,YP-.20],[.10,YP-.185],[.165,YP-.14]],20);}
+  for(const s of[-1,1])for(const [x,z] of[[11,-5.4],[11,-1.6],[11,2.2],[11,6],[3.2,11.8],[7.4,11.8],[9.5,10.9],[9.4,13.8],[3.2,15.6],[7.4,15.6],[9.4,17.2],[3.2,18.9],[7.4,18.9]]){LAMPES.push([s*x,3.55,z+(x===11&&z<10?1.9:0),0,0,0,1,2.6]);const zz=z+(x===11&&z<10?1.9:0);obj.mat(LAY.plaster,LT).lathe(X(s*x),zz,[[.01,YP-.16],[.17,YP-.14],[.19,YP-.05],[.19,YP]],20);im.enseigne.mat(0,[1,.88,.68]).lathe(X(s*x),zz,[[.002,YP-.20],[.10,YP-.185],[.165,YP-.14]],20);}
   // ================= fauteuils de velours ocre
-  const sieges=[]; const fauteuil=(x,y,z,yw,w=.52)=>{ const f=loc(x,z,yw),T=(q,a,o0,o1,y0,y1,k=1)=>{const P=[[-a,y0],[a,y0],[a,y1-.10],[a*.72,y1-.02],[0,y1],[-a*.72,y1-.02],[-a,y1-.10]],A=P.map(([u,h])=>f(u,h,o0+(h-y0)*-.18*k)),B=P.map(([u,h])=>f(u,h,o1+(h-y0)*-.18*k)),n=[S(yw),0,C(yw)];q.poly(B,n);q.poly(A,[-n[0],0,-n[2]]);for(let i=0;i<7;i++){const j=(i+1)%7,c=[(P[i][0]+P[j][0])/2,(P[i][1]+P[j][1])/2-(y0+y1)/2];q.poly([A[i],A[j],B[j],B[i]],[C(yw)*c[0],c[1]*3,-S(yw)*c[0]]);}};
-    obj.mat(LAY.plaster,VL);T(obj,w*.46,-.20,-.09,y+.40,y+.98);obj.mat(LAY.wood,NY);T(obj,w*.47,-.235,-.205,y+.30,y+.99);const c=f(0,0,.08);obj.mat(LAY.plaster,VL).box(c[0],y+.34,c[2],w*.90,.13,.46,yw);obj.mat(LAY.wood,NY);for(const s of[-1,1]){const p=f(s*w*.5,0,.02);obj.box(p[0],y,p[2],.05,.60,.44,yw);const q=f(s*w*.5,0,.04);obj.mat(LAY.plaster,VL).box(q[0],y+.60,q[2],.065,.035,.40,yw);obj.mat(LAY.wood,NY);} sieges.push([x-OX,z]); };
+  const sieges=[],assis=[]; const fauteuil=(x,y,z,yw,w=.52)=>{ const f=loc(x,z,yw),T=(q,a,o0,o1,y0,y1,k=1)=>{const P=[[-a,y0],[a,y0],[a,y1-.10],[a*.72,y1-.02],[0,y1],[-a*.72,y1-.02],[-a,y1-.10]],A=P.map(([u,h])=>f(u,h,o0+(h-y0)*-.18*k)),B=P.map(([u,h])=>f(u,h,o1+(h-y0)*-.18*k)),n=[S(yw),0,C(yw)];q.poly(B,n);q.poly(A,[-n[0],0,-n[2]]);for(let i=0;i<7;i++){const j=(i+1)%7,c=[(P[i][0]+P[j][0])/2,(P[i][1]+P[j][1])/2-(y0+y1)/2];q.poly([A[i],A[j],B[j],B[i]],[C(yw)*c[0],c[1]*3,-S(yw)*c[0]]);}};
+    obj.mat(LAY.plaster,VL);T(obj,w*.46,-.20,-.09,y+.40,y+.98);obj.mat(LAY.wood,NY);T(obj,w*.47,-.235,-.205,y+.30,y+.99);const c=f(0,0,.08);obj.mat(LAY.plaster,VL).box(c[0],y+.34,c[2],w*.90,.13,.46,yw);obj.mat(LAY.wood,NY);for(const s of[-1,1]){const p=f(s*w*.5,0,.02);obj.box(p[0],y,p[2],.05,.60,.44,yw);const q=f(s*w*.5,0,.04);obj.mat(LAY.plaster,VL).box(q[0],y+.60,q[2],.065,.035,.40,yw);obj.mat(LAY.wood,NY);} sieges.push([x-OX,z]);assis.push([x+.08*S(yw),z+.08*C(yw),y-.035,yw]); };
   // parterre : trois rangs courbes devant la scene, regardant l'ecran
   for(let r=0;r<3;r++)for(let k=-RANGS[r];k<=RANGS[r];k++){if(Math.abs(k)<2)continue;const q=22+r,t=k*.58/q;fauteuil(X(q*S(t)),0,-29.9+q*C(t),t+PI);}
   // amphitheatre de la galerie
   for(let r=0;r<8;r++){ const y=YG+.02+r*.34,rx=9.9+r*.98,rz=7.75+r*.98,lim=Math.asin(Math.min(.98,(r<3?8.6:7.3)/rx)); const A=arc(rx-.35,rz-.35,-lim,lim,30),B=arc(rx+.63,rz+.63,-lim,lim,30);
     for(let i=0;i<30;i++){im.sol.poly([A[i],A[i+1],B[i+1],B[i]].map(p=>[p[0],y,p[1]]),[0,1,0],[A[i],A[i+1],B[i+1],B[i]].map(p=>[(p[0]-OX)*.28,p[1]*.28]));if(r)im.sol.poly([[A[i][0],y-.34,A[i][1]],[A[i+1][0],y-.34,A[i+1][1]],[A[i+1][0],y,A[i+1][1]],[A[i][0],y,A[i][1]]],[0,0,-1],[[i*.1,0],[i*.1+.1,0],[i*.1+.1,.1],[i*.1,.1]]);}
-    const pas=.60,nb=Math.floor(2*lim*rx*.93/pas);for(let k=0;k<nb;k++){const t=(-lim+(k+.5)*2*lim/nb)*.97;if(Math.abs(Math.abs(t)-lim*.52)<.055||Math.abs(t)<.0)continue;const x=rx*S(t),z=OZ+rz*C(t);if(z>ZR-.5)continue;fauteuil(X(x),y,z+.12,PI+Math.atan2(x/rx/rx,(z-OZ)/rz/rz));} }
+    const pas=.60,nb=Math.floor(2*lim*rx*.93/pas);for(let k=0;k<nb;k++){const t=(-lim+(k+.5)*2*lim/nb)*.97;const x=rx*S(t),z=OZ+rz*C(t);if(Math.abs(Math.abs(x)-ALLEE)<.93)continue;if(z>ZR-.5)continue;fauteuil(X(x),y,z+.12,PI+Math.atan2(x/rx/rx,(z-OZ)/rz/rz));} }
+  { // joues des gradins, demi-marches des allees, promenoir du fond
+    const el=(r,d)=>t=>E((9.9+r*.98+d)*S(t),OZ+(7.75+r*.98+d)*C(t)),li=r=>Math.asin((r<3?8.6:7.3)/(9.9+r*.98));
+    for(let r=0;r<8;r++){const y=YG+.02+r*.34,t=li(r);for(const s of[-1,1]){const a=el(r,-.35)(s*t),b=el(r,.63)(s*t);quad(g.mat(LAY.plaster,CR2),[[a[0],YG,a[1]],[b[0],YG,b[1]],[b[0],y,b[1]],[a[0],y,a[1]]],[s,0,0]);
+        if(r===2){const u=Math.asin(7.3/(9.9+3*.98-.35));for(let i=0;i<4;i++){const p=el(2,.63)(s*(u+(t-u)*i/4)),q=el(2,.63)(s*(u+(t-u)*(i+1)/4));quad(g,[[p[0],YG,p[1]],[q[0],YG,q[1]],[q[0],y,q[1]],[p[0],y,p[1]]],[0,0,1]);}}
+        if(r){const rx=9.9+(r-1)*.98+.47,rz=7.75+(r-1)*.98+.47,k=Math.asin(ALLEE/rx),z=OZ+rz*C(k),yw=Math.atan2(ALLEE/rx/rx,(z-OZ)/rz/rz)*s;obj.mat(LAY.wood,NY).box(X(s*ALLEE),y-.34,z,1.16,.165,.34,yw);obj.mat(LAY.plaster,LT).box(X(s*ALLEE)-S(yw)*.17,y-.34+.15,z-C(yw)*.17,1.16,.02,.02,yw);obj.mat(LAY.plaster,LT).box(X(s*ALLEE)+S(yw)*.155,y-.02,z+C(yw)*.155,1.16,.024,.02,yw);}}}
+    const y=YG+.02+7*.34,rx=9.9+7*.98+.63,rz=7.75+7*.98+.63;for(let i=0;i<24;i++){const a=-7.6+15.2*i/24,b=a+15.2/24,z=u=>OZ+rz*Math.sqrt(1-(u/rx)**2)-.01,P=[[X(a),y,z(a)],[X(b),y,z(b)],[X(b),y,ZR],[X(a),y,ZR]];im.sol.poly(P,[0,1,0],P.map(p=>[(p[0]-OX)*.28,p[2]*.28]));} }
+  im.photo=new Geo(60).mat(0,[1,1,1]);escaliers({g,obj,im,pose,balaye,mur,quad,X,E,oeuf,flammes,LAMPES,CR,CR2,BL,MG,LT,RG,OR,BZ});
   LAMPES.push([0,YC+.6,17.6,0,0,0,1,6],[-5,YG+3.6,13.5,0,0,0,1,1.5],[5,YG+3.6,13.5,0,0,0,1,1.5]);
   // lustre de cristal du fond de la galerie
   { const x=OX,z=17.4,y=YC+.5;obj.mat(LAY.plaster,LT).lathe(x,z,[[.02,y+2.0],[.02,y+.7],[.14,y+.62],[.05,y+.50],[.05,y+.1],[.16,y],[.03,y-.14]],12);for(const [r,h,n] of[[.62,y+.05,12],[.40,y+.38,8]]){obj.mat(LAY.plaster,LT).lathe(x,z,[[r-.02,h-.02],[r+.02,h-.02],[r+.02,h+.02],[r-.02,h+.02],[r-.02,h-.02]],30);for(let i=0;i<n;i++){const t=i*2*PI/n,a=x+C(t)*r,b=z+S(t)*r;im.enseigne.mat(0,[1,.82,.55]).lathe(a,b,[[.008,h+.10],[.018,h+.13],[.002,h+.19]],6);obj.mat(LAY.plaster,[.82,.80,.74]).lathe(a,b,[[.012,h],[.012,h+.10]],6);im.enseigne.mat(0,[.55,.50,.42]).lathe(a,b,[[.001,h-.16],[.018,h-.10],[.001,h-.03]],5);}} }
@@ -179,8 +188,8 @@ export async function buildOdeon(scene){
   const table=(x,z,L,l,yw)=>{const f=loc(X(x),z,yw);bl.push([x,z,L/2+.05,l/2+.05,yw]);bois(f,yw,-L/2,L/2,0,.16,-l/2+.1,l/2-.1);bois(f,yw,-L/2,L/2,.16,.70,-l/2,l/2);const na=Math.floor(L/.235),no=Math.floor(l/.30);for(let i=0;i<na;i++)for(let j=0;j<no;j++){if(R()<.05)continue;const a=-L/2+(i+.5)*L/na,o=-l/2+(j+.5)*l/no,ep=.018+R()*.018,nb=1+((R()*R()*6)|0),h=ep*nb,w=.185,d=.25,c=TC[(R()*TC.length)|0],p=f(a,0,o);for(let b=0;b<nb;b++){obj.mat(LAY.plaster,[.78,.75,.67]).box(p[0],.70+b*ep+.003,p[2],w*.97,ep-.006,d*.97,yw);obj.mat(LAY.plaster,c).box(p[0],.70+b*ep+ep-.004,p[2],w,.004,d,yw);const e=f(a-w/2+.003,0,o);obj.box(e[0],.70+b*ep,e[2],.006,ep,d,yw);}const r=6+((R()*6)|0),k=((R()*16)|0)/16,A=f(a-w/2,.702+h,o+d/2),B=f(a+w/2,.702+h,o+d/2),D=f(a+w/2,.702+h,o-d/2),H=f(a-w/2,.702+h,o-d/2);im.livre.poly([A,B,D,H],[0,1,0],UV(k+.003,k+.0585,r));}};
   ilot(-4.2,3.1,4.6,0);ilot(-3.6,.2,4.8,0);ilot(5.7,1.6,3.6,0);ilot(-6.7,-1.2,3.2,PI/2);ilot(-1.0,7.4,2.6,PI/2);ilot(-3.6,7.4,2.4,PI/2);ilot(3.4,6.7,4.0,0);ilot(6.9,5.6,2.4,1.15);
   table(.75,3.4,2.6,.92,PI/2);table(.95,-.7,2.6,.92,PI/2);table(3.0,1.2,5.4,.86,PI/2-.12);table(-1.6,10.2,3.6,.9,0);
-  for(const s of[-1,1]){const yw=-s*PI/2;mural(s*(AM-.03),-3.5,3.2,yw);mural(s*(AM-.03),.3,3.2,yw);mural(s*(AM-.03),4.1,3.2,yw);mural(s*(AM-.03),7.9,3.2,yw);mural(s*(AM-.03),13.2,4.6,yw);}
-  mural(-6.9,ZR-.03,6.4,PI);mural(6.9,ZR-.03,6.4,PI);for(const s of[-1,1]){ilot(s*6.4,12.4,3.4,0);ilot(s*6.4,15.6,3.4,0);}
+  for(const s of[-1,1]){const yw=-s*PI/2;mural(s*(AM-.03),-3.5,3.2,yw);mural(s*(AM-.03),.3,3.2,yw);mural(s*(AM-.03),4.1,3.2,yw);mural(s*(AM-.03),7.9,3.2,yw);mural(s*10.78,13.35,4.0,yw);}
+  mural(-5.2,ZR-.03,3.6,PI);mural(5.2,ZR-.03,3.6,PI);for(const s of[-1,1]){ilot(s*6.4,12.4,3.4,0);ilot(s*6.4,15.6,3.4,0);}
   // comptoir de caisse en noyer, a droite de l'entree
   { const f=loc(X(3.2),16.6,-PI/2);bl.push([3.2,16.6,1.5,.42,PI/2]);bois(f,-PI/2,-1.45,1.45,0,1.02,-.32,.32,NY);bois(f,-PI/2,-1.52,1.52,1.02,1.07,-.38,.38,NO);for(const a of[-.9,0,.9]){const p=f(a,0,.33);pose(a?'comedie':'tragedie',p[0],.58,p[2],-PI/2,1.5,BZ);}for(const a of[-.5,.6]){bois(f,-PI/2,a-.13,a+.13,1.07,1.09,-.12,.10);bois(f,-PI/2,a-.17,a+.17,1.14,1.38,-.05,-.02);} }
   // livres au pied de la scene
@@ -195,7 +204,7 @@ export async function buildOdeon(scene){
   add(g,pn); { // seuls les objets du rez-de-chaussee portent ombre : la galerie est un plancher plein
     const e=add(obj,pn,1),q=e.geometry,ix=q.index.array,P=q.attributes.position,B=[],H=[];for(let i=0;i<ix.length;i+=3){const a=ix[i],b=ix[i+1],c=ix[i+2];(Math.max(P.getY(a),P.getY(b),P.getY(c))<YP-.3?B:H).push(a,b,c);}
     const h=new THREE.BufferGeometry();for(const k in q.attributes)h.setAttribute(k,q.attributes[k]);h.setIndex(H);h.boundingSphere=q.boundingSphere;h.boundingBox=q.boundingBox;q.setIndex(B);const f=new THREE.Mesh(h,pn);f.receiveShadow=true;f.visible=false;f.updateMatrixWorld(true);f.userData=e.userData;f.onBeforeRender=e.onBeforeRender;scene.add(f);M.push(f); }
-  const ts=moquette();ts.wrapS=ts.wrapT=THREE.RepeatWrapping;add(im.sol,peinteNef(vol,ts,{rough:.95,refl:.02}));add(im.livre,peinteNef(vol,livres(),{rough:.55,refl:.3,lum:.34}));add(im.tapis,peinteNef(vol,tapis(),{rough:.95,refl:.02}));add(im.mots,peinteNef(vol,tm,{rough:.5,refl:.1,lum:.9,key:'mots'}));
+  const ts=moquette();ts.wrapS=ts.wrapT=THREE.RepeatWrapping;add(im.sol,peinteNef(vol,ts,{rough:.95,refl:.02}));add(im.livre,peinteNef(vol,livres(),{rough:.55,refl:.3,lum:.34}));{const i=new THREE.TextureLoader().load('assets/odeon/film.jpg');i.colorSpace=THREE.SRGBColorSpace;i.anisotropy=8;add(im.photo,peinteNef(vol,i,{rough:.35,refl:.3,key:'photo'}));}add(im.tapis,peinteNef(vol,tapis(),{rough:.95,refl:.02}));add(im.mots,peinteNef(vol,tm,{rough:.5,refl:.1,lum:.9,key:'mots'}));
   const mn=add(noir,peinteNef(vol,toile(4,4,(q)=>{q.fillStyle='#fff';q.fillRect(0,0,4,4);}),{rough:.9,refl:.05,key:'noir'}));mn.receiveShadow=true;
   const mL=new THREE.MeshBasicMaterial({vertexColors:true}),mV=new THREE.MeshBasicMaterial({map:vitrail()}),film=new THREE.ShaderMaterial({uniforms:{t:{value:null},k:{value:0},q:{value:0}},vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec2 v;uniform sampler2D t;uniform float k,q;float h(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);}
     vec3 im(float n){ float z=1.06+.10*fract(k)*(mod(n,2.)<.5?1.:-.6);vec2 p=(v-.5)/z+.5;p.x+=.012*sin(k*1.3);vec2 c=vec2(mod(n,3.),1.-floor(n/3.));return texture2D(t,(c+clamp(p,.003,.997))/vec2(3.,2.)).rgb; }
@@ -208,11 +217,14 @@ export async function buildOdeon(scene){
   const esc=(a,z)=>Math.abs(Math.abs(a)-6.3)<.62&&z<-9.4&&z>-12.05,sc=(a,z)=>Math.abs(a)<6.95&&z<-12&&z>-13||Math.abs(a)<OP&&z<=zS(a)&&z>-18.2;
   const pil=[];for(const s of[-1,1])for(const z of[-5.4,-1.6,2.2,6,9.8])pil.push([s*9.1,z,.36,.36,0]); const rg=[];for(let r=0;r<3;r++)for(const s of[-1,1]){const q=22+r,k=(RANGS[r]+2)/2,t=s*k*.58/q;rg.push([q*S(t),-29.9+q*C(t),(RANGS[r]-1)*.29+.05,.36,t]);}
   const plat=(a,z)=>{const d=Math.min(AM-.12-Math.abs(a),ZR-.25-z,z<ZC+.5?Math.max(z-ZC-.18,(6.9+(z+13)*.75-Math.abs(a))*.8-.35):9);return d;};
-  const sdf=(x,z)=>{ const a=x-OX,b=Math.abs(a);if(sc(a,z)||esc(a,z)){ // plateau et escaliers : on ne tombe pas du bord
+  const sol0=(x,z)=>{ const a=x-OX,b=Math.abs(a);if(sc(a,z)||esc(a,z)){ // plateau et escaliers : on ne tombe pas du bord
       let d=9;if(z>-13){d=Math.min(d,7.0-b);if(b<5.6)d=Math.min(d,zS(a)-z+(z<-13?0:0));else d=Math.min(d,Math.abs(b-6.3)<.62?9:-12-z);if(b>OP)d=Math.min(d,Math.max(z+13,OP-b));}else d=Math.min(OP-.3-b,z+16.4);if(esc(a,z))d=Math.max(Math.min(.62-Math.abs(b-6.3)+.18,9),z<-12?d:-9);return d;}
     let d=plat(a,z);if(b<5.7)d=Math.min(d,z-zS(a)-.45);else d=Math.min(d,Math.max(z+12,0)||-.1);if(z<-9.3)d=Math.min(d,Math.max(Math.abs(b-6.3)-.68,0)||9);for(const q of bl)d=Math.min(d,bx(a,z,q));for(const q of pil)d=Math.min(d,bx(a,z,q));for(const q of rg)d=Math.min(d,bx(a,z,q));return d; };
-  const hauteur=(x,z)=>{const a=x-OX;if(esc(a,z)){const i=Math.min(6,Math.max(0,Math.floor((-9.45-z)/.40)+1));return YS*i/6;}return sc(a,z)?YS:0;};
+  // le rez-de-chaussee et la galerie se superposent : W.niveau_ est pose par W.auNiveau pendant qu'on deplace un joueur ; les visiteurs restent en bas
+  const sdf=(x,z)=>{const A=Math.abs(x-OX),n=W.niveau_;return n?sdfHaut(A,z):n===0?bas(sol0(x,z),A,z):Math.min(sol0(x,z),bloc(A,z));};
+  const hauteur=(x,z)=>{const a=x-OX,n=W.niveau_;if(n!==undefined&&n!==null){const h=marche(Math.abs(a),z);if(h!==null)return h;if(n)return galerie(Math.abs(a),z);}if(esc(a,z)){const i=Math.min(6,Math.max(0,Math.floor((-9.45-z)/.40)+1));return YS*i/6;}return sc(a,z)?YS:0;};
   const pt=()=>{for(let i=0;i<80;i++){const a=(R()-.5)*25,z=-8+R()*27;if(I.sdf(OX+a,z)>.5)return[OX+a,z];}return[OX,14];},D=entree;
-  const I=ajouter({nom:'Giunti Odeon',x0:X(-AM),x1:X(AM),z0:-18.2,z1:ZR,y:0,sdf,hauteur,porte:{x:D.p[0],z:D.p[2],n:D.n,yaw:D.yaw,v:'odeon3'},seuil:[OX,ZR-.9],arrivee:[OX,ZR-2.6,PI],visibles:M,haut:16,foule:{n:[10,16,22],pt,bancs:[],yaw:PI,long:0},
-    objets:[{x:OX,z:-9.6,nom:'La scène et l’écran'},{x:OX,z:-7,nom:'« Chi vuol esser lieto, sia » · Laurent de Médicis'},{x:X(-5.5),z:-8.4,nom:'Les Trois Muses · Antonio Maraini, 1922'},{x:OX,z:1.5,nom:'La verrière de la coupole'},{x:X(-8),z:1.3,nom:'Tapisserie de Matilde Festa Piacentini'},{x:X(8),z:1.3,nom:'Tapisserie de Matilde Festa Piacentini'},{x:X(4.6),z:16.6,nom:'La caisse de la librairie'}],
-    lumiere:atm=>{const d=U.uDay.value,L=atm.sun;L.position.set(.12,.97,-.20).normalize();L.color.setRGB(1,.88,.68);L.intensity=.55+.45*d;L.shadow.radius=5;atm.fill.intensity=.07;atm.exposure=.98;atm.scene.fog.density=.0003;}}); W.odeon=I;return I; }
+  const pris=assis.filter((q,i)=>(i*7919)%5===0);
+  const I=W.auNiveau({etage:0},()=>ajouter({nom:'Giunti Odeon',niveau:(x,z,e)=>niveau(Math.abs(x-OX),z,e),murs:(x,z)=>W.niveau_?hautMurs(Math.abs(x-OX),z):sdf(x,z),x0:X(-AM),x1:X(AM),z0:-18.2,z1:ZR,y:0,sdf,hauteur,porte:{x:D.p[0],z:D.p[2],n:D.n,yaw:D.yaw,v:'odeon3'},seuil:[OX,ZR-.9],arrivee:[OX,ZR-2.6,PI],visibles:M,haut:16,foule:{n:[10,16,22],pt,bancs:pris,yaw:PI,long:0},
+    objets:[{x:OX,z:-9.6,nom:'La scène et l’écran'},{x:OX,z:-7,nom:'« Chi vuol esser lieto, sia » · Laurent de Médicis'},{x:X(-5.5),z:-8.4,nom:'Les Trois Muses · Antonio Maraini, 1922'},{x:OX,z:1.5,nom:'La verrière de la coupole'},{x:X(-8),z:1.3,nom:'Tapisserie de Matilde Festa Piacentini'},{x:X(8),z:1.3,nom:'Tapisserie de Matilde Festa Piacentini'},{x:X(4.6),z:16.6,nom:'La caisse de la librairie'},{x:X(-8.6),z:19.6,nom:'L’escalier de la galerie'},{x:X(8.6),z:19.6,nom:'L’escalier de la galerie'},{e:1,x:OX,z:9.9,nom:'Le balcon de la galerie'},{e:1,x:X(-9.4),z:1.3,nom:'Les loges et la tapisserie'},{e:1,x:X(9.4),z:1.3,nom:'Les loges et la tapisserie'},{e:1,x:OX,z:19,nom:'Le promenoir et son lustre'}],
+    lumiere:atm=>{const d=U.uDay.value,L=atm.sun;L.position.set(.12,.97,-.20).normalize();L.color.setRGB(1,.88,.68);L.intensity=.55+.45*d;L.shadow.radius=5;atm.fill.intensity=.07;atm.exposure=.98;atm.scene.fog.density=.0003;}})); W.odeon=I;return I; }

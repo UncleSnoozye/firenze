@@ -16,7 +16,7 @@ export function meubler(scene,W,cafes,Q,donnees){
   const h=(x,z)=>W.height(x,z),ombre=(x,z,a,b,yaw,f=.6)=>W.contacts.push([x,h(x,z)+.022,z,a,b,yaw,f]);
   // passage reserve aux caleches : aucun meuble ni terrasse sur leur itineraire
   const CO=W.couloirsCal?W.couloirsCal():[],cou=(x,z,r=.3)=>{if(W.seuil(x,z,2.2+r,4.2)||W.boutique(x,z))return true;const m=(1.5+r)**2;for(const p of CO)if((p[0]-x)**2+(p[1]-z)**2<m)return true;return false;},st0=W.stamp;W.stamp=(x,z,r)=>{if(!cou(x,z,r*.6))st0(x,z,r);};
-  const met=(t,x,z,yaw,{s=1,c=null,r=0,o=null,y=0}={})=>{ if(t!=='tabernacolo'&&cou(x,z,r?r*.6:.3))return {off:1,x,z,yaw,nul:1}; const q=P.poser(t,x,h(x,z)+y,z,yaw,s,c); if(r)W.stamp(x,z,r); if(o)ombre(x,z,o[0],o[1],yaw,o[2]??.6); return q; };
+  const met=(t,x,z,yaw,{s=1,c=null,r=0,o=null,y=0}={})=>{ if(t!=='tabernacolo'&&(cou(x,z,r?r*.6:.3)||(W.buchettes||[]).some(b=>Math.hypot(b.x+b.nx*.7-x,b.z+b.nz*.7-z)<1.75)))return {off:1,x,z,yaw,nul:1}; const q=P.poser(t,x,h(x,z)+y,z,yaw,s,c); if(r)W.stamp(x,z,r); if(o)ombre(x,z,o[0],o[1],yaw,o[2]??.6); return q; };
   const vers=(x,z)=>{ const g=W.grad(x,z);return Math.atan2(g[0],g[1]); };
   // dos au mur, a la distance voulue
   const adosse=(x,z,d)=>{ for(let i=0;i<6;i++){ const s=W.sdf(x,z),g=W.grad(x,z);x+=g[0]*(d-s);z+=g[1]*(d-s); } return Math.abs(W.sdf(x,z)-d)<.35?[x,z,vers(x,z)]:null; };

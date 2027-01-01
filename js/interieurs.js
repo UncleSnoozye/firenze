@@ -6,8 +6,11 @@ export const INTERIEURS=W.interieurs=[];
 const dans=(I,x,z)=>x>I.x0-1&&x<I.x1+1&&z>I.z0-1&&z<I.z1+1,trouve=(x,z)=>x<900?null:INTERIEURS.find(I=>dans(I,x,z))||null;
 W.interieur=p=>trouve(p.x,p.z);W.inRoom=(x,z)=>!!trouve(x,z);
 W.proxy=p=>{if(p.rue)return{x:p.rue[0],z:p.rue[1],yaw:p.yaw};const I=trouve(p.x,p.z);return I?{x:I.porte.x+I.porte.n[0]*1.2,z:I.porte.z+I.porte.n[1]*1.2,yaw:p.yaw}:p;};
-W.proche=(I,p,r=2.1)=>{let m=null;for(const o of I.objets){const d=Math.hypot(o.x-p.x,o.z-p.z);if(d<r){r=d;m=o;}}return m;};
+W.proche=(I,p,r=2.1)=>{let m=null;for(const o of I.objets){if((o.e||0)!==(p.etage||0))continue;const d=Math.hypot(o.x-p.x,o.z-p.z);if(d<r){r=d;m=o;}}return m;};
 W.placeName=p=>{const I=trouve(p.x,p.z);return I?(W.proche(I,p)?.nom||I.nom):'';};
+// une salle a deux niveaux (I.niveau) : repondre pour le niveau de la personne p pendant f
+W.auNiveau=(p,f)=>{const o=W.niveau_;W.niveau_=p.etage||0;try{return f();}finally{W.niveau_=o;}};
+W.changeNiveau=p=>{const I=p.x<900?null:trouve(p.x,p.z);p.etage=I?.niveau?I.niveau(p.x,p.z,p.etage||0):0;};
 const bord=(I,x,z)=>I.sdf?I.sdf(x,z):Math.min(x-I.x0,I.x1-x,z-I.z0,I.z1-z);let pose=false;
 function installer(){ pose=true;const s0=W.sdf,h0=W.height,o0=W.solid;W.sdf=(x,z)=>{const I=trouve(x,z);if(!I)return s0(x,z);let d=bord(I,x,z);for(const c of I.obstacles){const e=Math.hypot(x-c[0],z-c[1])-c[2];if(e<d)d=e;}return d;};W.height=(x,z)=>{const I=trouve(x,z);return I?I.hauteur?I.hauteur(x,z):I.y:h0(x,z);};W.solid=(x,z)=>{const I=trouve(x,z);return I?(I.murs?I.murs(x,z):bord(I,x,z))<.12:o0(x,z);}; }
 // plan dessine une fois, 12 px par metre
@@ -19,7 +22,7 @@ export function retirer(I){const i=INTERIEURS.indexOf(I);if(i>=0)INTERIEURS.spli
 const f=document.createElement('div');f.style.cssText='position:fixed;inset:0;opacity:0;pointer-events:none;z-index:1';document.body.appendChild(f);let arm=true,ici,P=null;
 const S=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x);},voile=(o,clair)=>{f.style.background=clair?'radial-gradient(circle at 50% 46%,#fffaf0 0,#f6e7cd 45%,#d9c19a 100%)':'radial-gradient(circle at 50% 48%,#050403 0,#070504 55%,#020101 100%)';f.style.opacity=o;};
 W.passage=null;
-W.updateDoor=(p,set,dt=0,oeil=()=>{},jour=1)=>{ if(P)return passe(p,set,dt,oeil,jour); const I=trouve(p.x,p.z);if(I!==ici){ici=I;for(const q of INTERIEURS)for(const m of q.visibles)m.visible=q===I;}
+W.updateDoor=(p,set,dt=0,oeil=()=>{},jour=1)=>{ if(P)return passe(p,set,dt,oeil,jour); const I=trouve(p.x,p.z);if(I!==ici){ici=I;for(const q of INTERIEURS)for(const m of q.visibles)m.visible=q===I;} if(I&&p.etage)return;
   let c=null,b=1e9;for(const q of I?[I]:INTERIEURS){if(q.logis&&!I||q.attente)continue;const a=I?q.seuil:[q.porte.x+q.porte.n[0]*.5,q.porte.z+q.porte.n[1]*.5],d=Math.hypot(p.x-a[0],p.z-a[1]);if(d<b){b=d;c=q;}} if(!I&&b>1.3){const e=W.porteProche?.(p.x,p.z,1.4);if(e){b=e.b;c=e;}} if(b>1.3)arm=true;if(!c||!arm||b>.75)return; { const A=I?[-Math.sin(c.arrivee[2]),-Math.cos(c.arrivee[2])]:[-c.porte.n[0],-c.porte.n[1]],v=Math.hypot(p.vx||0,p.vz||0);if(v<.35||(p.vx*A[0]+p.vz*A[1])/v<.55)return; } // il faut marcher vers la porte, pas la longer
   if(c.creer)c=c.creer();else if(I)W.preparerPorte?.(I); arm=false;P={t:0,c,sort:!!I,v:W.portes?.[c.porte.v]};if(P.v)P.v.but=1;passe(p,set,0,oeil,jour); };
 const vers=(p,x,z,v,yaw)=>{const dx=x-p.x,dz=z-p.z,d=Math.hypot(dx,dz);W.passage=d>.06?{dx:dx/d,dz:dz/d,v:Math.min(v,d*5),yaw}:{dx:0,dz:0,v:0,yaw};return d;};
