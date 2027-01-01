@@ -1,0 +1,42 @@
+SANTA MARIA NOVELLA, INTERIEUR : SOURCES
+
+1. Peintures (Wikimedia Commons ; auteur et licence de chaque image : assets/CREDITS-IMAGES.txt), recadrees et reduites par tools/images_smn.py
+   smn_masaccio : https://commons.wikimedia.org/wiki/File:Masaccio,_Holy_Trinity,_1425-28,_Santa_Maria_Novella,_Florence.jpg
+   smn_giotto : https://commons.wikimedia.org/wiki/File:Giotto._the-crucifix-1290-1300_Florence,_Santa_Maria_Novella.jpg
+   smn_ghirlandaio : https://commons.wikimedia.org/wiki/File:Domenico_Ghirlandaio_-_Chapelle_Tornabuoni,_Visitation.jpg
+   smn_filippino : https://commons.wikimedia.org/wiki/File:Filippino,_smn,_parete_di_fondo.jpg
+   smn_bonaiuto : https://commons.wikimedia.org/wiki/File:Way-of-salvation-church-militant-triumphant-andrea-di-bonaiuto-1365.jpg
+   pv_marciano : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_The_battle_of_Marciano_in_Val_di_Chiana_-_Google_Art_Project.jpg
+   pv_vicopisano : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_Capture_of_Vicopisano_-_Google_Art_Project.jpg
+   pv_giacomini : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_Speech_by_Antonio_Giacomini_for_the_war_against_Pisa_in_the_Sala_dei_Duecento_-_Google_Art_Project.jpg
+   pv_exil : https://commons.wikimedia.org/wiki/File:Cosimo_goes_into_exile_Palazzo_Vecchio.jpg
+   Bordures, polyptyque : atlas de Santa Croce (voir assets/santacroce/SOURCES.txt)
+   REELLES, posees ensuite :
+   enfer2 : https://commons.wikimedia.org/wiki/File:Nardo_di_Cione_-_Hell_-_WGA16439.jpg
+   passion : https://commons.wikimedia.org/wiki/File:Andrea_di_Bonaiuto_schuf_zwischen_1365_und_1367_die_Fresken._02.jpg
+   martyr : https://commons.wikimedia.org/wiki/File:Museo_di_santa_maria_novella,_cappellone_degli_spagnoli,_affreschi_di_andrea_di_bonaiuto_18.JPG
+   t0 : https://commons.wikimedia.org/wiki/File:Domenico_Ghirlandaio_-_Expulsion_of_Joachim_from_the_Temple_-_WGA8827.jpg
+   t1 : https://commons.wikimedia.org/wiki/File:Domenico_Ghirlandaio_-_Birth_of_Mary_-_WGA8830.jpg
+   t2 : https://commons.wikimedia.org/wiki/File:Cappella_Tornabuoni,_Presentation_of_the_Virgin_at_the_Temple_01.jpg
+   t3 : https://commons.wikimedia.org/wiki/File:Domenico_Ghirlandaio_-_Marriage_of_Mary_-_WGA8838.jpg
+   t4 : https://commons.wikimedia.org/wiki/File:Domenico_Ghirlandaio_-_Adoration_of_the_Magi_-_WGA8841.jpg
+   t5 : https://commons.wikimedia.org/wiki/File:Cappella_Tornabuoni,_Slaughter_of_the_Innocents_01.jpg
+   t6 : https://commons.wikimedia.org/wiki/File:Domenico_Ghirlandaio_-_Death_and_Assumption_of_the_Virgin_-_WGA8844.jpg
+   t7 : https://commons.wikimedia.org/wiki/File:Angel_Appearing_to_Zacharias.jpg
+   t9 : https://commons.wikimedia.org/wiki/File:Birth_of_St_John_the_Baptist.jpg
+   t11 : https://commons.wikimedia.org/wiki/File:Domenico_Ghirlandaio_-_Preaching_of_St_John_the_Baptist_-_WGA8864.jpg
+   t12 : https://commons.wikimedia.org/wiki/File:Domenico_Ghirlandaio_-_Baptism_of_Christ_-_WGA8866.jpg
+   t13 : https://commons.wikimedia.org/wiki/File:Domenico_Ghirlandaio_-_Herod's_Banquet_-_WGA8868.jpg
+   paradis : https://commons.wikimedia.org/wiki/File:Nardo_di_Cione_-_Paradise_-_WGA16438.jpg
+   enfer : https://commons.wikimedia.org/wiki/File:Anonymous_after_Nardo_di_Cione_-_Hell,_fresco_in_Cappella_Strozzi.jpg
+   orcagna : https://commons.wikimedia.org/wiki/File:8_Andrea_di_Cione_Orcagna,_Strozzi_Altarpiece._1354-57,_Santa_Maria_Novella,_Florence..jpeg
+   thomas : https://commons.wikimedia.org/wiki/File:Andrea_di_Bonaiuto._Santa_Maria_Novella_1366-7_fresco_0001.jpg
+   philippe : https://commons.wikimedia.org/wiki/File:Filippino_Lippi_-_St_Philip_Driving_the_Dragon_from_the_Temple_of_Hieropolis_-_WGA13146.jpg
+   drusiana : https://commons.wikimedia.org/wiki/File:Filippino_Lippi_-_St_John_the_Evangelist_Resuscitating_Druisana_-_WGA13154.jpg
+   botticelli : https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_Nativité.jpg
+   PROVISOIRE : l'Imposition du nom a Jean-Baptiste et les tableaux d'autel des nefs.
+   Le couronnement de la chapelle Tornabuoni reprend le Festin d'Herode.
+
+2. Sculptures : scans deja presents (assets/statues/SOURCES.txt, assets/santacroce/SOURCES.txt) ; crucifix : musees de Malopolska, CC0
+
+3. Calcules : sol.jpg, lumiere.bin

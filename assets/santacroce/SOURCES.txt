@@ -1,0 +1,43 @@
+SANTA CROCE, INTERIEUR : SOURCES
+
+1. Peintures (Wikimedia Commons ; auteur et licence de chaque image : assets/CREDITS-IMAGES.txt), recadrees et reduites par tools/images_croce.py
+   sc_erode : https://commons.wikimedia.org/wiki/File:Giotto,_Feast_of_Herod,_1315-25,_Capella_Peruzzi,_Santa_Croce,_Florence.jpg
+   sc_stigmates : https://commons.wikimedia.org/wiki/File:Giotto._Stigmatization_of_Saint_Francis._Bardi_Chapel.jpg
+   sc_g43 : https://commons.wikimedia.org/wiki/File:Giotto_di_Bondone_043.jpg
+   sc_g44 : https://commons.wikimedia.org/wiki/File:Giotto_di_Bondone_044.jpg
+   sc_g45 : https://commons.wikimedia.org/wiki/File:Giotto_di_Bondone_045.jpg
+   sc_g48 : https://commons.wikimedia.org/wiki/File:Giotto_di_Bondone_048.jpg
+   sc_g49 : https://commons.wikimedia.org/wiki/File:Giotto_di_Bondone_049.jpg
+   sc_g50 : https://commons.wikimedia.org/wiki/File:Giotto_di_Bondone_050_lighter.jpg
+   sc_gaddi1 : https://commons.wikimedia.org/wiki/File:Agnolo_Gaddi._Retrieval_of_the_Wood_at_the_Probatic_Pool,_and_Fabrication_of_the_Cross._Santa_Croce.jpg
+   sc_gaddi2 : https://commons.wikimedia.org/wiki/File:Agnolo_Gaddi._Adoration_of_the_Queen_of_Sheba._Santa_Croce.jpg
+   sc_cimabue : https://commons.wikimedia.org/wiki/File:Cimabue_025.jpg
+   pv_giacomini : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_Speech_by_Antonio_Giacomini_for_the_war_against_Pisa_in_the_Sala_dei_Duecento_-_Google_Art_Project.jpg
+   smn_ghirlandaio : https://commons.wikimedia.org/wiki/File:Domenico_Ghirlandaio_-_Chapelle_Tornabuoni,_Visitation.jpg
+   smn_bonaiuto : https://commons.wikimedia.org/wiki/File:Way-of-salvation-church-militant-triumphant-andrea-di-bonaiuto-1365.jpg
+   retables.jpg : details de ces oeuvres, PROVISOIRES : ce ne sont pas les vrais tableaux d'autel de Santa Croce.
+
+2. Sculptures (Scan the World, via Zenodo, CC BY-NC-SA 4.0 : usage non commercial), allegees par tools/sculptures_croce.py
+   zamoyska : Zofia Zamoyska (oeuvre reelle de Santa Croce), https://zenodo.org/records/21414672
+   clary : Julie Clary (oeuvre reelle), https://zenodo.org/records/21377061
+   cambray : Cambray-Digny (oeuvre reelle), https://zenodo.org/records/21374968
+   foscolo : Ugo Foscolo, buste, https://zenodo.org/records/20244290
+   gisant : pretre gisant, https://zenodo.org/records/21487604
+   galilee : Galilee, buste, https://zenodo.org/records/21248139
+   michelange : Michel-Ange, buste, https://zenodo.org/records/21172683
+   figures de deuil : Mourner, https://zenodo.org/records/21680079
+   calliope : Calliope, https://zenodo.org/records/21164110
+   figure de deuil : monument du cimetiere Montparnasse, https://zenodo.org/records/21487750
+   servante : Mourning Servant, https://zenodo.org/records/21375495
+   putto : putto aux armoiries, https://zenodo.org/records/21681739
+   putto2 : putto, https://zenodo.org/records/20226742
+   dante (corps) : Seated Metrodorus, https://zenodo.org/records/21679836
+   matrones et sibylle : voir assets/statues/SOURCES.txt
+
+3. Calcules : cotto.jpg, dalles.jpg, bois.jpg, ciel.jpg, lumiere.bin (cuisson js/lumiere.js)
+
+4. Tableaux d'autel de la nef gauche (autels.jpg) : photographies de Sailko, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), Wikimedia Commons ; redressees, recadrees, cierges du premier plan effaces
+   Giovanni Stradano, Ascension : https://commons.wikimedia.org/wiki/File:Giovanni_stradano,_ascensione_01.JPG
+   Santi di Tito, Resurrection : https://commons.wikimedia.org/wiki/File:Santi_di_tito,_resurrezione_01.JPG
+   Giorgio Vasari, Incredulite de saint Thomas : https://commons.wikimedia.org/wiki/File:Vasari,_Incredulità_di_San_Tommaso_01.JPG
+   Giorgio Vasari, Pentecote (partie haute) : https://commons.wikimedia.org/wiki/File:Vasari,_pentecoste_01.JPG

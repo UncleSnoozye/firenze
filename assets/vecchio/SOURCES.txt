@@ -1,0 +1,139 @@
+PALAZZO VECCHIO, INTERIEUR : SOURCES
+
+1. Peintures, plafonds peints, cartes (Wikimedia Commons), recadres et reduits par tools/images_vecchio.py
+   Auteur et licence de chaque image : assets/CREDITS-IMAGES.txt
+   pv_marciano, pv_vicopisano, pv_giacomini, pv_cour, pv_exil, pv_lorenzo : voir assets/smn/SOURCES.txt et Wikimedia Commons (Palazzo Vecchio), domaine public ou CC
+   b_siena : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_The_storming_of_the_fortress_near_Porta_Camollia_in_Siena_-_Google_Art_Project.jpg
+   b_ercole : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_Capture_of_Porto_Ercole_-_Google_Art_Project.jpg
+   b_marciano : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_The_battle_of_Marciano_in_Val_di_Chiana_-_Google_Art_Project.jpg
+   b_vincenzo : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_The_rout_of_the_Pisans_at_Torre_San_Vincenzo_-_Google_Art_Project.jpg
+   b_livorno : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_The_emperor_Massimiliano_lifts_the_siege_from_Livorno_-_Google_Art_Project.jpg
+   b_pise : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_The_storming_of_the_fortress_of_Stampace_in_Pisa_-_Google_Art_Project.jpg
+   zanobi : https://commons.wikimedia.org/wiki/File:Domenico_ghirlandaio,_sala_dei_gigli,_Apoteosi_di_san_Zanobi_tra_i_santi_Eugenio_e_Crescenzione,_1482-84_ca,_01.jpg
+   heros1 : https://commons.wikimedia.org/wiki/File:Domenico_ghirlandaio,_sala_dei_gigli,_eroi_antichi,_cesare,_muzio_scevola_e_furio_camillo,_1482-84_ca,_01.jpg
+   heros2 : https://commons.wikimedia.org/wiki/File:Domenico_ghirlandaio,_sala_dei_gigli,_eroi_antichi,_decio,_scipione_e_cicerone,_1482-84_ca,_01.jpg
+   camille1 : https://commons.wikimedia.org/wiki/File:Francesco_Salviati_-_Scenes_from_the_Life_of_Furius_Camillus_-_WGA20680.jpg
+   camille2 : https://commons.wikimedia.org/wiki/File:Francesco_Salviati_-_Triomphe_de_Camille.jpg
+   camille3 : https://commons.wikimedia.org/wiki/File:Francesco_Salviati_-_The_rout_of_the_Volscii_-_Google_Art_Project.jpg
+   camille4 : https://commons.wikimedia.org/wiki/File:Francesco_Salviati_-_Camillo_punishes_the_treacherous_teacher_from_Falerii_-_Google_Art_Project.jpg
+   volta1 : https://commons.wikimedia.org/wiki/File:Firenze_Palazzo_Vecchio_Esterno_Cortile_Interno_Volta_1.jpg
+   volta2 : https://commons.wikimedia.org/wiki/File:Firenze_Palazzo_Vecchio_Esterno_Cortile_Interno_Volta_2.jpg
+   volta4 : https://commons.wikimedia.org/wiki/File:Firenze_Palazzo_Vecchio_Esterno_Cortile_Interno_Volta_4.jpg
+   stud1 : https://commons.wikimedia.org/wiki/File:Firenze_Palazzo_Vecchio_Interno_Studiolo_di_Francesco_I_Soffitto_1.jpg
+   aut1 : https://commons.wikimedia.org/wiki/File:Cortile_di_michelozzo,_affreschi_con_vedute_citta_dell'austria_01.JPG
+   aut2 : https://commons.wikimedia.org/wiki/File:Cortile_di_michelozzo,_affreschi_con_vedute_citta_dell'austria_02.JPG
+   aut3 : https://commons.wikimedia.org/wiki/File:Cortile_di_michelozzo,_affreschi_con_vedute_citta_dell'austria_03.JPG
+   aut4 : https://commons.wikimedia.org/wiki/File:Cortile_di_michelozzo,_affreschi_con_vedute_citta_dell'austria_04.JPG
+   aut5 : https://commons.wikimedia.org/wiki/File:Cortile_di_michelozzo,_affreschi_con_vedute_citta_dell'austria_05.JPG
+   paix : https://commons.wikimedia.org/wiki/File:Francesco_salviati,_allegoria_della_pace_che_brucia_le_armi.jpg
+   kairos : https://commons.wikimedia.org/wiki/File:Francesco_Salviati_-_Time_as_Occasion_(Kairos)_-_Google_Art_Project_(cropped).jpg
+   lig1 : https://commons.wikimedia.org/wiki/File:Jacopo_ligozzi,_Bonifacio_VIII_riceve_i_dodici_ambasciatori_fiorentini,_1591,_01.jpg
+   lig2 : https://commons.wikimedia.org/wiki/File:Jacopo_ligozzi,_Pio_V_incorona_Cosimo_de'_Medici_Granduca_di_Toscana,_1591,_01.jpg
+   pas1 : https://commons.wikimedia.org/wiki/File:Passignano,_Cosimo_eletto_duca_dal_Senato_fiorentino,_1597-98.jpg
+   pas2 : https://commons.wikimedia.org/wiki/File:Passignano,_Cosimo_I_investito_del_titolo_di_Gran_Maestro_dell'Ordine_di_Santo_Stefano,_1597-98,_01.jpg
+   gig1 : https://commons.wikimedia.org/wiki/File:Firenze_Palazzo_Vecchio_Interno_Sala_dei_Gigli_Soffitto_1.jpg
+   p00 : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_Allegory_of_Fiesole_-_Google_Art_Project.jpg
+   p01 : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_Allegories_of_the_Quarters_of_San_Giovanni_and_Santa_Maria_Novella_-_Google_Art_Project.jpg
+   p02 : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_Allegory_of_Pistoia_-_Google_Art_Project.jpg
+   p03 : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_Allegory_of_Prato_-_Google_Art_Project.jpg
+   p04 : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_Allegory_of_San_Miniato_in_lower_Valdarno_-_Google_Art_Project.jpg
+   p05 : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_Allegory_of_Pescia_-_Google_Art_Project.jpg
+   p06 : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_Defeat_of_Radagasio_below_Fiesole_-_Google_Art_Project.jpg
+   p07 : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_Capture_of_Cascina_-_Google_Art_Project.jpg
+   p08 : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_Foundation_of_Florentia,_a_Roman_settlement_-_Google_Art_Project.jpg
+   p09 : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_Speech_by_Antonio_Giacomini_for_the_war_against_Pisa_in_the_Sala_dei_Duecento_-_Google_Art_Project.jpg
+   p10 : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_Capture_of_Casole_-_Google_Art_Project.jpg
+   p11 : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_Clemente_IV_hands_his_insigna_to_the_captains_of_the_Guelph_Part_-_Google_Art_Project.jpg
+   p12 : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_Capture_of_Vicopisano_-_Google_Art_Project.jpg
+   p13 : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_Triumph_for_the_war_against_Siena_-_Google_Art_Project.jpg
+   p14 : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_Triumph_after_the_victory_on_Pisa_-_Google_Art_Project.jpg
+   p15 : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_Storming_of_Monteriggioni_-_Google_Art_Project.jpg
+   p16 : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_Eugenio_IV_disembarks_at_Leghorn_to_take_refuge_in_Florence_-_Google_Art_Project.jpg
+   p17 : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_Battle_of_Marciano_in_Val_di_Chiana_-_Google_Art_Project.jpg
+   p18 : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_Arnolfo_shows_the_plan_to_enlarge_Florence_-_Google_Art_Project.jpg
+   p19 : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_Rout_of_the_Turks_at_Piombino_-_Google_Art_Project.jpg
+   p20 : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_Sea_battle_between_Florentines_and_Pisans_-_Google_Art_Project.jpg
+   p21 : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_Allegory_of_San_Giovanni_Valdarno_-_Google_Art_Project.jpg
+   p22 : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_Allegory_of_Cortona_and_Montepulciano_-_Google_Art_Project.jpg
+   p23 : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_Allegories_of_the_Quarters_of_Santo_Spirito_and_Santa_Croce_-_Google_Art_Project.jpg
+   p24 : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_Allegory_of_Certaldo_-_Google_Art_Project.jpg
+   p25 : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_Allegory_of_Volterra_-_Google_Art_Project.jpg
+   p26 : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_Allegory_of_Colle_val_d'Elsa_and_San_Gimignano_-_Google_Art_Project.jpg
+   p27 : https://commons.wikimedia.org/wiki/File:Giovan_Battista_Naldini_-_Portraits_of_Vasari's_collaborators_-_Google_Art_Project.jpg
+   p28 : https://commons.wikimedia.org/wiki/File:Giovan_Battista_Naldini_-_Puttoes_with_scroll_and_writing_-_Google_Art_Project.jpg
+   p29 : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_Allegory_of_Arezzo_-_Google_Art_Project.jpg
+   p30 : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_Allegory_of_Borgo_San_Sepolcro_and_Anghiari_-_Google_Art_Project.jpg
+   p31 : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_Allegory_of_Casentino_-_Google_Art_Project.jpg
+   p32 : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_Allegory_of_Chianti_-_Google_Art_Project.jpg
+   p33 : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_Allegory_of_Mugello_-_Google_Art_Project.jpg
+   p34 : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_Apotheosis_of_Cosimo_I_-_Google_Art_Project.jpg
+   p35 : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_Cosimo_studies_the_taking_of_Siena_-_Google_Art_Project.jpg
+   p36 : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_Defeat_of_the_Venetians_in_Casentino_-_Google_Art_Project.jpg
+   p37 : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_Union_of_Florence_and_Fiesole_-_Google_Art_Project.jpg
+   p38 : https://commons.wikimedia.org/wiki/File:Giorgio_Vasari_-_Storming_of_Monastero's_fortress_-_Google_Art_Project.jpg
+   m00 : https://commons.wikimedia.org/wiki/File:Egnazio_Danti_-_Anatolian_peninsula_with_ancient_toponyms_and_Middle_East_-_Google_Art_Project.jpg
+   m01 : https://commons.wikimedia.org/wiki/File:Egnazio_Danti_-_Arabian_penisula_-_Google_Art_Project.jpg
+   m02 : https://commons.wikimedia.org/wiki/File:Egnazio_Danti_-_Bolivia_and_Western_Amazzonia_-_Google_Art_Project.jpg
+   m03 : https://commons.wikimedia.org/wiki/File:Egnazio_Danti_-_Brasil_and_the_Amazon_river_-_Google_Art_Project.jpg
+   m04 : https://commons.wikimedia.org/wiki/File:Egnazio_Danti_-_British_Isles_-_Google_Art_Project.jpg
+   m05 : https://commons.wikimedia.org/wiki/File:Egnazio_Danti_-_California_-_Google_Art_Project.jpg
+   m06 : https://commons.wikimedia.org/wiki/File:Egnazio_Danti_-_Chile_and_Argentina_with_the_strait_of_Magellan_-_Google_Art_Project.jpg
+   m07 : https://commons.wikimedia.org/wiki/File:Egnazio_Danti_-_China_-_Google_Art_Project.jpg
+   m08 : https://commons.wikimedia.org/wiki/File:Egnazio_Danti_-_Eastern_part_of_Pakistan_and_Afghanistan_-_Google_Art_Project.jpg
+   m09 : https://commons.wikimedia.org/wiki/File:Egnazio_Danti_-_Ecuador_and_Peru_-_Google_Art_Project.jpg
+   m10 : https://commons.wikimedia.org/wiki/File:Egnazio_Danti_-_Greenland_-_Google_Art_Project.jpg
+   m11 : https://commons.wikimedia.org/wiki/File:Egnazio_Danti_-_Gulf_of_Mexico,_states_of_Central_America,_Cuba_and_Southern_United_States_-_Google_Art_Project.jpg
+   m12 : https://commons.wikimedia.org/wiki/File:Egnazio_Danti_-_Haiti,_Dominican_Republic,_Puerto_Rico_and_French_West_Indies_-_Google_Art_Project.jpg
+   m13 : https://commons.wikimedia.org/wiki/File:Egnazio_Danti_-_Iceland_-_Google_Art_Project.jpg
+   m14 : https://commons.wikimedia.org/wiki/File:Egnazio_Danti_-_Indian_subcontinent_and_island_of_Sri_Lanka_-_Google_Art_Project.jpg
+   m15 : https://commons.wikimedia.org/wiki/File:Egnazio_Danti_-_Indochinese_Peninsula_and_major_islands_of_Indonesia_-_Google_Art_Project.jpg
+   m16 : https://commons.wikimedia.org/wiki/File:Egnazio_Danti_-_Iran_-_Google_Art_Project.jpg
+   m17 : https://commons.wikimedia.org/wiki/File:Egnazio_Danti_-_Latvia_and_Lithuania_-_Google_Art_Project.jpg
+   m18 : https://commons.wikimedia.org/wiki/File:Egnazio_Danti_-_Madagascar_-_Google_Art_Project.jpg
+   m19 : https://commons.wikimedia.org/wiki/File:Egnazio_Danti_-_Mexico_-_Google_Art_Project.jpg
+   m20 : https://commons.wikimedia.org/wiki/File:Egnazio_Danti_-_Middle_east-_Georgia,_Armenia,_Iraq,_Western_Iran_-_Google_Art_Project.jpg
+   m21 : https://commons.wikimedia.org/wiki/File:Egnazio_Danti_-_Molucca_islands_and_part_of_the_Philippines_-_Google_Art_Project.jpg
+   m22 : https://commons.wikimedia.org/wiki/File:Egnazio_Danti_-_North-western_India_-_Google_Art_Project.jpg
+   m23 : https://commons.wikimedia.org/wiki/File:Egnazio_Danti_-_Russia_-_Google_Art_Project.jpg
+   m24 : https://commons.wikimedia.org/wiki/File:Egnazio_Danti_-_Shore_of_China_and_Japan_-_Google_Art_Project.jpg
+   m25 : https://commons.wikimedia.org/wiki/File:Egnazio_Danti_-_South_Africa,_Mozambique_and_part_of_Madagascar_-_Google_Art_Project.jpg
+   m26 : https://commons.wikimedia.org/wiki/File:Egnazio_Danti_-_The_Anatolian_peninsula_with_modern_place_names_-_Google_Art_Project.jpg
+   m27 : https://commons.wikimedia.org/wiki/File:Egnazio_Danti_-_The_Scandinavian_peninsula_-_Google_Art_Project.jpg
+   m28 : https://commons.wikimedia.org/wiki/File:Egnazio_Danti_-_Tibet,_Nepal_and_Northern_Hindustan_-_Google_Art_Project.jpg
+   m29 : https://commons.wikimedia.org/wiki/File:Egnazio_Danti_-_Western_Pakistan_and_Afghanistan_-_Google_Art_Project.jpg
+   s00 : https://commons.wikimedia.org/wiki/File:Alessandro_allori,_pescatori_di_perle,_studiolo.jpg
+   s01 : https://commons.wikimedia.org/wiki/File:Alessandro_di_Vincencio_Fei_El_taller_del_orfebre_Studiolo.jpg
+   s02 : https://commons.wikimedia.org/wiki/File:Andrea_di_Mariotto_del_Minga_Deucalión_y_Pirra_Studiolo.jpg
+   s03 : https://commons.wikimedia.org/wiki/File:Poseidon_and_his_Chariot.jpg
+   s04 : https://commons.wikimedia.org/wiki/File:Danae_Bartolomeo_di_Mariano_Traballesi_Studiolo.jpg
+   s05 : https://commons.wikimedia.org/wiki/File:Francesco_Brina,_Neptuno_y_Anfitrite_Studiolo.jpg
+   s06 : https://commons.wikimedia.org/wiki/File:Francesco_del_Coscia_Juno_toma_el_ceñidor_de_Venus_Studiolo.jpg
+   s07 : https://commons.wikimedia.org/wiki/File:Francesco_Morandini_Fundición_del_bronce_Studiolo.jpg
+   s08 : https://commons.wikimedia.org/wiki/File:Giovanni_Battista_Naldini_001.jpg
+   s09 : https://commons.wikimedia.org/wiki/File:Giovanni_Stradano_Ulises,_Mercurio_y_Circe_Studiolo.jpg
+   s10 : https://commons.wikimedia.org/wiki/File:Girolamo_Macchietti_002.jpg
+   s11 : https://commons.wikimedia.org/wiki/File:Il_laboratorio_dell'alchimista,_Giovanni_Stradano,_studiolo_di_Francesco_I.jpg
+   s12 : https://commons.wikimedia.org/wiki/File:Jacopo_Coppi_Invención_de_la_polvora_en_1313_Studiolo.jpg
+   s13 : https://commons.wikimedia.org/wiki/File:Jacopo_Coppi_La_familia_de_Darío_ante_Alejandro_Magno_Studiolo.jpg
+   s14 : https://commons.wikimedia.org/wiki/File:Lorenzo_dello_Sciorina_Hercules_mata_al_dragón_de_las_Hespérides_Studiolo.jpg
+   s15 : https://commons.wikimedia.org/wiki/File:Mirabello_Cavalori_001.jpg
+   s16 : https://commons.wikimedia.org/wiki/File:Mirabello_Cavalori_002.jpg
+   s17 : https://commons.wikimedia.org/wiki/File:Niccolo_Betti_Saqueo_de_una_ciudad_Studiolo.jpg
+   s18 : https://commons.wikimedia.org/wiki/File:Alexander_Giving_Campaspe_to_Apelles_-_Francesco_Morandini_il_Poppi,_1571.jpg
+   s19 : https://commons.wikimedia.org/wiki/File:Santi_di_Tito_001.jpg
+   s20 : https://commons.wikimedia.org/wiki/File:Santi_di_Tito_El_paso_del_Mar_rojo_Studiolo.jpg
+   s21 : https://commons.wikimedia.org/wiki/File:Santi_di_tito,_sorelle_di_fetone.jpg
+   s22 : https://commons.wikimedia.org/wiki/File:Sebastiano_Marsili_Atalanta_e_Hipomenes_Studiolo.jpg
+   s23 : https://commons.wikimedia.org/wiki/File:Studiolo,_pitture_09_maso_da_san_friano,_caduta_di_IcaroFXD.jpg
+   faenza : https://commons.wikimedia.org/wiki/File:Marco_da_faenza_e_altri,_ornati_del_soffitto_del_salone_dei_cinquecento,_1563-65,_01.jpg
+
+2. Sculptures : scans Scan the World deposes sur Zenodo, CC BY-NC-SA 4.0, alleges par tools/sculptures_vecchio.py
+   antee 21245087 ; centaure 21680780 ; lichas 21689207 ; deianire 21162728 ; sanglier 21165157 ; putto_poisson 21692401 ; cosme 21648627 (https://zenodo.org/records/<numero>)
+   Autres statues : assets/statues/SOURCES.txt, assets/santacroce/SOURCES.txt
+   Les antiques et portraits des niches du Salone sont des statues ressemblantes, pas les originaux. Le Genie de la Victoire de Michel-Ange manque : aucun scan libre trouve.
+
+3. Calcules : lys.jpg, hexagones.jpg, studiolo.jpg (compartiments), globe (dans cartes.jpg), lumiere.bin
+   Ornements (colonnes de la cour, chapiteaux, cadres, portes de marbre) : modelises pour le jeu dans Blender, tools/ornements_vecchio.py
+   Studiolo : s03 (tirage orange) et s12 (couleurs inversees) ne sont pas employes ; a leur place, s05 en miroir et un detail de s11
+
+Batiment : proportions d'apres photographies regardees en ligne, jamais integrees. Plan simplifie : les etages sont poses cote a cote et les escaliers raccourcis.

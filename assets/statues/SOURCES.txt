@@ -1,0 +1,286 @@
+STATUES : SOURCES ET LICENCES
+
+Les fichiers de ce dossier sont tires de scans 3D publics, simplifies, retailles et parfois recomposes (corps d'un scan, tete d'un autre).
+
+ATTENTION : la plupart sont sous licence Creative Commons CC BY-NC-SA 4.0 :
+  - citer l'auteur (Scan the World) et ce fichier ;
+  - PAS d'usage commercial ;
+  - partager les modeles modifies sous la meme licence.
+Pour vendre le jeu, il faudrait remplacer ces statues ou obtenir l'accord des auteurs.
+https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr
+
+Bacchus at The Boboli Gardens, Italy - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21161567
+  corps : autunno
+
+Marcus Aurelius in Warandepark, Brussels - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21162430
+  tete : geremia, u_bandenere, quattro, cosimo
+
+Prophet Isaiah - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21164467
+  corps : mose
+
+Cuirassed Statue of Marcus Aurelius - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21164654
+  corps : u_ferrucci, u_bandenere, u_farinata
+  buste : cosimo
+
+Saint James - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21166598
+  corps : jacopo
+
+Sophocles, type 3 - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21167109
+  tete : u_accorso, quattro
+
+William Shakespeare at Leicester Square, London - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21171280
+  corps : u_lorenzo, u_machiavelli, u_micheli
+
+St. George at The Kiev Museum of Western and Oriental Art, Ukraine - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21171328
+  oeuvre exacte : giorgio
+
+Flora or Spring - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21171463
+  corps : nymphe
+
+Sculpture of an Angel - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21172286
+  corps : bap_est
+
+Portrait of Michelangelo - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21172683
+  tete : u_michelangelo
+
+Saint John the Baptist - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21173678
+  corps : bap_est
+
+Apostle Paul - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21173795
+  corps : giovanniev, u_leonardo, bap_nord
+
+St. John the Evangelist - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21215645
+  corps : marco, bap_nord
+
+Muse Polyhymnia - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21215735
+  corps : sibilla
+
+The Abduction of Polyxena - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21215813
+  oeuvre exacte : polyxene
+
+Portrait of Titian - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21243197
+  corps : cellini
+  tete : u_cesalpino
+
+Saint Paul at The Palazzo Braschi, Rome - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21243242
+  corps : paolo, bap_est
+
+Saint Luke the Evangelist - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21243257
+  corps : matteo, luca, geremia, u_orcagna, u_giotto, u_mascagni, quattro, dante
+  tete : filippo, u_guicciardini, u_ferrucci, quattro
+
+Greek Philosopher - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21243329
+  tete : andrea, u_pisano
+
+Roman Marble Draped Woman - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21243337
+  corps : thusnelda, estate
+  tete : terme_f, dovizia
+
+A Roman Limestone Eagle - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21243598
+  corps : dante
+
+Draped woman - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21248134
+  corps : matrone2, bap_sud
+
+Galileo Galilei at the Borghese Gardens, Italy - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21248139
+  tete : u_galileo
+
+Poet or philosopher - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21248658
+  tete : matteo
+
+Portrait of Piero de' Medici - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21352788
+  tete : abacuc, u_machiavelli, u_mascagni
+
+The Abduction of the Sabine Women in Florence, Italy - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21352839
+  oeuvre exacte : sabines
+
+Rembrandt at The Louvre, Paris - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21354039
+  tete : u_orcagna, u_donatello, u_vespucci
+
+St. John the Baptist - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21354163
+  corps : battista
+
+Sophocles, Farnese type - Scan-the-World - CC-BY-SA-4.0
+  https://zenodo.org/records/21354678
+  tete : roi, quattro, terme_h
+
+Bust of Thusnelda - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21411107
+  tete : thusnelda
+
+Portrait of a Scholar - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21412632
+  tete : u_cosimo, u_boccaccio
+
+Menelaus holding the body of Patroclus - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21414766
+  oeuvre exacte : menelas
+
+Virgin Enthroned - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21414851
+  corps : rosa, madonna
+
+Ein heiliger Bischof (A Bishop Saint) - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21414853
+  corps : eveque, u_antonino
+
+Evangelist - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21487836
+  corps : apostolo, tommaso
+
+Paul the Apostle (Saint Paul) - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21487985
+  corps : stefano, pietro, abdia, andrea, u_cosimo, u_donatello, u_alberti, u_petrarca, u_cesalpino, quattro, tommaso
+
+Peter Paul Rubens in Antwerp, Belgium - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21647565
+  corps : u_michelangelo, u_guicciardini, u_vespucci, u_capponi, u_cellini
+
+Perseus and Medusa - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21647974
+  tete : stefano, u_lorenzo, tommaso, perseus
+
+Dante at the Palais des Beaux-Arts de Lille, Paris - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21648264
+  tete : dante
+
+John The Batpist in Florence, Italy - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21648455
+  corps : bap_nord
+
+Hercules in Brussels, Belgium - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21648832
+  corps : hercules
+
+Allegory of Spring - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21670552
+  tete : estate
+
+Leonardo Fibonacci - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21671015
+  tete : u_giotto, u_petrarca
+
+Marzocco - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21671553
+  oeuvre exacte : marzocco
+
+Pope Clement V (II) - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21678043
+  corps : pape
+
+The so-called Pomona or Flor Minor - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21678155
+  corps : primavera
+
+Lion in Florence, Italy - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21679120
+  oeuvre exacte : lion
+
+Toga Statue - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21679632
+  corps : filippo, abacuc, roi, u_pisano, u_boccaccio, u_galileo, u_redi, u_accorso, quattro
+  tete : abdia, u_alberti
+
+Waiting monk Ambrosius - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21679727
+  corps : u_guido
+
+Tsar riding a horse - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21679851
+  cheval : cosimo
+  corps : cheval_marin
+
+Statue of Poseidon with Delphin - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21680723
+  corps : neptune, bap_sud
+
+Hercules and the Centaur - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21680780
+  oeuvre exacte : nessus
+
+Medici Lion - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21680804
+  oeuvre exacte : lion2
+
+Bust of Raphael at The Louvre, Paris - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21689228
+  tete : u_capponi, u_micheli, u_redi
+
+Dante at The Petit Palais, Paris - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21689462
+  corps : u_dante
+
+Kneeling Man - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21690472
+  corps : hercules, judith, bap_sud
+
+Saint Elegius - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21692254
+  oeuvre exacte : eligio
+
+Roman Matron at The Boboli Gardens, Italy - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21692633
+  corps : matrone1, judith
+
+Neptune at The Louvre, Paris - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21692745
+  corps : dieu_marin
+
+Winter - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21693046
+  corps : inverno
+
+David (Michelangelo) - Wikimedia Commons - CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:David_(Michelangelo).stl
+  oeuvre exacte : david
+
+Seated wild Boar (moulage de la Fontana del Porcellino, Royal Cast Collection, Copenhague) - Geoffrey Marchal - CC-BY-4.0
+  https://zenodo.org/records/10234272 (source : Objaverse 1.0 / Sketchfab)
+  oeuvre exacte : porcellino
+
+White Horse at The Mall, London - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21164550
+  chevaux du manege (assets/cheval_manege*.bin), pose et harnachement ajoutes
+
+"Crucified Christ" from St. Jadwiga's hospital - WirtualneMuzeaMalopolski - CC0 1.0
+  https://zenodo.org/records/21567941
+  crucifix du maitre-autel du Duomo (assets/duomo/christ.bin, christ_*.jpg)
+
+Het Zinneke - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21290308
+  chien a poil long (assets/chien_poil.bin), redresse, queue et yeux ajoutes
+
+The Hound at the Middelheim Museum - Scan-the-World - CC-BY-NC-SA-4.0
+  https://zenodo.org/records/21527760
+  chien a poil ras (assets/chien_lisse.bin), proportions modifiees
+
+Chats (assets/chat.bin, assets/chat_assis.bin) : modeles originaux, calcules par tools/chat_modele.py
