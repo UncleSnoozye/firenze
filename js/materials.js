@@ -1,7 +1,7 @@
 import { src, file, PETIT } from './appareil.js';
 import * as THREE from 'three';
 // ---- uniformes partages par tous les materiaux
-export const U = { uTime:{value:0}, uNight:{value:0}, uLamp:{value:null}, uLB:{value:new THREE.Vector4(0,0,1,1)}, uWind:{value:1}, uSky:{value:null}, uDist:{value:null}, uN:{value:null}, uDay:{value:1}, uLg:{value:Array.from({length:12},()=>new THREE.Vector4())}, uLr:{value:Array.from({length:12},()=>new THREE.Vector4())} };
+export const U = { uTime:{value:0}, uTrou:{value:new THREE.Vector4()}, uNight:{value:0}, uLamp:{value:null}, uLB:{value:new THREE.Vector4(0,0,1,1)}, uWind:{value:1}, uSky:{value:null}, uDist:{value:null}, uN:{value:null}, uDay:{value:1}, uLg:{value:Array.from({length:12},()=>new THREE.Vector4())}, uLr:{value:Array.from({length:12},()=>new THREE.Vector4())} };
 // 0-16 : couches de texture ; 7,8,17,18 : matieres calculees (voir TL)
 export const LAY = { plaster:0, ashlar:1, rustic:2, oldstone:3, marble:4, duomo:5, frieze:6, bands:7, paving:8, asphalt:9, grass:10, roof:11, bark:12, wood:13, carved:14, brick:15, stain:16, bronze:17, slabs:18 };
 const SCALE = [2.6,1.25,2.3,2.3,2.6,6.6,.9,2.6,1.25,4,3,2.4,1.6,2,1,2.1,3.1];
@@ -107,8 +107,8 @@ void surf(int ly,vec2 uv,vec3 tint,float seed,float hY,float wall,float top,out 
 export function cityMaterial(arr){
   return lit(new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,metalness:0}),{key:'city',uni:arr,
     v:'attribute vec2 aUv;attribute vec4 aL;varying vec2 vU;varying vec4 vL;varying vec3 vNw;\n', vm:'vU=aUv;vL=aL;vNw=normal;',
-    f:ARR+'varying vec2 vU;varying vec4 vL;varying vec3 vNw;\n',
-    map:`int ly=int((vW.y<vL.z?vL.y:vL.x)+.5); float wall=step(abs(vNw.y),.35); vec3 al; vec2 nn; float rg,sao,mt; surf(ly,vU,diffuseColor.rgb,fract(vL.w*.37+vL.y*.13),vW.y,wall,vL.w,al,nn,rg,sao,mt);
+    f:ARR+'uniform vec4 uTrou;varying vec2 vU;varying vec4 vL;varying vec3 vNw;\n',
+    map:`if(uTrou.w>0.&&vW.y>.16&&vW.y<2.2){ vec2 q_=vW.xz-uTrou.xy; float c_=cos(uTrou.z),s_=sin(uTrou.z),b_=q_.x*s_+q_.y*c_; if(abs(q_.x*c_-q_.y*s_)<.865&&b_<.6&&b_>-1.1) discard; } int ly=int((vW.y<vL.z?vL.y:vL.x)+.5); float wall=step(abs(vNw.y),.35); vec3 al; vec2 nn; float rg,sao,mt; surf(ly,vU,diffuseColor.rgb,fract(vL.w*.37+vL.y*.13),vW.y,wall,vL.w,al,nn,rg,sao,mt);
       if(ly!=11&&vNw.y>.6){ vec4 q=texture2D(uN,vW.xz*.31); al*=.62+.55*q.r; if(vW.y<2.6&&vW.x<900.){ float ds=texture2D(uDist,(vec2(vW.x,-vW.z)-uLB.xy)*uLB.zw).r*4.; float e=exp(-ds*3.2); al*=mix(vec3(1.),vec3(.52,.48,.42),e*.8); sao*=1.-.45*e; } } diffuseColor.rgb=al;`,
     rough:`float roughnessFactor=rg;`, metal:'float metalnessFactor=mt;', ao:'sao',
     nor:`{ vec3 N=normalize(vNw); vec3 T=abs(N.y)>.98?vec3(1.,0.,0.):normalize(cross(vec3(0.,1.,0.),N)); vec3 Bt=cross(N,T); normal=normalize(mat3(viewMatrix)*(T*nn.x+Bt*nn.y+N)); }` });

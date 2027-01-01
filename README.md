@@ -5,6 +5,7 @@ Une balade en 3D dans le centre de Florence, à pied, en calèche, en vespa ou p
 ![Menu du jeu](docs/apercu.jpg)
 
 - Le centre historique d'après le plan réel d'OpenStreetMap : rues, places, quais de l'Arno, collines.
+- Quatre photomatons argentiques Fotoautomatica : on s'installe, on choisit ses poses, et la bande de quatre photos tombe dans la fente.
 - Des intérieurs à visiter : le Duomo, le Baptistère, Santa Croce, Santa Maria Novella, le Palazzo Vecchio, le Giunti Odeon, des boutiques, et les maisons et appartements avec leurs habitants.
 - Une ville vivante : passants, terrasses, marché, manège, calèches, taxis, pigeons, chiens et chats, heure réglable du matin à la nuit.
 - Une promenade à deux, entre deux PC de la même maison (version installée).
@@ -50,6 +51,7 @@ Ce projet assemble des éléments aux licences différentes. **Le jeu complet ne
 | Statues, chevaux, chiens | Scan the World et autres, liste dans `assets/statues/SOURCES.txt` | CC BY-NC-SA 4.0 pour la plupart |
 | Sculptures des intérieurs | listes dans `assets/santacroce`, `assets/smn` et `assets/vecchio` (`SOURCES.txt`) | selon le fichier, souvent CC BY-NC-SA 4.0 |
 | Peintures et fresques | Wikimedia Commons, liste dans `assets/CREDITS-IMAGES.txt` | domaine public, CC BY, CC BY-SA |
+| Ange des photomatons (Raphaël) | Wikimedia Commons | domaine public |
 | Crucifix du Duomo | musées de Małopolska | CC0 |
 | Textures | [Poly Haven](https://polyhaven.com/) | CC0 |
 | Personnages | [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox), © 2020 Microsoft | MIT, voir `assets/people/LICENCE-ROCKETBOX.txt` |
