@@ -2,6 +2,7 @@
 // Les lointains sont rapproches (rayon affiche < 4,9 km) mais gardent leur angle vrai vu de la ville.
 import * as THREE from 'three';
 import { U } from './materials.js';
+import { PETIT } from './appareil.js';
 import { W } from './world.js';
 const ss=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x);};
 const hs=(i,j)=>{let h=Math.imul(i,374761393)+Math.imul(j,668265263);h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296;};
@@ -27,7 +28,7 @@ const RELIEF=[
 function altitude(e,n){ let h=0,m=0; for(const [L,w] of RELIEF){ let b=0; for(let i=0;i<L.length-1;i++){ const [ax,ay,ah]=L[i],[bx,by,bh]=L[i+1],dx=bx-ax,dy=by-ay,t=Math.max(0,Math.min(1,((e-ax)*dx+(n-ay)*dy)/(dx*dx+dy*dy))),d=Math.hypot(e-ax-dx*t,n-ay-dy*t)/w; if(d<2.6)b=Math.max(b,(ah+(bh-ah)*t-48)*Math.exp(-d*d*1.25)); } h=Math.max(h,b)+Math.min(h,b)*.28; m=Math.max(m,b); }
   if(h<1)return 48; const k=Math.min(1,h/70),R=cretes(e*.55+3,n*.55-8,5),r=cretes(e*2.1+31,n*2.1+17,4); return 48+h*(.60+.62*R)*(1-.10*k)+k*(26*(r-.35)+7*(fbm(e*9,n*9,3)-.45))*Math.min(1.7,.5+h/330); }
 const VRAI=r=>r<1800?r:1800*Math.exp((r-1800)/1100);
-export function hills(scene){ const [X0,X1,Y0,Y1]=[-860,850,-900,1020],[x0,x1,y0,y1]=W.bounds,bord=(x,y)=>Math.hypot(Math.max(x0-x,0,x-x1),Math.max(y0-y,0,y-y1)), /* le sol dessine va jusqu'a X0..Y1, la zone ou l'on marche s'arrete a W.bounds */ NA=1440,NR=112,R0=870,R1=4880;
+export function hills(scene){ const [X0,X1,Y0,Y1]=[-860,850,-900,1020],[x0,x1,y0,y1]=W.bounds,bord=(x,y)=>Math.hypot(Math.max(x0-x,0,x-x1),Math.max(y0-y,0,y-y1)), /* le sol dessine va jusqu'a X0..Y1, la zone ou l'on marche s'arrete a W.bounds */ NA=PETIT?720:1440,NR=PETIT?72:112,R0=870,R1=4880;
   // l'Arno prolonge hors du plan : sorties est et ouest
   const bp=W.map.banks.flat(),moy=(f)=>{const q=bp.filter(f);return q.length?[q.reduce((s,p)=>s+p[0],0)/q.length,q.reduce((s,p)=>s+p[1],0)/q.length]:null;}; const ex=Math.max(...bp.map(p=>p[0])),wx=Math.min(...bp.map(p=>p[0]));const E=moy(p=>p[0]>ex-30),O=moy(p=>p[0]<wx+30); const arno=[E&&[E,[E[0]+500,E[1]-130],[E[0]+1500,E[1]-60],[E[0]+3200,E[1]-500],[E[0]+7000,E[1]+300]],O&&[O,[O[0]-420,O[1]+260],[O[0]-1500,O[1]+900],[O[0]-3300,O[1]+1250],[O[0]-8000,O[1]+700]]].filter(Boolean);
   // entre le bord de la ville et la sortie du plan d'eau : axe et demi-largeur releves sur le plan d'eau lui-meme

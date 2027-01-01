@@ -6,7 +6,7 @@ import { crowd, CL, newAgent, setClip, advance, souple, semer } from './people.j
 import { troupe, dissoudre, rejoue } from './partage.js';
 const S=Math.sin,C=Math.cos,PI=Math.PI,TAU=PI*2,R=Math.random,pick=a=>a[(R()*a.length)|0],ang=d=>((d+PI*3)%TAU+TAU)%TAU-PI;
 const HOMMES='h01 h05 h08 h11 h16 h03 h13'.split(' '),FEMMES='g01 g02 g03 g08 g12 g17 g15 g05'.split(' '),ENFANTS=['e1','e3','e4'];
-const GESTES={table:[CL.sit,CL.sit,CL.drink],assis:[CL.sit],cuisine:[CL.serve,CL.idle,CL.serve],fenetre:[CL.admire,CL.phone,CL.idle,CL.hips],regarde:[CL.admire,CL.hips,CL.point],cause:[CL.talk,CL.idle,CL.hips],courrier:[CL.serve,CL.idle],attend:[CL.phone,CL.idle]},SEANT=new Set(['table','assis']);
+const GESTES={table:[CL.sit,CL.sit,CL.drink],assis:[CL.sit],cuisine:[CL.serve,CL.idle,CL.serve],fenetre:[CL.admire,CL.phone,CL.idle,CL.hips],regarde:[CL.admire,CL.hips,CL.point],cause:[CL.talk,CL.idle,CL.hips],courrier:[CL.serve,CL.idle],attend:[CL.phone,CL.idle]},SEANT=new Set(['table','assis']),geste=(a,p)=>{const c=pick(GESTES[p.k]);return c===CL.drink&&a.boit==='tasse'?CL.tasse:c;};
 const taille={appartement:[1,2,2,3,3,4],maison:[1,2,2,3,4,5],studio:[1,1,1,2],immeuble:[0,1,1,2,3]};
 // part du foyer presente : la journee on travaille, le soir on rentre, la nuit presque tout le monde dort
 const presence=h=>h<6.5?.10:h<9?.85:h<12?.50:h<14.5?.70:h<18?.45:h<23?.92:.35;
@@ -20,7 +20,7 @@ function chemin(I,a,b){ const w=Math.ceil((I.x1-I.x0)/G_)+1,h=Math.ceil((I.z1-I.
   const L=[a];for(let i=t;i!==s;i=de[i])L.push([I.x0+(i%w)*G_,I.z0+(i/w|0)*G_]);L.push(b); const vue=(p,q)=>{const d=Math.hypot(q[0]-p[0],q[1]-p[1]),n=Math.ceil(d/.1);for(let i=1;i<n;i++)if(I.sdf(p[0]+(q[0]-p[0])*i/n,p[1]+(q[1]-p[1])*i/n)<.25)return false;return true;},O=[];let i=0;while(i<L.length-1){let j=L.length-1;while(j>i+1&&!vue(L[i],L[j]))j--;O.push(L[j]);i=j;}return O; }
 const assis=p=>SEANT.has(p.k);
 function prendre(a,p){ if(a.po)a.po.q=null;a.po=p;p.q=a; }
-function poserA(a,p){ prendre(a,p);a.x=p.x;a.z=p.z;a.yaw=p.yaw;a.et='la';a.v=0;a.st=assis(p)?'sit':'hab';a.y=assis(p)?p.h-.505*a.sc:0;a.clip=a.c2=pick(GESTES[p.k]);a.bl=0;a.t=5+R()*22; }
+function poserA(a,p){ prendre(a,p);a.x=p.x;a.z=p.z;a.yaw=p.yaw;a.et='la';a.v=0;a.st=assis(p)?'sit':'hab';a.y=assis(p)?p.h-.505*a.sc:0;a.clip=a.c2=geste(a,p);a.bl=0;a.t=5+R()*22; }
 function poste(I,a){ const L=I.postes.filter(p=>!p.q&&p!==a.po&&!(a.enf&&p.k==='cuisine'));return L.length?pick(L):null; }
 const BONJOUR=h=>h<14?['Buongiorno!','Oh, buongiorno! Entri pure.','Salve! Prego, si accomodi.']:h<17.5?['Salve!','Buon pomeriggio! Si accomodi.','Prego, entri pure.']:h<23?['Buonasera!','Buonasera! Prego, si accomodi.','Oh, salve!']:['A quest’ora?','Shh… dormono tutti.'],SUITE=['Un caffè?','Faccia come a casa sua.','Le piace Firenze?','Scusi il disordine.','Bella giornata, vero?'],ENTREE=['Salve.','Buongiorno.','Cerca qualcuno?','Il portone, lo chiuda bene, grazie.'];
 let tr=null,ici=null,tp=0,dit=0;
@@ -31,10 +31,10 @@ export function habitants(dt,pl,h,out){ let I=W.interieur(pl);if(I&&!I.postes)I=
   const ami=W.reseau?.deux&&crowd.ami&&W.interieur(crowd.ami)===I?crowd.ami:null,J=ami?[pl,ami]:[pl];
   for(const a of tr.gens){ if(tr.loin){rejoue(a,dt);out.push(a);continue;} a.t-=dt; let pr=pl,d=9;for(const j of J){const e=Math.hypot(j.x-a.x,j.z-a.z);if(e<d){d=e;pr=j;}} const vers=ang(Math.atan2(pr.x-a.x,pr.z-a.z)-a.yaw);
     if(a.et==='la'){ a.v=0;const p=a.po,acc=a.accueil>0; if(acc)a.accueil-=dt; const but=acc&&!assis(p)?a.yaw+vers:p.yaw,w=ang(but-a.yaw);a.yaw+=Math.max(-2.6*dt,Math.min(2.6*dt,w*dt*5)); a.rg=d<5&&Math.abs(vers)<1.9?Math.max(-1.1,Math.min(1.1,vers)):0;
-      if(a.t<0&&!acc){ const q=R()<(a.enf?.75:.42)?poste(I,a):null; if(q&&partir(I,a,q)){} else {setClip(a,pick(GESTES[p.k]));a.t=7+R()*20;} } }
+      if(a.t<0&&!acc){ const q=R()<(a.enf?.75:.42)?poste(I,a):null; if(q&&partir(I,a,q)){} else {setClip(a,geste(a,p));a.t=7+R()*20;} } }
     else if(a.et==='leve'||a.et==='assoit'){ a.k=Math.min(1,a.k+dt/.75);const e=a.k*a.k*(3-2*a.k),u=a.de,v=a.a_;a.x=u[0]+(v[0]-u[0])*e;a.z=u[1]+(v[1]-u[1])*e;a.y=u[2]+(v[2]-u[2])*e;a.yaw+=ang(v[3]-a.yaw)*Math.min(1,dt*6);a.v=0; if(a.k>=1){if(a.et==='leve'){a.et='va';a.st='hab';a.y=0;}else{a.et='la';a.yaw=v[3];a.t=12+R()*35;}} }
     else if(a.et==='va'){ const p=a.L[0],dx=p[0]-a.x,dz=p[1]-a.z,D=Math.hypot(dx,dz),w=ang(Math.atan2(dx,dz)-a.yaw); a.yaw+=Math.max(-3.6*dt,Math.min(3.6*dt,w*dt*7));a.rg=0; let bloque=0;for(const b of[...J,...tr.gens])if(b!==a){const ex=b.x-a.x,ez=b.z-a.z,e=Math.hypot(ex,ez);if(e<.75&&(ex*dx+ez*dz)/(e*D+.001)>.45)bloque=1;} a.att_=bloque?(a.att_||0)+dt:0; const vv=bloque&&a.att_<3.5?0:Math.min(a.vm,D*2+.15)*Math.max(.1,C(Math.min(1.5,Math.abs(w))));a.v+=(vv-a.v)*Math.min(1,dt*6); const pas=Math.min(D,a.v*dt),s=Math.abs(w)<.9?1:0;a.x+=dx/(D||1)*pas*s;a.z+=dz/(D||1)*pas*s; const c=a.v>.15||!bloque?CL.stroll:CL.idle;if(a.clip!==c&&a.bl<.02)setClip(a,c);
-      if(D<.07){ a.L.shift();if(!a.L.length){ const p=a.po;a.v=0; if(assis(p)){a.et='assoit';a.k=0;a.de=[a.x,a.z,0];a.a_=[p.x,p.z,p.h-.505*a.sc,p.yaw];a.st='sit';setClip(a,CL.sit);} else {a.et='la';a.t=7+R()*16;setClip(a,pick(GESTES[p.k]));} } } }
+      if(D<.07){ a.L.shift();if(!a.L.length){ const p=a.po;a.v=0; if(assis(p)){a.et='assoit';a.k=0;a.de=[a.x,a.z,0];a.a_=[p.x,p.z,p.h-.505*a.sc,p.yaw];a.st='sit';setClip(a,CL.sit);} else {a.et='la';a.t=7+R()*16;setClip(a,geste(a,p));} } } }
     advance(a,dt,2.4);souple(a,dt);out.push(a); }
   // on salue celui qui entre, puis on lui parle s'il reste tout pres
   if(!tr.loin&&tr.gens.length&&tp>1.1){ const L=tr.gens.filter(a=>!a.enf||tr.gens.length===1);let m=null,b=9,qui=pl;for(const j of J)for(const a of L){const e=Math.hypot(j.x-a.x,j.z-a.z);if(e<b){b=e;m=a;qui=j;}} const hall=I.genre==='immeuble',parle=t=>{dire(t,m);if(ami)W.reseau.dis({e:'cri',i:m.id,t});}; if(m&&!dit&&b<7){dit=1;tp=1.2;m.accueil=3.6;if(m.et==='la'&&m.st!=='sit')setClip(m,CL.hail);parle(pick(hall?ENTREE:BONJOUR(h)));} else if(m&&dit<4&&tp>22&&b<2.4){dit++;tp=1.2;if(m.et==='la'&&m.st!=='sit'){m.accueil=4;setClip(m,CL.talk);}parle(pick(hall?ENTREE:SUITE));} } }

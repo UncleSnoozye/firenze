@@ -7,6 +7,7 @@ import { CL, advance } from './people.js';
 import { GAIT } from './pose.js';
 import { Lot, G as MOD, drone as mDrone, helice, manetteDrone } from './modeles.js';
 import { tourManege } from './places.js';
+import { boit } from './vie.js';
 import { Partage } from './partage.js';
 import { crowd } from './people.js';
 const S=Math.sin,C=Math.cos,TAU=Math.PI*2,ang=d=>((d+Math.PI*3)%TAU+TAU)%TAU-Math.PI,r3=v=>Math.round(v*1000)/1000,RETARD=110,NOM={jules:'Jules',marie:'Marie'};
@@ -60,7 +61,7 @@ export class Reseau{
     const I=W.interieur(this.duo.moi);a.visible=!a.logis||!!(I?.logis&&Math.abs(I.porte.x-a.logis[0])+Math.abs(I.porte.z-a.logis[1])<.1);
     const O=this.O,V=s.V&&n.V?s.V.map((u,i)=>i===3?u+ang(n.V[3]-u)*k:typeof u==='number'&&i!==8?L(u,n.V[i]):n.V[i]):m.V||null;this.vesp=V;this.lV.debut();this.lS.debut();if(V){O.position.set(V[0],V[1],V[2]);O.rotation.set(0,V[3],-V[4]);O.scale.setScalar(1);O.updateMatrix();(V[5]==='vespa'?this.lV:this.lS).mettre(O.matrix,V[6]||[1,1,1]);W.engin2={x:V[0],z:V[2],yaw:V[3],v:V[7]};}else W.engin2=null; const moi=this.duo.moi,as=this.jeu.sit;if(as?.ancre?.[0]==='vsp'&&V){const q=as.suit();if(q){moi.x=q.x;moi.z=q.z;moi.yaw=q.yaw;moi.y=q.y-.505*moi.sc;}} this.lV.fin();this.lS.fin();
     const D=s.D&&n.D?s.D.map((u,i)=>i===4?u+ang(n.D[4]-u)*k:L(u,n.D[i])):m.D||null;this.lD.debut();this.lH.debut();if(D){this.h+=dt*50;O.position.set(D[0],D[1],D[2]);O.rotation.set(D[3],D[4],D[5]);O.scale.setScalar(1.25);O.updateMatrix();this.lD.mettre(O.matrix);const M=O.matrix.clone(),N=new THREE.Matrix4();let i=0;for(const x of[-1,1])for(const z of[-1,1]){N.makeRotationY(this.h*(i++%2?1:-1)).setPosition(x*.115,.030,z*.12);this.lH.mettre(N.premultiply(M));}}this.lD.fin();this.lH.fin(); this.jeu.tient(a,this.lM);
-    this.lG.debut();if(a.visible&&(a.clip===CL.drink||a.clip===CL.toast)&&a.bl<.5)this.lG.mettre(this.jeu.enMain(a));this.lG.fin(); }
+    this.lG.debut();if(a.visible&&boit(a))this.lG.mettre(this.jeu.enMain(a));this.lG.fin(); }
   siege([q,i,e]){ if(q==='cal'){const c=W.caleches?.[i];return c?.x===undefined?null:{x:c.x+C(c.a)*e-S(c.a)*.62,z:c.z-S(c.a)*e-C(c.a)*.62,yaw:c.a,y:W.height(c.x,c.z)+.99};} if(q==='man')return W.manege?.siege(i)(); if(q==='vsp'){const v=this.jeu.v;return v&&{x:v.x-S(v.yaw)*.58,z:v.z-C(v.yaw)*.58,yaw:v.yaw,y:(v.y??0)+.80,roul:v.roul};} return null; }
   // monter derriere l'autre
   placeArriere(){ const V=this.vesp;if(!this.deux||!V||V[8]||Math.abs(V[7])>.6)return null;return{x:V[0],z:V[2],suit:()=>{const v=this.vesp;return v&&!v[8]?{x:v[0]-S(v[3])*.58,z:v[2]-C(v[3])*.58,yaw:v[3],y:v[1]+.80,roul:v[4]}:null;}}; }

@@ -15,7 +15,7 @@ function soude(g){ const A=[],F=[];for(const k in g.attributes){const a=g.attrib
   if(!r.N)return 0;for(const k in r.N)if(!g.attributes[k]||g.attributes[k].isInstancedBufferAttribute)return 0; if(!g.boundingSphere)g.computeBoundingSphere();for(const k in r.N)g.setAttribute(k,r.N[k]);g.setIndex(r.ix);return n; }
 const rendre=function(){this.array=new this.array.constructor(0);};
 export function libere(scene,min=1e6){ let n=0;faits.clear();scene.traverse(o=>{ const g=o.geometry;if(!g||g.userData.libre)return;if(!g.userData.soude){g.userData.soude=1;soude(g);} const L=Object.values(g.attributes).filter(a=>!a.isInstancedBufferAttribute);if(g.index)L.push(g.index);
-    if(g.drawRange.count!==Infinity||L.some(a=>a.isInterleavedBufferAttribute||a.usage!==35044))return;let b=0;for(const a of L)b+=a.array.byteLength;if(b<min)return;
+    if(g.drawRange.count!==Infinity&&!g.userData.plage||L.some(a=>a.isInterleavedBufferAttribute||a.usage!==35044))return;let b=0;for(const a of L)b+=a.array.byteLength;if(b<min)return;
     g.userData.libre=1;n+=b;g.boundingSphere||g.computeBoundingSphere();g.boundingBox||g.computeBoundingBox();for(const a of L)a.onUpload(rendre); });faits.clear();return n; }
 // L : [nom, x, z, nx, nz, construire]. Une entree provisoire garde la porte sur la carte.
 export function paresseux(scene,L,{dire,pret}){ const att=L.map(([nom,x,z,nx,nz,f])=>{const I={nom,x0:1e9,x1:1e9,z0:1e9,z1:1e9,attente:1,porte:{x,z,n:[nx,nz],yaw:Math.atan2(nx,nz)},seuil:[1e9,1e9],arrivee:[1e9,1e9,0],obstacles:[],objets:[],visibles:[]};INTERIEURS.push(I);return{I,f,t:0};});let occ=false,T=0;

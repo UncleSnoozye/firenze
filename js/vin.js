@@ -6,7 +6,7 @@ import { lit, rng } from './materials.js';
 import { newAgent, vendeur, advance, setClip, CL } from './people.js';
 import { main as tenir, TENU, ajouterVie } from './vie.js';
 const PI=Math.PI,S=Math.sin,C=Math.cos,L_=.17,H=.42,AV=.42,ss=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x);};
-export const TEMPS={volet:.8,bras:1.45,prise:2.35,passe:3.35,retrait:3.75,ferme:4.55,fin:9.4};
+export const TEMPS={volet:.8,bras:1.45,prise:2.35,passe:3.35,retrait:3.75,ferme:4.55,fin:9.9};
 const toile=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;};
 const cave=()=>toile(512,640,(g,w,h)=>{ const R=rng(41);let q=g.createRadialGradient(w*.62,h*.24,10,w*.5,h*.4,w*.95);q.addColorStop(0,'#7c5227');q.addColorStop(.35,'#3b2412');q.addColorStop(1,'#0c0705');g.fillStyle=q;g.fillRect(0,0,w,h);
   for(const y of[150,290,430]){ g.fillStyle='#1b0f08';g.fillRect(40,y,w-80,12);for(let i=0;i<11;i++){const x=52+i*38+R()*6,b=92+R()*14,c=['#1d2a17','#26170f','#2a0c12','#1a2420'][(R()*4)|0];g.fillStyle=c;g.beginPath();g.moveTo(x,y);g.lineTo(x,y-b*.62);g.quadraticCurveTo(x+2,y-b*.74,x+9,y-b*.78);g.lineTo(x+9,y-b);g.lineTo(x+17,y-b);g.lineTo(x+17,y-b*.78);g.quadraticCurveTo(x+25,y-b*.74,x+26,y-b*.62);g.lineTo(x+26,y);g.fill();g.fillStyle='rgba(226,206,166,.75)';g.fillRect(x+2,y-b*.46,22,b*.25);g.fillStyle='rgba(255,210,140,.20)';g.fillRect(x+4,y-b*.62,3,b*.6);} }
