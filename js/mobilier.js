@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { G as MOD, Parc } from './modeles.js';
 import { atlas } from './modeles_rue.js';
 import { rng } from './materials.js';
+import { MILIEU } from './calzaiuoli.js';
 import { marche } from './marche.js';
 import { BORDS, fermer } from './bords.js';
 // version legere d'un modele : sommets regroupes dans une grille
@@ -13,7 +14,7 @@ const VESPA=['#8f1d1c','#c9c3b2','#5d8a86','#20293a','#d8d5cb','#7f8a5a','#b7793
 export function meubler(scene,W,cafes,Q,donnees){
   atlas(); const R=rng(90417),pick=a=>a[(R()*a.length)|0],k=[.6,1,1.35][Q],P=W.parc=new Parc(scene);
   const T=(n,cap,portee,fin=0,seuil=14)=>{ const g=MOD[n]?MOD[n]():BORDS[n](); P.type(n,g,Math.round(cap*k),portee*(Q?1:.75),fin?{g:leger(g,fin),seuil:seuil*(Q===2?1.4:1)}:null); };
-  T('vasque',10,150);T('vasque2',10,150);T('bac',60,110,.05,18);T('pot',90,80,.05,12);T('cestino',50,90,.05,14);T('banc',90,120);T('borne',60,80);T('boule',90,80,.09,12);T('fontanella',10,80);T('poste',10,90);T('tel',10,110);T('tri',24,120);T('bus',16,120);T('tabernacolo',14,70);T('menu',30,70);T('velo',110,75,.055,10);T('table',90,75,.05,12);T('chaise',360,75,.055,8);T('nappe',90,75,.07,10);T('cloture',60,80,.06,12);T('vespa',50,90,.045,8);T('scooter',60,90,.05,8);T('taxiRoues',50,90);T('parasol',60,150,.14,22);T('cartes',24,60,.06,9);T('edicola',8,160);T('barroccino',14,120,.06,12);T('souvenirs',14,110);T('fioraio',8,110,.08,14);T('transenna',60,110,.08,12);T('cavalletto',14,110);T('cono',24,80);
+  T('vasque',10,150);T('vasque2',10,150);T('vasque3',10,150);T('bac',60,110,.05,18);T('pot',90,80,.05,12);T('cestino',50,90,.05,14);T('banc',90,120);T('borne',60,80);T('boule',90,80,.09,12);T('fontanella',10,80);T('poste',10,90);T('tel',10,110);T('tri',24,120);T('bus',16,120);T('tabernacolo',14,70);T('menu',30,70);T('velo',110,75,.055,10);T('table',90,75,.05,12);T('chaise',360,75,.055,8);T('nappe',90,75,.07,10);T('cloture',60,80,.06,12);T('vespa',50,90,.045,8);T('scooter',60,90,.05,8);T('taxiRoues',50,90);T('parasol',60,150,.14,22);T('cartes',24,60,.06,9);T('edicola',8,160);T('barroccino',14,120,.06,12);T('souvenirs',14,110);T('fioraio',8,110,.08,14);T('transenna',60,110,.08,12);T('cavalletto',14,110);T('cono',24,80);
   const h=(x,z)=>W.height(x,z),ombre=(x,z,a,b,yaw,f=.6)=>W.contacts.push([x,h(x,z)+.022,z,a,b,yaw,f]);
   // passage reserve aux caleches : aucun meuble ni terrasse sur leur itineraire
   const CO=W.couloirsCal?W.couloirsCal():[],cou=(x,z,r=.3)=>{if(W.seuil(x,z,2.2+r,4.2)||W.boutique(x,z))return true;const m=(1.5+r)**2;for(const p of CO)if((p[0]-x)**2+(p[1]-z)**2<m)return true;return false;},st0=W.stamp;W.stamp=(x,z,r)=>{if(!cou(x,z,r*.6))st0(x,z,r);};
@@ -44,7 +45,7 @@ export function meubler(scene,W,cafes,Q,donnees){
   for(const [t,x,z,y] of L)if(t==='velo'||t==='vespa'||t==='scooter'){const a=t==='velo'?.42:.40;W.stamp(x+Math.sin(y)*.5,z+Math.cos(y)*.5,a);W.stamp(x-Math.sin(y)*.5,z-Math.cos(y)*.5,a);}
   // ---- bacs releves sur les photos : Calzaiuoli, Repubblica, Signoria...
   const bas=(t,x,z,yaw)=>{ if(W.sdf(x,z)<1.7||cou(x,z,1.3))return; met(t,x,z,yaw,{o:[2.35,1.2,.85]});const c=Math.cos(yaw),s=Math.sin(yaw);for(const e of[-1.25,0,1.25])W.stamp(x+c*e,z-s*e,.98); };
-  bas('vasque',-94,-82,0);bas('vasque',-88,-73,0);bas('vasque',-112,-92,0);bas('vasque',-118,-74,0); for(const [x,z] of[[1,-92],[1,-66],[5,-150],[5.5,-185]])bas('vasque2',x,z,Math.PI/2);
+  bas('vasque',-94,-82,0);bas('vasque',-88,-73,0);bas('vasque',-112,-92,0);bas('vasque',-118,-74,0); for(const [x,n,t] of MILIEU)if(t)bas('vasque2',x,-n,Math.PI/2);else if(W.sdf(x,-n)>1.4&&!cou(x,-n,.6)){met('vasque3',x,-n,0,{o:[1.05,1.05,.85]});W.stamp(x,-n,.95);}
   for(const [x,z] of[[-.5,-45],[-1,-30],[-1,24],[-1.4,40],[-68,-190],[-68,-170],[-68,-130],[-69,-20],[-70,12]]){ if(W.sdf(x,z)>1.5)met('bac',x,z,0,{r:.5,o:[.64,.64,.7]}); }
   // ---- pots et bacs pres des portes et vitrines, dans toute la ville
   for(const d of W.devantures){ const ux=-d.nz,uz=d.nx,hot=/HOTEL|ALBERGO|RELAIS/i.test(d.n||''),v=R(),pr=hot?1:'cr'.includes(d.k)?.24:.075; if(v<pr){ const t=R()<.55?'pot':'bac',D=t==='bac'?.56:.44; for(const s of[-1.72,1.72]){ if(!hot&&R()<.25)continue; const x=d.x+ux*s+d.nx*D,z=d.z+uz*s+d.nz*D; if(W.sdf(x,z)<D-.16||W.sdf(x+d.nx*1.1,z+d.nz*1.1)<.95)continue; met(t,x,z,Math.atan2(d.nx,d.nz),{r:D-.12,s:.85+R()*.2,o:[D*1.2,D*1.2,.65]}); } }

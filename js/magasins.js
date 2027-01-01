@@ -3,15 +3,18 @@
 import * as THREE from 'three';
 import { W } from './world.js';
 import { U, rng, lit } from './materials.js';
-import { Mod, M_, G } from './modeles.js';
+import { Mod, M_, G, Lot } from './modeles.js';
 import { A, sac, pendu } from './modeles_rue.js';
 import { crowd, CL, newAgent, setClip, advance, vendeur, enfant } from './people.js';
 import { troupe, dissoudre, cleDe, rejoue } from './partage.js';
 import { texte } from './repubblica.js';
+import { AMENAGE } from './boutiques.js';
+import { det, canardGeo } from './details.js';
 const TAU=Math.PI*2, S=Math.sin, C=Math.cos, HO=3.2, HP=3.36, EP=.35;
 // immeuble, anneau, cote ; s0 : debut de l'ouverture sur le cote ; l : largeur ; p : profondeur de la salle
 export const MAG=[
-  {t:'glace',  b:491923431,r:0,e:1, s0:.9, l:6.2,p:7.6,n:'Venchi',k:'g'},
+  {t:'glace',  b:491923431,r:0,e:1, s0:.4, l:7.1,p:8.2,n:'Venchi',k:'g'},
+  {t:'canard', b:114504741,r:0,e:0, s0:.75,l:6.2,p:7.0,px:-1.18,n:'Dream Duck',k:'y'},
   {t:'habit',  b:518531711,r:0,e:2, s0:4.3,l:6.4,p:9.0,n:'United Colors of Benetton',k:'v'},
   {t:'cuir',   b:518531712,r:0,e:1, s0:1.2,l:6.0,p:8.0,n:'David Boutique',k:'p'},
   {t:'livre',  b:-7752954, r:0,e:2, s0:5.6,l:6.4,p:9.0,n:'Legami',k:'l'},
@@ -23,7 +26,7 @@ const monde=(q,x,z)=>[q.x+C(q.yaw)*x+S(q.yaw)*z,q.z-S(q.yaw)*x+C(q.yaw)*z];
 // avant les facades : reperes, collisions, hauteur du sol et carte de lumiere
 export function preparer(map,im){
   for(const q of MAG){ const b=map.buildings.find(o=>o.i===q.b); if(!b){q.non=1;continue;} const g=b.p[q.r],n=g.length/2,j=(q.e+1)%n,ax=g[q.e*2],az=-g[q.e*2+1],bx=g[j*2],bz=-g[j*2+1],L=Math.hypot(bx-ax,bz-az),dx=(bx-ax)/L,dz=(bz-az)/L; q.nx=-dz;q.nz=dx;q.yaw=Math.atan2(q.nx,q.nz); q.s1=q.s0+q.l; if(q.s1>L-.1){q.s1=L-.15;q.s0=q.s1-q.l;} const m=(q.s0+q.s1)/2; q.x=ax+dx*m;q.z=az+dz*m; q.hw=q.l/2;q.zb=-(q.p+EP); q.sol=Math.max(.02,W.height(...monde(q,0,.9))+.012);
-    const P=(...L)=>L.map(([x,z])=>monde(q,x,z)); W.carve(P([-q.hw,q.zb],[q.hw,q.zb],[q.hw,-EP],[-q.hw,-EP])); W.carve(P([-.86,-1.6],[.86,-1.6],[.86,1.4],[-.86,1.4]));
+    const P=(...L)=>L.map(([x,z])=>monde(q,x,z)); W.carve(P([-q.hw,q.zb],[q.hw,q.zb],[q.hw,-EP],[-q.hw,-EP])); {const k=q.px||0,e=q.px?.72:.86;W.carve(P([k-e,-1.6],[k+e,-1.6],[k+e,1.4],[k-e,1.4]));}
     const c=monde(q,0,(q.zb-.05)/2); W.steps.push({x:c[0],z:c[1],c:dx,s:dz,w:q.hw,d:(q.p+EP)/2+.05,h:q.sol}); }
   // canal alpha de la carte du ciel : 1 dans les boutiques
   const c=document.createElement('canvas'),w=c.width=im.width,h=c.height=im.height,g=c.getContext('2d',{willReadFrequently:true}); g.drawImage(im,0,0); const d=g.getImageData(0,0,w,h).data,o=new Uint8Array(w*h*4),[X0,X1,Y0,Y1]=map.bounds; for(let j=0;j<h;j++){const a=j*w*4,b=(h-1-j)*w*4;for(let i=0;i<w*4;i+=4){o[b+i]=d[a+i];o[b+i+1]=d[a+i+1];o[b+i+2]=d[a+i+2];}}
@@ -150,15 +153,16 @@ herbe(m,v,q,sc){ const r=rng(67),{hw,zb}=q,B='#5a3a22',O={k:'bois',ro:.4},OR='#b
   grp(m,0,0,zb+.17,0,t=>rayon(t,q.l-1.2,2.85,7,.30,B,{fond:'#7a5434'}).forEach((y,k)=>{for(let x=-q.l/2+.72;x<q.l/2-.70;x+=.125)k>1&&fl(t,x,y,.02,1.25);})); mot(sc,q,['PROFUMI  ·  SAPONI  ·  ERBE'],2.0,.13,0,.62,zb+1.44,0,{encre:'#ecd9ac',esp:'6px'});
   for(const s of[-1,1])for(let i=0;i<9;i++){const x=s*(1.18+i*.2);if(i%4===2)m.box(.22,.24,.22,x,.43,-.62,B,O);fl(m,x,.43+(i%4===2?.24:0),i%4===2?-.62:-.45,1.7);} for(const s of[-1,1])m.feuil(90,g=>[s*(1.4+g()*1.5),.44+g()*.10,-.80+g()*.1],.045,['#7a68a8','#6a7a4a'],s+9);
   qui(q,.2,zb+.62,0,[CL.idle,CL.serve,CL.talk]);qui(q,-1.6,-4.2,-Math.PI/2,[CL.admire,CL.point,CL.idle]);qui(q,1.35,-2.6,Math.PI/2+.2,[CL.idle,CL.phone]); } };
+Object.assign(F,AMENAGE({plein,qui,mot,comptoir,caisse,enseigne,monde}));
 // ------------------------------------------------------------------ construction et vie
-export function buildMagasins(sc){ W.activites=W.activites||[]; for(const q of W.magasins){ q.gens=[]; const m=new Mod(),v=new Mod(); F[q.t](m,v,q,sc); const a=M_(sc,m.geo()),b=v.g.length?M_(sc,v.geo(),{ombre:false}):null; for(const o of[a,b])if(o){o.position.set(q.x,q.sol,q.z);o.rotation.y=q.yaw;o.updateMatrixWorld(true);} q.M=[a,b].filter(Boolean);
+export function buildMagasins(sc){ crowd.canard=new Lot(sc,canardGeo(0),4); W.activites=W.activites||[]; for(const q of W.magasins){ q.gens=[]; const m=new Mod(),v=new Mod(),fa=new Mod(); F[q.t](m,v,q,sc,fa); const a=M_(sc,m.geo()),b=v.g.length?M_(sc,v.geo(),{ombre:false}):null,f=fa.g.length?M_(sc,fa.geo()):null; for(const o of[a,b,f])if(o){o.position.set(q.x,q.sol,q.z);o.rotation.y=q.yaw;o.updateMatrixWorld(true);} q.M=[a,b].filter(Boolean); q.F=f; { const n=a.geometry.index?a.geometry.index.count:a.geometry.attributes.position.count; a.onBeforeShadow=(r,o,c,s)=>{if(s.right-s.left>45)a.geometry.setDrawRange(0,0);};a.onAfterShadow=()=>a.geometry.setDrawRange(0,n); } // l'amenagement ne fait d'ombre que de pres
     for(const [x,y,z,ry,s,k] of q.mini||[]){const p=monde(q,x,z);W.statues.push({k,x:p[0],y:y+q.sol,z:p[1],yaw:q.yaw+ry,s,petit:1,bronze:k==='cellini'});}
     const A_=q.act; if(A_){ const p=monde(q,A_.x,A_.z); W.activites.push({x:p[0],z:p[1],r:A_.r,t:A_.t,f:j=>agir(j,q,A_)}); } } }
-function agir(j,q,a){ const p=j.duo.moi; if(a.f==='glace'){ p.glace=PARF[(Math.random()*PARF.length)|0];p.glaceT=150;p.setClip(CL.idle);j.parle&&j.parle('« Ecco a te! Buona passeggiata. »',3); }
+function agir(j,q,a){ const p=j.duo.moi; if(a.f==='canard'){ const c=new THREE.Color(['#f6c81e','#ef8fb0','#6fc0d8','#8ad06a','#c8303a'][(Math.random()*5)|0]);p.glace=null;p.canard=[c.r,c.g,c.b];p.glaceT=150;p.setClip(CL.idle);j.parle&&j.parle('« Quack! Le porterà fortuna! »',3); return; } p.canard=null; if(a.f==='glace'){ p.glace=PARF[(Math.random()*PARF.length)|0];p.glaceT=150;p.setClip(CL.idle);j.parle&&j.parle('« Ecco a te! Buona passeggiata. »',3); }
   else if(a.f==='tenue'){ p.choix=1-(p.ts||0);p.ts=undefined;j.parle&&j.parle('« Le sta benissimo! »',3); } else if(a.f==='asseoir'){ const s=q.siege[a.i],w=monde(q,s[0],s[1]);j.asseoir(w[0],w[1],q.yaw+s[2],.505,'table');j.parle&&j.parle('« Un caffè? Subito! »',3); } }
 const PARF=['#f2e3b8','#5a3320','#d9576a','#a9bf6a','#f6f1e4','#e9b64a'].map(h=>{const k=new THREE.Color(h);return [k.r,k.g,k.b];});
 // personnel, clients et mannequins, presents quand on approche
-export function magasins(dt,pl,h,out){ if(pl.glace&&(pl.glaceT-=dt)<0){pl.glace=null;setClip(pl,CL.idle);} for(const q of W.magasins||[]){ const d=Math.hypot(pl.x-q.x,pl.z-q.z); for(const m of q.M||[])m.visible=d<130; const ouvert=h>9&&h<22.5; if(d>60){if(q.tr){dissoudre(q.tr);q.tr=null;}q.vie=null;continue;}
+export function magasins(dt,pl,h,out){ if((pl.glace||pl.canard)&&(pl.glaceT-=dt)<0){pl.glace=pl.canard=null;setClip(pl,CL.idle);} for(const q of W.magasins||[]){ const d=Math.hypot(pl.x-q.x,pl.z-q.z); for(const m of q.M||[])m.visible=d<(q.F?60:130); if(q.P)for(const m of q.P)m.visible=d<26; const ouvert=h>9&&h<22.5; if(d>60){if(q.tr){dissoudre(q.tr);q.tr=null;}q.vie=null;continue;}
     if(!q.vie)q.tr=troupe(cleDe('b',q),q.x,q.z,{creer:()=>{personnel(q);return[...q.mans,...q.vie];},etat:()=>q.mans.length,poser:(G,n)=>{q.mans=G.slice(0,n);q.vie=G.slice(n);q.vie.forEach((a,i)=>{a.cl=q.gens[i]?.cl||[a.clip];a.tc=3+Math.random()*8;});} });
     out.push(...q.mans); if(!ouvert)continue; for(const a of q.vie){ if(q.tr.loin){rejoue(a,dt);out.push(a);continue;} advance(a,dt,2.4); if((a.tc-=dt)<0&&a.bl<.02){a.tc=5+Math.random()*9;setClip(a,a.cl[(Math.random()*a.cl.length)|0]);} out.push(a); } } }
 function personnel(q){ q.vie=(q.gens||[]).map(g=>{ const w=monde(q,g.x,g.z),a=newAgent(w[0],w[1],{st:g.s?'sit':'stand',...(g.v?{p:vendeur()}:g.e?{p:enfant()}:{})}); a.yaw=q.yaw+g.yaw;a.bag=null;a.y=q.sol+(g.s?.505-.505*a.sc:0);a.cl=g.cl;a.clip=a.c2=g.cl[0];a.tc=4+Math.random()*9;a.v=0;if(g.g)a.glace=PARF[2];if(a.glace)setClip(a,CL.idle);return a; });
