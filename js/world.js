@@ -12,6 +12,7 @@ import { estNoble } from './palais.js';
 import { estOdeon } from './odeon.js';
 import { teinteEglise, habillee, abaisse } from './eglises.js';
 import { PIERRE, releve, matiereReleve, applique, etages } from './releves.js';
+import { SANS } from './croce_dehors.js';
 
 async function bin(u){ const r=await fetch(u); if(!r.ok) throw new Error(u+' '+r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }
 export const W={ quality:2 };
@@ -66,7 +67,7 @@ export async function loadWorld(scene,arrays,Q,progress){
   preparer(map,W.skyIm);W.skyIm=null;
   const addWin=(x,y,z,yaw,hw,hh,type,r,c,pi=0)=>{ r+=10*pi; const k=Math.floor(x/SECT)+','+Math.floor(z/SECT); (win.get(k)||win.set(k,[]).get(k)).push([x,y,z,yaw,hw,hh,type,r,c]); details.push({t:type,x,y,z,yaw,sx:hw/.52,sy:hh/.92,r,c}); };
   W.addWin=addWin; W.details=details; const cafes=[];
-  abaisse(map); applique(map); for(const b of map.buildings) if(b.i===27590454) b.k='mercato'; else if(b.i===-1593627) b.k='arcone';
+  abaisse(map); applique(map); map.buildings=map.buildings.filter(b=>b.i!==449369043&&!SANS.has(b.i)); /* clocher de SMN et annexes de Santa Croce, modeles a part */ for(const b of map.buildings) if(b.i===-1615528||b.i===449369044){ const h=b.i>0?9.6:8.4; b.dh=h-b.h;b.h=h; } else if(b.i===27590454) b.k='mercato'; else if(b.i===-1593627) b.k='arcone';
   for(const b of map.buildings){
     const R=rng(b.i&0xfffff), r0=b.p[0], cx=r0[0],cz=-r0[1], g=S(cx,cz); const h=b.h,k=b.k;
     if(LANDMARK_KINDS.has(k)||estNoble(b)||estOdeon(b)) continue;
@@ -212,7 +213,7 @@ function buildLamps(scene,map,details){ const L=W.lamps; const [X0,X1,Y0,Y1]=W.b
 // ---------- arbres
 function leafTexture(){ const s=512,c=document.createElement('canvas');c.width=c.height=s;const g=c.getContext('2d'),r=rng(4); g.clearRect(0,0,s,s); for(let i=0;i<520;i++){ const a=r()*6.28,d=Math.sqrt(r())*s*.42,x=s/2+Math.cos(a)*d,y=s/2+Math.sin(a)*d,l=70+r()*110; g.save();g.translate(x,y);g.rotate(r()*6.28); g.fillStyle=`rgb(${l*.72|0},${l|0},${l*.38|0})`; g.beginPath();g.ellipse(0,0,s*.036,s*.017,0,0,6.3);g.fill(); g.strokeStyle='rgba(20,30,8,.35)';g.lineWidth=1;g.beginPath();g.moveTo(-s*.03,0);g.lineTo(s*.03,0);g.stroke(); g.restore(); } const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4; return t; }
 function foliage(){ const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d'),r=rng(5); g.fillStyle='rgb(58,72,30)';g.globalAlpha=.004;g.fillRect(0,0,512,512);g.globalAlpha=1; g.translate(256,256); g.strokeStyle='rgb(70,58,38)'; for(let i=0;i<9;i++){const a=r()*6.28;g.lineWidth=3;g.beginPath();g.moveTo(0,0);g.lineTo(Math.cos(a)*200,Math.sin(a)*200);g.stroke();} for(let i=0;i<330;i++){ const a=r()*6.28,d=Math.pow(r(),.62)*232*(.72+.28*Math.sin(a*5+1)),x=Math.cos(a)*d,y=Math.sin(a)*d,s=9+r()*9,l=.65+r()*.75; g.save();g.translate(x,y);g.rotate(a+(r()-.5)*2);g.fillStyle=`rgb(${62*l|0},${84*l|0},${30*l|0})`;g.beginPath();g.moveTo(-s,0);g.quadraticCurveTo(0,-s*.62,s*1.2,0);g.quadraticCurveTo(0,s*.62,-s,0);g.fill();g.restore(); } const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t; }
-function placeTrees(map){ const R=rng(77),T=[]; for(const p of map.trees) if(W.sdf(p[0],-p[1])>.6) T.push([p[0],-p[1],R()<.12?1:0,R(),R()]); for(const p of map.trees2) if(W.sdf(p[0],-p[1])>1) T.push([p[0],-p[1],R()<.42?1:0,R(),R()]); W.treeList=T; }
+function placeTrees(map){ const R=rng(77),T=[]; for(const p of map.trees) if(W.sdf(p[0],-p[1])>.6) T.push([p[0],-p[1],R()<.12?1:0,R(),R()]); for(const p of map.trees2) if(W.sdf(p[0],-p[1])>1) T.push([p[0],-p[1],R()<.42?1:0,R(),R(),1]); if(W.reserve)for(let i=T.length-1;i>=0;i--)if(W.reserve(T[i][0],T[i][1])){if(T[i][5])T.splice(i,1);else T[i][2]=1;} W.treeList=T; }
 function buildTrees(scene,map,arrays,Q){ const T=W.treeList;
   const tree=(type,n)=>{ const P=[],N=[],V=[],r=rng(type*7+n); const card=(x,y,z,s,cx,cy,cz)=>{ const q=new THREE.Quaternion().setFromEuler(new THREE.Euler(r()*3,r()*6.3,r()*3)); const c=[[-1,-1],[1,-1],[1,1],[-1,1]].map(a=>new THREE.Vector3(a[0]*s,a[1]*s,0).applyQuaternion(q)); const nn=new THREE.Vector3(x-cx,(y-cy)*.8,z-cz).normalize(); nn.y+=.25;nn.normalize(); for(const i of[0,1,2,0,2,3]){ P.push(x+c[i].x,y+c[i].y,z+c[i].z);N.push(nn.x,nn.y,nn.z);V.push(i===1||i===2?1:0,i>1?1:0); } };
     if(type===1) for(let i=0;i<n;i++){ const y=.8+Math.pow(r(),.85)*11.2,k=(y-.8)/11.2,rad=1.15*Math.sin(Math.min(1,k*3+.25)*1.57)*Math.pow(1-k,.55),a=r()*6.28,d=rad*(.55+.45*r()); card(Math.cos(a)*d,y,Math.sin(a)*d,(n>100?.52:.95)*(1-k*.4),0,y-.6,0); }

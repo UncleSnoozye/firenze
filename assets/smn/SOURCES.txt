@@ -40,3 +40,6 @@ SANTA MARIA NOVELLA, INTERIEUR : SOURCES
 2. Sculptures : scans deja presents (assets/statues/SOURCES.txt, assets/santacroce/SOURCES.txt) ; crucifix : musees de Malopolska, CC0
 
 3. Calcules : sol.jpg, lumiere.bin
+
+Facade : facciata.jpg = les trois fresques d'Ulisse Ciocchi (1616-1618, domaine public), photographies de Sailko
+(Wikimedia Commons, CC BY 3.0 et CC BY-SA 3.0 ; detail dans ../CREDITS-IMAGES.txt).

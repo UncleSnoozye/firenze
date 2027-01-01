@@ -80,7 +80,7 @@ void surf(int ly,vec2 uv,vec3 tint,float seed,float hY,float wall,float top,out 
     if(ly==7){ float od=step(.5,fract(floor(uv.y/s.y)*.5+.01)); al=mix(al,vec3(.105,.145,.122)*(.65+.7*n1.r)*(tc.rgb/mean),od); }
     if(ly==2) ao=1.; al=mix(al,al*(ly==8?vec3(.30,.29,.27):ly>6?vec3(.45,.42,.37):vec3(.30,.27,.23)),jt); tm.a*=1.-.5*jt; tm.b=mix(tm.b,1.,jt);
     if(ly==8){ float ms=smoothstep(.50,.80,n0.g)*(1.-smoothstep(.004,.009,b.d)); al=mix(al,vec3(.060,.075,.026),ms*.5); }
-  } else if(ly==0||ly==3||ly==11||ly==10||ly==16){ nt2(tl,uv*sc,gx,gy,tc,tm); al=tint*mix(vec3(dot(tc.rgb,vec3(.33))/dot(mean,vec3(.33))),tc.rgb/mean,.8); if(ly==0) al=mix(tint,al,.30+.30*dirt); nn=(tm.xy*2.-1.)*(ly==0?1.35:1.5); }
+  } else if(ly==0||ly==3||ly==11||ly==10||ly==16){ nt2(tl,uv*sc,gx,gy,tc,tm); al=tint*mix(vec3(dot(tc.rgb,vec3(.33))/dot(mean,vec3(.33))),tc.rgb/mean,.8); if(ly==0) al=mix(tint,al,.30+.30*dirt); if(ly==3){ al=mix(tint,al,.64); tm.a=mix(1.,tm.a,.75); } nn=(tm.xy*2.-1.)*(ly==0?1.35:1.5); }
   else { vec2 p=uv*sc; tc=TGD(tl,p);tm=TGM(tl,p); al=tint*tc.rgb/mean; nn=(tm.xy*2.-1.)*(ly==4?.8:1.35); if(ly==4){ vec4 t2=TGD(4,p.yx*.61+.37); al*=mix(vec3(1.),t2.rgb/mean,.6); }
     if(ly==5){ float cl=h2(floor(vec2(uv.x/1.1,uv.y/3.3))); al*=.86+.26*cl; { float gl=dot(al,vec3(.33)),gg=smoothstep(.01,.06,al.g-al.r*.92)*(1.-smoothstep(.10,.30,gl)); al=mix(al,al*1.55+vec3(.030,.040,.034),gg); al=mix(al,min(al*1.16,vec3(.86)),1.-gg); } al*=mix(vec3(1.),vec3(1.05,1.,.92),fract(cl*9.)); } if(ly==17){ mt=.88; al=tint*mix(.35,1.25,tm.a*tm.a); tm.b=.26+.35*n1.r; } }
   ao=tm.a; rg=tm.b;

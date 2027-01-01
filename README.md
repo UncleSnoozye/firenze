@@ -36,6 +36,10 @@ Une balade en 3D dans le centre de Florence, à pied, en calèche, en vespa ou p
 
 Une manette est reconnue dès qu'elle est branchée.
 
+### Sur téléphone et tablette
+
+Le jeu s'adapte aux écrans tactiles, à plat ou debout : manche à gauche pour marcher (poussé à fond, on court), glisser à droite pour regarder, bouton orange pour agir, mini-carte à toucher pour ouvrir la carte. Il faut un appareil récent et une bonne connexion : le premier chargement est lourd. Sur iPhone, « Ajouter à l'écran d'accueil » permet de jouer en plein écran.
+
 ## Crédits et licences
 
 Ce projet assemble des éléments aux licences différentes. **Le jeu complet ne peut pas servir à un usage commercial**, à cause des scans de statues.

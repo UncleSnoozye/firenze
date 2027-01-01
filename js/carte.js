@@ -32,7 +32,7 @@ export class Carte{
   recentre(){ this.cx=this.ui.map.width/2;this.cy=this.ui.map.height/2; }
   borne(){ const k=this.k(),m=this.ui.map,w=this.c.width/k/2,h=this.c.height/k/2; this.cx=w*2>=m.width?m.width/2:cl(this.cx,w,m.width-w);this.cy=h*2>=m.height?m.height/2:cl(this.cy,h,m.height-h); }
   pos(q){ return W.proxy(this.duo().p[q]); }
-  ouvre(garde){ const m=this.ui.map,D=this.D=Math.min(2,devicePixelRatio||1),w=Math.max(280,innerWidth-346),h=Math.max(240,innerHeight-88); this.c.width=w*D;this.c.height=h*D;this.c.style.width=w+'px';this.c.style.height=h+'px'; this.k0=Math.max(this.c.width/m.width,this.c.height/m.height); if(!garde){ const p=this.pos(this.duo().actif);this.z=1;this.cx=this.ui.X(p.x);this.cy=this.ui.Y(p.z); } this.borne();this.dessine();this.fiche();if(!garde)this.anime(); }
+  ouvre(garde){ const m=this.ui.map,D=this.D=Math.min(2,devicePixelRatio||1),DB=document.body.classList.contains('tac')&&innerHeight>innerWidth,w=DB?innerWidth-32:Math.max(280,innerWidth-346),h=DB?Math.round(innerHeight*.56):Math.max(240,innerHeight-(document.body.classList.contains('tac')?28:88)); this.c.width=w*D;this.c.height=h*D;this.c.style.width=w+'px';this.c.style.height=h+'px'; this.k0=Math.max(this.c.width/m.width,this.c.height/m.height); if(!garde){ const p=this.pos(this.duo().actif);this.z=1;this.cx=this.ui.X(p.x);this.cy=this.ui.Y(p.z); } this.borne();this.dessine();this.fiche();if(!garde)this.anime(); }
   // point utile sous le curseur
   touche(a,b){ let m=15*this.D,o=null;for(const q of this.reperes||[]){const d=Math.hypot(q.a-a,q.b-b);if(d<m){m=d;o=q;}}return o; }
   pointe(e){ const h=this.touche(...this.px(e)),n=h&&h.t;if(n!==(this.survol&&this.survol.t)){this.survol=h;this.c.style.cursor=h?'pointer':'';this.dessine();} }

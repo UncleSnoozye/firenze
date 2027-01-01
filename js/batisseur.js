@@ -1,0 +1,56 @@
+// Atelier des eglises : murs perces, versants, pinacles, lanternes ; partage par Santa Maria Novella, Santa Croce, San Lorenzo...
+// Repere local d'un edifice : O origine [x,z], A axe a droite, B axe en profondeur (en regardant la facade).
+import * as THREE from 'three';
+import { LAY, rng } from './materials.js';
+import { norm, cw } from './geo.js';
+import { Fac, M } from './ornament.js';
+import { face } from './monuments.js';
+import { og } from './smn_atlas.js';
+const ma=LAY.marble,PI=Math.PI,C=Math.cos,S_=Math.sin;
+export const PIE=[.45,.35,.24],PIC=[.50,.40,.28],BRI=[.40,.17,.115],VIT=[.030,.038,.048],SER=[.30,.29,.27];
+export const rond=(a,y,r,n=28)=>Array.from({length:n},(_,i)=>[a+C(i/n*2*PI)*r,y+S_(i/n*2*PI)*r]);
+export const dec=(p,a,y)=>p.map(q=>[q[0]+a,q[1]+y]);
+// tranche d'une ouverture (s=1) ou d'un relief (s=-1) entre deux profondeurs
+export function tranche(f,p,oa,ob,s=1,ferme=false){ const cx=p.reduce((t,q)=>t+q[0],0)/p.length,cy=p.reduce((t,q)=>t+q[1],0)/p.length,n=p.length-(ferme?0:1);let u=0;for(let i=0;i<n;i++){ const a=p[i],b=p[(i+1)%p.length],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l<1e-4)continue;let nx=-(b[1]-a[1])/l,ny=(b[0]-a[0])/l;if((cx-a[0])*nx+(cy-a[1])*ny<0){nx=-nx;ny=-ny;}f.p([[a[0],a[1],oa],[b[0],b[1],oa],[b[0],b[1],ob],[a[0],a[1],ob]],[nx*s,ny*s,0],[[u,oa],[u+l,oa],[u+l,ob],[u,ob]]);u+=l; } return f; }
+export const couronne=(f,a,y,r0,r1,o0,o1,n=32)=>{ for(let i=0;i<n;i++){const t=i/n*2*PI,u=(i+1)/n*2*PI,q=(r,v,o)=>[a+C(v)*r,y+S_(v)*r,o],m=(t+u)/2;f.p([q(r0,t,o1),q(r0,u,o1),q(r1,u,o1),q(r1,t,o1)],[0,0,1],[[t*r1,0],[u*r1,0],[u*r1,r1-r0],[t*r1,r1-r0]]);if(o1>o0){f.p([q(r1,t,o1),q(r1,u,o1),q(r1,u,o0),q(r1,t,o0)],[C(m),S_(m),0]);f.p([q(r0,t,o1),q(r0,u,o1),q(r0,u,o0),q(r0,t,o0)],[-C(m),-S_(m),0]);}} return f; };
+export const bande=(f,pi,po,o0,o1)=>{ for(let i=0;i<pi.length-1;i++){const a=pi[i],b=pi[i+1],c=po[i+1],d=po[i];f.p([[...a,o1],[...b,o1],[...c,o1],[...d,o1]],[0,0,1]);}tranche(f,po,o0,o1,-1);tranche(f,pi,o0,o1,1);return f; };
+// verriere plombee : fond sombre, barlotieres
+export const verre=(f,p,o,pas=1.05,mx=0)=>{ f.m(ma,VIT).sheet(p,[],o);const x=p.map(q=>q[0]),y=p.map(q=>q[1]),x0=Math.min(...x),x1=Math.max(...x),y0=Math.min(...y),y1=Math.max(...y),c=(x0+x1)/2;f.m(ma,[.07,.07,.07]);const coupe=h=>{let m=(x1-x0)/2;for(let i=0;i<p.length-1;i++){const a=p[i],b=p[i+1];if((a[1]-h)*(b[1]-h)<0){const t=(h-a[1])/(b[1]-a[1]);m=Math.min(m,Math.abs(a[0]+(b[0]-a[0])*t-c));}}return m;};for(let h=y0+pas;h<y1-.2;h+=pas){const m=coupe(h);f.box(c-m,c+m,h-.022,h+.022,o,o+.03);}for(let k=1;k<=mx;k++){const u=x0+(x1-x0)*k/(mx+1);f.box(u-.02,u+.02,y0,y1-(x1-x0)*.5*Math.abs(2*k/(mx+1)-1)-.1,o,o+.03);} };
+export function revers(f,v,o){ const n=f.n;f.m(LAY.oldstone,PIE);const g=f.g,T=[];const q={g:null};const F=new Fac({poly:(p,N,u)=>g.poly(p,N.map(t=>-t),u),mat:()=>{}},f.F,f.st,f.yaw);F.sheet(v,[],o); }
+export function atelier({S,W,statues},{O,A,B,ROOF=W.ROOFC[1]}){
+  const P=(a,b)=>[O[0]+A[0]*a+B[0]*b,O[1]+A[1]*a+B[1]*b],sec=(a,b)=>{const p=P(a,b);return S(p[0],p[1]);},pierre=(f,c=PIE,t=0)=>f.m(LAY.oldstone,c,t);
+  function mur(g,st,p,q){ const A=P(...p),B=P(...q),L=Math.hypot(B[0]-A[0],B[1]-A[1]),rx=(B[0]-A[0])/L,rz=(B[1]-A[1])/L,nx=-rz,nz=rx,f=new Fac(g,face((A[0]+B[0])/2,(A[1]+B[1])/2,nx,nz),st,Math.atan2(nx,nz)); f.L=L;f.l=L/2; return f; }
+  const arch=(f,a0,a1,y,c=PIC,h=.62,lay=LAY.oldstone)=>f.m(lay,c).mach(a0,a1,y,h,.24,.92,0,{par:0,lay,c});
+  // versant : deux points d'egout, deux points de faitage [a,b,y]
+  const versant=(g,e0,e1,r1,r0,ep=.16)=>{ const q=[e0,e1,r1,r0].map(p=>{const w=P(p[0],p[1]);return[w[0],p[2],w[1]];}),[A,B,Cc,D]=q;g.mat(LAY.roof,ROOF);const u=[B[0]-A[0],B[1]-A[1],B[2]-A[2]],v=[D[0]-A[0],D[1]-A[1],D[2]-A[2]];let n=norm([u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]]);if(n[1]<0)n=n.map(t=>-t);const tri=Math.hypot(Cc[0]-D[0],Cc[2]-D[2])<.02;g.poly(tri?[A,B,Cc]:q,n);g.mat(LAY.wood,[.17,.11,.07]);const bas=p=>[p[0],p[1]-ep,p[2]];g.poly([A,B,bas(B),bas(A)],null);g.poly([B,A,bas(A),bas(B)],null);g.poly((tri?[A,B,Cc]:q).map(bas),n.map(t=>-t));for(const [s,t] of[[A,D],[B,Cc]]){g.poly([s,t,bas(t),bas(s)],null);g.poly([t,s,bas(s),bas(t)],null);} };
+  // ouvertures
+  const lancette=(a,y,w,h,r=w*1.25)=>({a,y,w,h,r,t:'l'}),oculus=(a,y,r)=>({a,y,r,t:'o'});
+  const paroi=(g,p,q,prof,bs=[],{c=PIE,t=0,trou=0,bas=-.3}={})=>{ const f=mur(g,statues,p,q),H=[],L=f.l; for(const b of bs){ b.p=b.t==='o'?rond(b.a,b.y,b.r+.22):dec(og(b.w+.22,b.h+.28,b.r+.2,8),b.a,b.y);H.push(b.p); } const ct=typeof prof==='number'?[[-L,bas],[L,bas],[L,prof],[-L,prof]]:prof; pierre(f,c,t).sheet(ct,H,0);
+    for(const b of bs){ f.m(ma,[.47,.40,.30]);if(b.t==='o'){const n=28,e=b.r+.22;for(let i=0;i<n;i++){const u=i/n*2*PI,v=(i+1)/n*2*PI,m=(u+v)/2,k=(r,x,o)=>[b.a+C(x)*r,b.y+S_(x)*r,o];f.p([k(e,u,0),k(e,v,0),k(b.r,v,-.42),k(b.r,u,-.42)],[-C(m),-S_(m),.5]);}couronne(f,b.a,b.y,e,e+.24,0,.05,n);f.m(ma,VIT).sheet(rond(b.a,b.y,b.r,24),[],-.42);if(b.r>1.7)rosace(f,b);else{f.m(ma,[.07,.07,.07]);for(const k of[-.33,.33]){const d=Math.sqrt(1-k*k)*b.r;f.box(b.a+k*b.r-.02,b.a+k*b.r+.02,b.y-d,b.y+d,-.42,-.39);f.box(b.a-d,b.a+d,b.y+k*b.r-.02,b.y+k*b.r+.02,-.42,-.39);}}}
+      else{ const e=b.p,i=dec(og(b.w,b.h,b.r,8),b.a,b.y+.12);for(let k=0;k<e.length-1;k++){const m=[(e[k][0]+e[k+1][0])/2-b.a,(e[k][1]+e[k+1][1])/2-b.y-b.h*.6];f.p([[...e[k],0],[...e[k+1],0],[...i[k+1],-.45],[...i[k],-.45]],[-Math.sign(m[0])*(Math.abs(e[k+1][1]-e[k][1])+.01),-Math.max(0,m[1])*.5,.3]);}f.p([[e[0][0],e[0][1],0],[e[e.length-1][0],e[0][1],0],[i[i.length-1][0],i[0][1],-.45],[i[0][0],i[0][1],-.45]],[0,1,.3]);bande(f,e,dec(og(b.w+.50,b.h+.62,b.r+.42,8),b.a,b.y),0,.05);verre(f,i,-.45,1.0,b.w>.8?1:0);f.m(ma,[.47,.40,.30]).box(b.a-b.w-.5,b.a+b.w+.5,b.y-.2,b.y,-.05,.12); } }
+    // trous de boulin
+    f.m(ma,[.05,.042,.034]);const R=rng(Math.round(Math.abs(p[0]*7+p[1]*13+q[0])));const hb=typeof prof==='number'?prof:trou;if(hb)for(let y=Math.max(4.6,bas+1);y<hb-1.6;y+=3.1)for(let a=-L+1.6+R()*.5;a<L-1;a+=3.3){const y1=y+R()*.15;if(bs.some(b=>Math.abs(b.a-a)<(b.w||b.r)+.8&&y1>b.y-(b.t==='o'?b.r+.6:.5)&&y1<b.y+(b.t==='o'?b.r:b.h)+.8))continue;f.p([[a-.09,y1,.012],[a+.09,y1,.012],[a+.09,y1+.2,.012],[a-.09,y1+.2,.012]],[0,0,1]);}
+    return f; };
+  const rosace=(f,b)=>{ const o=-.30,r=b.r;f.m(ma,[.56,.50,.40]);couronne(f,b.a,b.y,r*.90,r,-.42,o);couronne(f,b.a,b.y,r*.14,r*.24,-.42,o,16);for(let i=0;i<12;i++){const t=i*PI/6,c=C(t),s=S_(t),q=(d,k)=>[b.a+c*d-s*k,b.y+s*d+c*k,o];for(const k of[0])f.p([q(r*.24,-.055),q(r*.72,-.055),q(r*.72,.055),q(r*.24,.055)],[0,0,1]);const u=t+PI/12;couronne(f,b.a+C(u)*r*.74,b.y+S_(u)*r*.74,r*.145,r*.19,-.42,o,12);couronne(f,b.a+c*r*.84,b.y+s*r*.84,r*.055,r*.085,-.42,o,8);} };
+  // bandes murales (lesenes)
+  const lesene=(f,a,w,y0,y1,o=.28)=>pierre(f,PIC).box(a-w/2,a+w/2,y0,y1,0,o,{bottom:false});
+  // pignon en pente : contour de mur a fronton
+  const pignon=(L,e,s,ax=0)=>[[-L,-.3],[L,-.3],[L,e],[ax,s],[-L,e]];
+  const rampArcs=(f,L,e,s,c,lay)=>{ const n=Math.round(L/.95),h=(s-e)/n; for(const k of[-1,1])for(let i=0;i<n;i++){const a0=k<0?-L+i*L/n:L-(i+1)*L/n;f.m(lay,c).mach(a0,a0+L/n,e-.75+i*h,.5,.22,L/n,0,{par:0,lay,c});} };
+  // pinacle de brique rouge : de carre, quatre gables, fleche
+  const quad=(g,a,b,s,y0,y1)=>{ const r=cw([[a-s,b-s],[a+s,b-s],[a+s,b+s],[a-s,b+s]].map(p=>P(...p)));g.ring(r,y0,y1);return r; };
+  const fleche=(g,a,b,s,y0,y1)=>{ const c=P(a,b),r=[[a-s,b-s],[a+s,b-s],[a+s,b+s],[a-s,b+s]].map(p=>P(...p));for(let i=0;i<4;i++){const p=r[i],q=r[(i+1)%4],m=[(p[0]+q[0])/2-c[0],(p[1]+q[1])/2-c[1]],l=Math.hypot(...m);g.poly([[p[0],y0,p[1]],[q[0],y0,q[1]],[c[0],y1,c[1]]],norm([m[0]/l*(y1-y0),s,m[1]/l*(y1-y0)]));} };
+  const gablets=(g,a,b,s,y,w,h,o=.05)=>{ for(const [p,q] of[[[a-s,b-s],[a+s,b-s]],[[a+s,b-s],[a+s,b+s]],[[a+s,b+s],[a-s,b+s]],[[a-s,b+s],[a-s,b-s]]]){const f=mur(g,statues,p,q);f.p([[-w,y,o],[w,y,o],[0,y+h,o]],[0,0,1],[[-w,0],[w,0],[0,h]]);for(const k of[-1,1])f.p([[k*w,y,o],[0,y+h,o],[0,y+h,-w*.9],[k*w,y,-.05]],[k*h,w,0]);} };
+  const pinacle=(g,a,b,s,y)=>{ g.mat(LAY.brick,BRI);quad(g,a,b,s,y,y+1.1);gablets(g,a,b,s,y+.9,s*.98,1.25);fleche(g,a,b,s*.98,y+1.1,y+3.5);const c=P(a,b);g.mat(ma,[.5,.44,.36]);g.lathe(c[0],c[1],[[.10,y+3.35],[.17,y+3.5],[.15,y+3.66],[.02,y+3.8]],8); };
+  const tourelle=(g,a,b,s,y0,H,marbre)=>{ g.mat(LAY.oldstone,PIE);quad(g,a,b,s,y0,H);for(const [p,q] of[[[a-s,b-s],[a+s,b-s]],[[a+s,b-s],[a+s,b+s]],[[a+s,b+s],[a-s,b+s]],[[a-s,b+s],[a-s,b-s]]]){const f=mur(g,statues,p,q);for(const y of[H-.75,H-2.6])f.m(LAY.brick,BRI).mach(-s,s,y,.55,.16,s*2/3,0,{par:0,lay:LAY.brick,c:BRI});}
+    const c=P(a,b);if(marbre){g.mat(LAY.oldstone,PIE);quad(g,a,b,s*.82,H,H+.5);g.mat(ma,[.66,.63,.56]);fleche(g,a,b,s*.9,H+.5,H+3.0);g.lathe(c[0],c[1],[[.16,H+2.7],[.26,H+2.95],[.20,H+3.25],[.03,H+3.45]],8);}else{g.mat(LAY.roof,ROOF);fleche(g,a,b,s+.35,H+.05,H+1.25);g.mat(LAY.wood,[.17,.11,.07]);g.cap([[a-s-.35,b-s-.35],[a+s+.35,b-s-.35],[a+s+.35,b+s+.35],[a-s-.35,b+s+.35]].map(p=>P(...p)),H+.04,-1);} };
+  const marche=(f,a0,a1,o0,n,h=.16,d=.36)=>{ for(let i=0;i<n;i++)f.box(a0,a1,0,(i+1)*h,-.05,o0+(n-i)*d,{bottom:false});const D=o0+n*d,q=f.F((a0+a1)/2,0,D/2);W.steps.push({x:q[0],z:q[2],c:f.n[2],s:-f.n[0],w:Math.abs(a1-a0)/2,d:D/2,f:(u,v)=>{const o=v+D/2;return o>D?0:h*Math.min(n,Math.ceil((D-o)/d+.001));}}); };
+  const tronc=(g,a,b,s0,s1,y0,y1)=>{ const k=[[-1,-1],[1,-1],[1,1],[-1,1]],c=P(a,b);for(let i=0;i<4;i++){const u=k[i],v=k[(i+1)%4],q=(w,s,y)=>{const p=P(a+w[0]*s,b+w[1]*s);return[p[0],y,p[1]];},m=P(a+(u[0]+v[0])/2,b+(u[1]+v[1])/2);g.poly([q(u,s0,y0),q(v,s0,y0),q(v,s1,y1),q(u,s1,y1)],norm([(m[0]-c[0])*(y1-y0),s0-s1,(m[1]-c[1])*(y1-y0)]));} };
+  const tuile=(g,p,q,r)=>versant(g,p,q,r,r);
+  // arcade a jour sur colonnes : n arches, naissance yc, rive superieure haut(a) ; renvoie les axes des piles
+  const arcade=(f,n,sol,yc,haut,{c=[.66,.52,.28],ep=.45,lay=LAY.plaster,rc=.2,cc=SER,e=.24,voute=0,dy=()=>0}={})=>{ const L=f.l,s=2*L/n,r=s/2-e,K=[];for(let i=0;i<n;i++){const m=-L+(i+.5)*s,y=yc+dy(i);K.push([-L+i*s,y]);for(let j=0;j<=14;j++){const t=PI*(1-j/14);K.push([m+C(t)*r,y+S_(t)*r]);}K.push([-L+(i+1)*s,y]);}
+    const T=haut.slice().sort((u,v)=>v[0]-u[0]),Q=[...K,...T],V=Q.map(p=>new THREE.Vector2(p[0],p[1]));f.m(lay,c);for(const t of THREE.ShapeUtils.triangulateShape(V,[]))for(const[o,k]of[[0,1],[-ep,-1]])f.p(t.map(i=>[Q[i][0],Q[i][1],o]),[0,0,k],t.map(i=>Q[i]));
+    for(let i=0;i<n;i++){const m=-L+(i+.5)*s,y=yc+dy(i),a=[];for(let j=0;j<=14;j++){const t=PI*(1-j/14);a.push([m+C(t)*r,y+S_(t)*r]);}f.m(lay,c);tranche(f,a,0,-ep);if(voute){const N=7,d=(voute-ep)/2,h=(u,v)=>y+r*Math.max(Math.sqrt(Math.max(0,1-u*u)),Math.sqrt(Math.max(0,1-v*v)));for(let x=0;x<N;x++)for(let z=0;z<N;z++){const U=[-1+2*x/N,-1+2*(x+1)/N],Vv=[-1+2*z/N,-1+2*(z+1)/N],p=(u,v)=>[m+u*s/2,h(u*.999,v*.999),-ep-d+v*d];f.p([p(U[0],Vv[0]),p(U[1],Vv[0]),p(U[1],Vv[1])],[0,-1,0]);f.p([p(U[0],Vv[0]),p(U[1],Vv[1]),p(U[0],Vv[1])],[0,-1,0]);}}}
+    for(let i=0;i<=n;i++){const a=Math.max(-L+rc*1.6,Math.min(L-rc*1.6,-L+i*s));f.m(ma,cc).col(a,sol,yc+Math.min(dy(Math.max(0,i-1)),dy(Math.min(n-1,i))),rc,-ep/2,{cc,n:10});} return s; };
+  return {P,sec,mur:(g,p,q)=>mur(g,statues,p,q),pierre,arch,versant,tuile,lancette,oculus,paroi,rosace,lesene,pignon,rampArcs,quad,fleche,gablets,pinacle,tourelle,marche,tronc,arcade};
+}
