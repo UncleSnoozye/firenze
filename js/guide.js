@@ -34,6 +34,8 @@ function lys(){ const Q=512,c=document.createElement('canvas');c.width=c.height=
   const b=document.createElement('canvas');b.width=b.height=Q;const B=b.getContext('2d',{willReadFrequently:true});B.filter='blur(3px)';B.drawImage(c,0,0);const H=B.getImageData(0,0,Q,Q).data,hh=(x,y)=>H[(cl(y,0,Q-1)*Q+cl(x,0,Q-1))*4]/255; const im=()=>new ImageData(Q,Q),A=im(),No=im(),Ru=im();let z=7;const al=()=>(z=(z*16807)%2147483647)/2147483647;
   for(let y=0;y<Q;y++)for(let x=0;x<Q;x++){ const k=(y*Q+x)*4,v=hh(x,y),d=Math.hypot(x-h,y-h)/h,gx=(hh(x-2,y)-hh(x+2,y))*5,gy=(hh(x,y-2)-hh(x,y+2))*5,l=Math.hypot(gx,gy,1),u=cl((v-.38)/.42,0,1),n=(al()-.5)*.10,jo=cl((d-.925)/.03,0,1),C=[.17+.53*u,.125+.415*u,.075+.225*u]; A.data.set(C.map(q=>255*Math.pow(cl(q*(1+n)*(1-jo)+.03*jo,0,1),1/1.6)),k);A.data[k+3]=255*cl((.995-d)/.02,0,1); No.data.set([127.5+127.5*gx/l,127.5-127.5*gy/l,127.5+127.5/l,255],k);Ru.data.set([0,255*cl(.62-.32*u+n+.4*jo,0,1),255*(1-jo),255],k); }
   const t=(I,sr)=>{const e=document.createElement('canvas');e.width=e.height=Q;e.getContext('2d').putImageData(I,0,0);const q=new THREE.CanvasTexture(e);if(sr)q.colorSpace=THREE.SRGBColorSpace;q.anisotropy=8;return q;},r=t(Ru);return{map:t(A,1),normalMap:t(No),roughnessMap:r,metalnessMap:r}; }
+// le trajet entier d'un coup (personnage envoye quelque part)
+export function itineraire(ax,az,bx,bz){ const g=chercher(ax,az,bx,bz);let r;do r=g.next();while(!r.done);return r.value; }
 export class Guide{
   constructor(ui,scene,{pos,arrive}){ this.ui=ui;this.pos=pos;this.arrive=arrive;this.d=null;this.R=null;this.i=0;this.t=0;this.ruban(scene); }
   // ---- destination : {x,z,yaw,t} ; x,z peut etre dans un interieur (on guide alors jusqu'a la porte)
