@@ -50,12 +50,11 @@ export function pontVecchio({b,g,W,statues,addWin,details}){
     const bord=(t0,t1,o,h0,h1,k)=>{ for(let i=0;i<N;i++){ const a=Math.max(t0,L*i/N),e=Math.min(t1,L*(i+1)/N); if(e<=a)continue; g.mat(LAY.ashlar,[.33,.32,.29]); const y0=D(a)+.02,y1=D(e)+.02,p=P(a,o),q=P(e,o),r=P(e,o+k*.26),s=P(a,o+k*.26); g.poly([[p[0],y0+h0,p[1]],[q[0],y1+h0,q[1]],[q[0],y1+h1,q[1]],[p[0],y0+h1,p[1]]],[-n[0]*k,0,-n[1]*k]); g.mat(LAY.ashlar,[.40,.385,.35]);g.poly([[p[0],y0+h1+.004,p[1]],[q[0],y1+h1+.004,q[1]],[r[0],y1+h1+.004,r[1]],[s[0],y0+h1+.004,s[1]]],[0,1,0]); } };
     lay(0,L,-2.55,2.55,0,[LAY.paving,[.27,.26,.24]]); for(const k of[-1,1]){ lay(0,L,k*2.55,k*4.75,.14,[LAY.slabs,[.36,.345,.31]]); bord(0,L,k*2.55,0,.14,k); lay(m1,m2,k*4.3,k*HW,.30,[LAY.slabs,[.38,.365,.33]]); bord(m1,m2,k*4.3,.14,.30,k); } }
   // ---------- boutiques d'orfevres, rez-de-chaussee des deux rangs
-  const NOMS=['GIOIELLERIA','ORAFO','ARGENTERIA','GIOIE ANTICHE','OREFICERIA','GIOIELLI','BOTTEGA ORAFA','CAMMEI E CORALLI','PERLE','OROLOGERIA'],TEN=[[.72,.66,.50],[.66,.55,.32],[.30,.045,.035],[.70,.64,.50],[.08,.13,.09]]; let no=0;
+W.orafi={P,D,u,n,m1,m2,L};
   for(const c of[V,M])for(const [t0,t1] of[[1,m1],[m2,L-1]]){ // c : rang ; la devanture regarde la rue
-    const r=c===V?M:V,F=r.F,s=r.s,nb=Math.round((t1-t0)/3.05),w=(t1-t0)/nb,oi=-4.42; for(let i=0;i<nb;i++){ const a=t0+i*w,e=a+w,m=(a+e)/2,y=D(m)+.14,[a0,a1]=[s*a,s*e].sort((p,q)=>p-q),mu=[CREME,OCRE,BEIGE,COR,CREME][(R()*5)|0].map(v=>v*(.9+.15*R())); F.m(LAY.plaster,mu,4).p([[a0,y-.4,oi],[a1,y-.4,oi],[a1,y+3.9,oi],[a0,y+3.9,oi]],[0,0,1],[[a0,0],[a1,0],[a1,4.3],[a0,4.3]]); F.m(LAY.ashlar,PIERRE.map(v=>v*1.05)).box(a0-.13,a0+.13,y-.3,y+3.45,oi-.02,oi+.14); F.box(a0-.17,a0+.17,y+3.2,y+3.45,oi-.02,oi+.20);
-        const p=F.F(s*m,0,oi+.02),E=W.enseignes.add('j',NOMS[no%NOMS.length],no*13+5); no++; const bo=[[.085,.040,.020],[.115,.058,.028],[.062,.032,.018],[.10,.034,.022]][(R()*4)|0]; details.push({t:23,x:p[0],y,z:p[2],yaw:F.yaw,sx:(w-.34)/2.7,sy:1,r:R(),c:bo,e:{...E,c:bo}}); if(R()<.55)details.push({t:12,x:p[0],y:y+.42,z:p[2],yaw:F.yaw,sx:(w-.3)/2.8,sy:1,r:.05,c:TEN[(R()*5)|0]}); }
+    const r=c===V?M:V,F=r.F,s=r.s,oi=-4.42; // les devantures elles-memes : js/orafi.js
       // auvent de tuiles continu, consoles, cheneau
-      const np=Math.round((t1-t0)/6); for(let i=0;i<np;i++){ const a=t0+(t1-t0)*i/np,e=t0+(t1-t0)*(i+1)/np,y=D((a+e)/2)+.14; pan(r,a,e,-4.86,y+4.42,-3.02,y+3.72,{ov:.02,che:.62}); goutt(r,a,e,y+3.62,-2.98); F.m(LAY.wood,BOIS); for(let t=a+.8;t<e;t+=1.9)poutre(r,t,.10,y+3.05,oi,y+3.68,-3.45,.11); } }
+      const np=Math.round((t1-t0)/6); for(let i=0;i<np;i++){ const a=t0+(t1-t0)*i/np,e=t0+(t1-t0)*(i+1)/np,y=D((a+e)/2)+.14; pan(r,a,e,-4.86,y+4.42,-3.02,y+3.72,{ov:.02,che:.62}); goutt(r,a,e,y+3.62,-2.98); F.m(LAY.wood,BOIS); for(let t=a+.8;t<e;t+=1.9)poutre(r,t,.10,y+3.50,oi,y+3.70,-3.45,.11); } }
   // ---------- maisons, flanc aval (nord vers sud)
   const O=0,F_=1; [
     {t0:.6,t1:7.6,out:1.0,y1:8.3,c:ROSE,v:ROUGE,toit:'p',rg:[[.95,2,.42,.70],[3.75,2,.42,.70],[6.55,2,.42,.66]]},
