@@ -1,5 +1,6 @@
 // Salle du cinema-teatro Odeon (Marcello Piacentini, 1922), devenue librairie Giunti Odeon en 2023, d'apres photographies.
 // Repere local : a vers la droite en regardant depuis l'entree de dos a la scene... a = x-OX, b = z ; scene vers -z, entree vers +z. Ornements : tools/ornements_odeon.py (Blender).
+import { src } from './appareil.js';
 import * as THREE from 'three';
 import { W } from './world.js';
 import { Geo, ngon, cw } from './geo.js';
@@ -204,12 +205,12 @@ export async function buildOdeon(scene){
   add(g,pn); { // seuls les objets du rez-de-chaussee portent ombre : la galerie est un plancher plein
     const e=add(obj,pn,1),q=e.geometry,ix=q.index.array,P=q.attributes.position,B=[],H=[];for(let i=0;i<ix.length;i+=3){const a=ix[i],b=ix[i+1],c=ix[i+2];(Math.max(P.getY(a),P.getY(b),P.getY(c))<YP-.3?B:H).push(a,b,c);}
     const h=new THREE.BufferGeometry();for(const k in q.attributes)h.setAttribute(k,q.attributes[k]);h.setIndex(H);h.boundingSphere=q.boundingSphere;h.boundingBox=q.boundingBox;q.setIndex(B);const f=new THREE.Mesh(h,pn);f.receiveShadow=true;f.visible=false;f.updateMatrixWorld(true);f.userData=e.userData;f.onBeforeRender=e.onBeforeRender;scene.add(f);M.push(f); }
-  const ts=moquette();ts.wrapS=ts.wrapT=THREE.RepeatWrapping;add(im.sol,peinteNef(vol,ts,{rough:.95,refl:.02}));add(im.livre,peinteNef(vol,livres(),{rough:.55,refl:.3,lum:.34}));{const i=new THREE.TextureLoader().load('assets/odeon/film.jpg');i.colorSpace=THREE.SRGBColorSpace;i.anisotropy=8;add(im.photo,peinteNef(vol,i,{rough:.35,refl:.3,key:'photo'}));}add(im.tapis,peinteNef(vol,tapis(),{rough:.95,refl:.02}));add(im.mots,peinteNef(vol,tm,{rough:.5,refl:.1,lum:.9,key:'mots'}));
+  const ts=moquette();ts.wrapS=ts.wrapT=THREE.RepeatWrapping;add(im.sol,peinteNef(vol,ts,{rough:.95,refl:.02}));add(im.livre,peinteNef(vol,livres(),{rough:.55,refl:.3,lum:.34}));{const i=new THREE.TextureLoader().load(src('assets/odeon/film.jpg'));i.colorSpace=THREE.SRGBColorSpace;i.anisotropy=8;add(im.photo,peinteNef(vol,i,{rough:.35,refl:.3,key:'photo'}));}add(im.tapis,peinteNef(vol,tapis(),{rough:.95,refl:.02}));add(im.mots,peinteNef(vol,tm,{rough:.5,refl:.1,lum:.9,key:'mots'}));
   const mn=add(noir,peinteNef(vol,toile(4,4,(q)=>{q.fillStyle='#fff';q.fillRect(0,0,4,4);}),{rough:.9,refl:.05,key:'noir'}));mn.receiveShadow=true;
   const mL=new THREE.MeshBasicMaterial({vertexColors:true}),mV=new THREE.MeshBasicMaterial({map:vitrail()}),film=new THREE.ShaderMaterial({uniforms:{t:{value:null},k:{value:0},q:{value:0}},vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec2 v;uniform sampler2D t;uniform float k,q;float h(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);}
     vec3 im(float n){ float z=1.06+.10*fract(k)*(mod(n,2.)<.5?1.:-.6);vec2 p=(v-.5)/z+.5;p.x+=.012*sin(k*1.3);vec2 c=vec2(mod(n,3.),1.-floor(n/3.));return texture2D(t,(c+clamp(p,.003,.997))/vec2(3.,2.)).rgb; }
     void main(){ float n=mod(floor(k),6.),f=fract(k);vec3 c=mix(im(n),im(mod(n+1.,6.)),smoothstep(.90,1.,f));float l=dot(c,vec3(.3,.59,.11));l=pow(l,1.15)*(.93+.07*h(vec2(floor(q*12.),3.)))+(h(floor(v*vec2(480.,270.))+floor(q*18.))-.5)*.07;float r=step(.9975,h(vec2(floor(v.x*400.),floor(q*9.))));l+=r*.12;vec2 e=v-.5;l*=1.-dot(e,e)*1.1;gl_FragColor=vec4(vec3(1.02,.97,.86)*max(l,0.)*.95,1.); }`});
-  { const i=new THREE.TextureLoader().load('assets/odeon/film.jpg');i.colorSpace=THREE.SRGBColorSpace;i.anisotropy=4;film.uniforms.t.value=i; }
+  { const i=new THREE.TextureLoader().load(src('assets/odeon/film.jpg'));i.colorSpace=THREE.SRGBColorSpace;i.anisotropy=4;film.uniforms.t.value=i; }
   add(im.enseigne,mL);add(im.ecran,film);const ev=add(im.verre,mV);{const a=im.ecran.mesh(film).geometry;M.find(e=>e.material===film).geometry.setAttribute('uv',a.attributes.aUv);ev.geometry.setAttribute('uv',ev.geometry.attributes.aUv);ev.geometry.deleteAttribute('color');}
   const lum=new THREE.Color(1,.76,.47); ev.onBeforeRender=()=>{const d=U.uDay.value;vol.uJour.value.set(1,.93,.74).multiplyScalar(1.15*Math.max(d,.004));vol.uLum.value.copy(lum).multiplyScalar(.98);mV.color.setRGB(1,.95,.86).multiplyScalar(.20+1.05*d);mL.color.setScalar(2.4);film.uniforms.k.value=U.uTime.value/7;film.uniforms.q.value=U.uTime.value;};
   // ================= circulation

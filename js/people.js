@@ -1,7 +1,8 @@
+import { file, PETIT, ECO } from './appareil.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { MeshoptSimplifier } from 'three/addons/libs/meshopt_simplifier.module.js';
-import { U, lit, loadImg, rng, contactMaterial } from './materials.js';
+import { U, lit, loadImg, rng, contactMaterial, libereTex } from './materials.js';
 import { Rig, CL, NC, NF, GAIT } from './pose.js';
 import { W } from './world.js';
 export { CL };
@@ -12,9 +13,9 @@ const TOPS=['#e9e6de','#24272d','#2e4a6b','#8c2f2c','#c9b79a','#5d7263','#7c8fa3
 const NUA=[[1,1,1],[1,1,1],[1,1,1],[.74,.84,1.06],[1.14,.92,.80],[.62,.66,.72],[1.16,1.10,.94],[.80,1.0,.84],[1.10,.80,.82],[.86,.80,1.0]];
 export const HTS={h01:1.78,h02:1.81,h03:1.74,h04:1.83,h05:1.72,h06:1.80,h07:1.84,h08:1.77,h11:1.80,h12:1.79,h13:1.76,h16:1.86,h17:1.73,h20:1.82,g01:1.70,g02:1.66,g03:1.64,g04:1.71,g05:1.63,g07:1.68,g08:1.67,g09:1.72,g12:1.65,g15:1.69,g17:1.70,v1:1.71,v2:1.75,hj:1.90,hs:1.90,fj:1.60,fs:1.60,e1:1.33,e2:1.40,e3:1.35,e4:1.42};
 export async function loadPeople(scene,Q,progress){
-  const meta=await(await fetch('assets/people/people.json')).json(); await MeshoptSimplifier.ready; const S=Q===0?512:1024,NL=meta.layers; const tex=new Uint8Array(S*S*4*NL); const cv=document.createElement('canvas');cv.width=cv.height=S;const g=cv.getContext('2d',{willReadFrequently:true});
-  const ims=await Promise.all(Array.from({length:NL},(_,i)=>Promise.all([loadImg(`assets/people/L${i}.webp`),meta.alpha[i]?loadImg(`assets/people/L${i}a.webp`):null]))); ims.forEach(([a,b],l)=>{ g.drawImage(a,0,0,S,S);const o=S*S*4*l;tex.set(g.getImageData(0,0,S,S).data,o); if(b){g.drawImage(b,0,0,S,S);const d=g.getImageData(0,0,S,S).data;for(let i=0;i<S*S;i++)tex[o+i*4+3]=d[i*4];} });
-  const T=new THREE.DataArrayTexture(tex,S,S,NL);T.format=THREE.RGBAFormat;T.colorSpace=THREE.SRGBColorSpace;T.generateMipmaps=true;T.minFilter=THREE.LinearMipmapLinearFilter;T.magFilter=THREE.LinearFilter;T.anisotropy=4;T.needsUpdate=true; progress('Visages et vêtements');
+  const meta=await(await fetch('assets/people/people.json')).json(); await MeshoptSimplifier.ready; const S=ECO?256:PETIT?384:Q===0?512:1024,NL=meta.layers; let tex=new Uint8Array(S*S*4*NL); const cv=document.createElement('canvas');cv.width=cv.height=S;const g=cv.getContext('2d',{willReadFrequently:true});
+  await file(Array.from({length:NL}),PETIT?6:24,async(_,l)=>{ const [a,b]=await Promise.all([loadImg(`assets/people/L${l}.webp`),meta.alpha[l]?loadImg(`assets/people/L${l}a.webp`):null]); g.drawImage(a,0,0,S,S);const o=S*S*4*l;tex.set(g.getImageData(0,0,S,S).data,o); if(b){g.drawImage(b,0,0,S,S);const d=g.getImageData(0,0,S,S).data;for(let i=0;i<S*S;i++)tex[o+i*4+3]=d[i*4];} });
+  const T=new THREE.DataArrayTexture(tex,S,S,NL);T.format=THREE.RGBAFormat;T.colorSpace=THREE.SRGBColorSpace;T.generateMipmaps=true;T.minFilter=THREE.LinearMipmapLinearFilter;T.magFilter=THREE.LinearFilter;T.anisotropy=4;T.needsUpdate=true;libereTex(T);tex=null; progress('Visages et vêtements');
   const PP=await Promise.all(meta.people.map(async p=>{ const r=await fetch(`assets/people/${p.n}.bin`);const b=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); const n=p.v; let o=0; const pq=new Int16Array(b,o,n*3);o+=n*6;const uv=new Uint16Array(b.slice(o,o+n*4));o+=n*4;const wi=new Uint8Array(b.slice(o,o+n*4));o+=n*4;const ww=new Uint8Array(b.slice(o,o+n*4));o+=n*4;const ex=new Uint8Array(b.slice(o,o+n*2));o+=n*2;o=Math.ceil(o/4)*4;const idx=new Uint32Array(b.slice(o,o+p.t*12));
     const pos=new Float32Array(n*3);for(let i=0;i<n*3;i++)pos[i]=pq[i]/p.q; const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(pos,3));
     // normales lissees par position (coutures d'UV)
@@ -23,8 +24,8 @@ export async function loadPeople(scene,Q,progress){
     const base=[];for(let t=0;t<idx.length;t+=3)if(ex[idx[t]*2+1]!==6)base.push(idx[t],idx[t+1],idx[t+2]); const bi=new Uint32Array(base); const simp=(k,e)=>MeshoptSimplifier.simplify(bi,pos,3,Math.floor(bi.length*k/3)*3,e,['Prune'].filter(()=>MeshoptSimplifier.useExperimentalFeatures))[0]; const lods=[idx,...(p.t>14000?[simp(.36,.012),simp(.09,.05)]:[simp(.55,.012),simp(.16,.05)])];
     return {...p,G,lods,rig:new Rig(meta,p),pos,wi,ww,ex,idx}; })); progress('Squelettes et démarches');
   // ---- table de poses
-  const nb=meta.bones.length,TW=nb*3,PO=[]; PP.forEach(p=>{ const k=PP.find(q=>q!==p&&q.pr!==undefined&&q.j.length===p.j.length&&q.j.every((v,i)=>v.every((x,l)=>Math.abs(x-p.j[i][l])<.002))); if(k)p.pr=k.pr;else{p.pr=PO.length;PO.push(p);} }); const rows=PO.length*NC*NF; const pose=new Float32Array(TW*rows*4); PP.forEach((p,pi)=>{ p.stride={0:p.rig.stride(0),7:p.rig.stride(7),8:p.rig.stride(8),10:p.rig.stride(10),13:p.rig.stride(13),24:p.rig.stride(24),26:p.rig.stride(26),27:p.rig.stride(27)}; if(PO[p.pr]===p)for(let c=0;c<NC;c++)for(let f=0;f<NF;f++)p.rig.eval(c,f/NF,pose,((p.pr*NC+c)*NF+f)*TW*4); p.sc=HTS[p.n]/p.h; });
-  const RH=8192,NB=Math.ceil(rows/RH),pg=new Float32Array(TW*NB*RH*4); for(let r=0;r<rows;r++) pg.set(pose.subarray(r*TW*4,(r+1)*TW*4),((r%RH)*NB+((r/RH)|0))*TW*4); const pt=new THREE.DataTexture(pg,TW*NB,RH,THREE.RGBAFormat,THREE.FloatType);pt.needsUpdate=true; crowd.PP=PP;crowd.pose=pose;crowd.TW=TW;
+  const nb=meta.bones.length,TW=nb*3,PO=[]; PP.forEach(p=>{ const k=PP.find(q=>q!==p&&q.pr!==undefined&&/^[hf][js]$/.test(p.n)===/^[hf][js]$/.test(q.n)&&q.j.length===p.j.length&&q.j.every((v,i)=>v.every((x,l)=>Math.abs(x-p.j[i][l])<.002))); if(k)p.pr=k.pr;else{p.pr=PO.length;PO.push(p);} }); const rows=PO.length*NC*NF; const pose=new Float32Array(TW*rows*4); PP.forEach((p,pi)=>{ p.sc=p.rig.sc=HTS[p.n]/p.h; p.stride={0:p.rig.stride(0),7:p.rig.stride(7),8:p.rig.stride(8),10:p.rig.stride(10),13:p.rig.stride(13),24:p.rig.stride(24),26:p.rig.stride(26),27:p.rig.stride(27)}; if(PO[p.pr]===p)for(let c=0;c<NC;c++)for(let f=0;f<NF;f++)p.rig.eval(c,f/NF,pose,((p.pr*NC+c)*NF+f)*TW*4); });
+  const RH=8192,NB=Math.ceil(rows/RH),pg=new Float32Array(TW*NB*RH*4); for(let r=0;r<rows;r++) pg.set(pose.subarray(r*TW*4,(r+1)*TW*4),((r%RH)*NB+((r/RH)|0))*TW*4); const pt=new THREE.DataTexture(pg,TW*NB,RH,THREE.RGBAFormat,THREE.FloatType);pt.needsUpdate=true;libereTex(pt); crowd.PP=PP;crowd.pose=pose;crowd.TW=TW;
   const uni={uPose:{value:pt},uTex:{value:T}};
   const VP='attribute vec2 aT;attribute vec4 aI,aWt;attribute vec2 aX;attribute vec4 iP,iA,iB,iL;attribute vec3 iT,iO,iH;varying vec2 vT;varying float vL_,vK;varying vec3 vTint,vRp;varying float vMan;uniform highp sampler2D uPose;\n'
    +'mat3x4 bn(int r,int b){ int x=b*3+(r>>13)*'+TW+';r=r&8191; return mat3x4(texelFetch(uPose,ivec2(x,r),0),texelFetch(uPose,ivec2(x+1,r),0),texelFetch(uPose,ivec2(x+2,r),0));}\n'
@@ -94,7 +95,7 @@ const POIDS={h01:[10,2],h05:[7,5],h06:[7,8],h08:[8,5],h11:[8,4],h16:[10,3],h20:[
 // tenue selon l'heure : leger le jour, veste et echarpe le soir ; quelques etourdis de chaque cote
 export const soir=h=>h>=19.2||h<8.3?1:h>18?(h-18)/1.2*.9:h<10?(10-h)/1.7*.9:0;
 const NP=()=>{ const s=soir(crowd.hour??14),L=[];let t=0;for(const n in POIDS){const i=crowd.PP.findIndex(p=>p.n===n);if(i<0)continue;t+=POIDS[n][0]*(1-s)+POIDS[n][1]*s;L.push([i,t]);} const u=R()*t;for(const [i,q] of L)if(u<q)return i;return 0; };
-export const enfant=()=>{const n=pick(['e1','e1','e1','e2','e3','e3','e3','e4','e4']);return crowd.PP.findIndex(p=>p.n===n);};
+export const enfant=()=>{const n=pick(['e1','e1','e1','e3','e3','e4','e4']);return crowd.PP.findIndex(p=>p.n===n);};
 // un enfant n'a pas de telephone ; un adulte qui tient une main garde le bras baisse
 const SAGE={2:1,3:6,8:0,17:1};
 export const vendeur=()=>{const n=pick(['v1','v2','v1','v2','h17']);return crowd.PP.findIndex(p=>p.n===n);};
@@ -102,7 +103,7 @@ export function newAgent(x,z,o={}){ const a={x,z,yaw:R()*6.28,y:0,v:0,clip:CL.wa
 // fondu entre deux attitudes : retour en arriere possible en plein fondu, sinon la demande attend la fin du precedent
 const PARFUM=['#f2e3b8','#5a3320','#d9576a','#a9bf6a','#f6f1e4','#e9b64a','#c98f5a'].map(C),GLACE={0:24,8:24,10:24,1:25,2:25,3:25,4:25,6:25,9:25,17:25,18:25};
 export function setClip(a,c){ if(a.enf)c=SAGE[c]??c; if(a.glace)c=GLACE[c]??c; else if((c===0||c===10||c===8)&&a.main){ if(a.main.dead||a.main.main!==a||a.main.st!=='walk'||a.st!=='walk')a.main=null;else c=a.enf?26:27; } if(a.clip===c){a.nx=undefined;return;} if(a.bl>.02){ if(c===a.c2){const q=a.clip,f=a.ph;a.clip=c;a.ph=a.ph2;a.c2=q;a.ph2=f;a.bl=1-a.bl;a.nx=undefined;}else a.nx=c;return; } a.c2=a.clip;a.ph2=a.ph;a.bl=1;a.clip=c;a.nx=undefined;if(!(GAIT.has(c)&&GAIT.has(a.c2)))a.ph=GAIT.has(c)?(R()<.5?.08:.58):R(); }
-const PER={4:6.5,2:7,1:8.5,11:7.5,12:11,14:5.5,15:4,16:6,17:6,18:6.5,20:4.2,21:10,28:6};
+const PER={4:6.5,2:7,1:8.5,11:7.5,12:11,14:5.5,15:4,16:6,17:6,18:6.5,20:4.2,21:10,28:6,29:7,30:2.7,31:1.9};
 // avance des deux phases : demarches synchronisees, foulee proportionnelle au chemin parcouru
 export function advance(a,dt,rate=3.2){ a.bl=Math.max(0,a.bl-dt*rate); if(a.nx!==undefined&&a.bl<=.02){const c=a.nx;a.nx=undefined;setClip(a,c);} const P=crowd.PP[a.p],per=c=>PER[c]||9,g=GAIT.has(a.clip),g2=GAIT.has(a.c2),w=a.bl*a.bl*(3-2*a.bl),L=c=>P.stride[c]*a.sc; let s; if(g){s=g2&&w>0?L(a.clip)*(1-w)+L(a.c2)*w:L(a.clip);a.ph+=a.v*dt/s;}else a.ph+=dt/per(a.clip); if(g2)a.ph2=g?a.ph:a.ph2+Math.max(a.v,.25*w)*dt/L(a.c2);else a.ph2+=dt/per(a.c2); }
 function putOnEdge(a,ei,t){ const e=ED[ei];a.e=ei;a.to=R()<.5?e.a:e.b;a.off=(R()*2-1)*Math.max(.1,Math.min(3.2,e.w-.45));const f=ND[a.to===e.a?e.b:e.a],g=ND[a.to];const L=e.L||1,ux=(g[0]-f[0])/L,uz=(g[1]-f[1])/L;const s=a.to===e.b?t:1-t;a.x=f[0]+(g[0]-f[0])*s-uz*a.off;a.z=f[1]+(g[1]-f[1])*s+ux*a.off;a.yaw=Math.atan2(ux,uz); }

@@ -1,4 +1,5 @@
 // Outils des grands interieurs : surfaces courbes, voutes d'ogives, piliers, galeries, et eclairage precalcule dans un volume.
+import { src } from './appareil.js';
 import * as THREE from 'three';
 import { Geo, offset, strip } from './geo.js';
 import { lit, ARR, U, LAY } from './materials.js';
@@ -56,4 +57,4 @@ vec3 h3(vec2 p){ vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));q+=dot(q,q.yx
 export function marbreNef(vol){ return lit(new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,metalness:0}),{key:'nefs',uni:{...vol},v:'attribute float aO;varying float vO;varying vec3 vNw;\n',vm:'vO=aO;vNw=normal;',f:VOL+'varying float vO;varying vec3 vNw;float AOc;vec4 n3(float k){ vec3 w=abs(vNw);w=w*w*w;w/=w.x+w.y+w.z;vec3 p=vW*k;return texture2D(uN,p.zy)*w.x+texture2D(uN,p.xz)*w.y+texture2D(uN,p.xy)*w.z; }\n',
   map:`vec4 q0=n3(.6),q1=n3(2.1),q3=n3(14.); float cav=1.-smoothstep(.25,.85,vO); vec3 al=diffuseColor.rgb*(.90+.10*q0.r+.08*q1.g); al*=mix(1.,.86,smoothstep(.60,.70,q0.b)*.5); al=mix(al,al*vec3(.62,.55,.45),cav*.75); diffuseColor.rgb=al*(.97+.06*q3.a); AOc=mix(.34,1.,vO);`,rough:'float roughnessFactor=.42+.25*q1.r;',emi:'',after:fin('.6','.45')}); }
 let arr=null;const W_arr=()=>arr; export const donneTextures=a=>{arr=a;};
-export function image(url,{rep=false,srgb=true}={}){ const t=new THREE.Texture();t.colorSpace=srgb?THREE.SRGBColorSpace:THREE.NoColorSpace;t.anisotropy=8;if(rep)t.wrapS=t.wrapT=THREE.RepeatWrapping;const i=new Image();i.onload=()=>{t.image=i;t.needsUpdate=true;};i.src=url;return t; }
+export function image(url,{rep=false,srgb=true}={}){ const t=new THREE.Texture();t.colorSpace=srgb?THREE.SRGBColorSpace:THREE.NoColorSpace;t.anisotropy=8;if(rep)t.wrapS=t.wrapT=THREE.RepeatWrapping;const i=new Image();i.onload=()=>{t.image=i;t.needsUpdate=true;};i.src=src(url);return t; }

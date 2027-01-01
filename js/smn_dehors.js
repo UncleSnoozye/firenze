@@ -1,5 +1,6 @@
 // Santa Maria Novella, l'exterieur complet : facade d'Alberti, mur des avelli et cimetiere, nef et bas-cotes, transept, choeur, chapelles, clocher.
 // Repere local : a vers l'est, b vers le nord depuis le milieu de la facade (plan OpenStreetMap, axe incline de 1,9 degre).
+import { src } from './appareil.js';
 import * as THREE from 'three';
 import { LAY, rng } from './materials.js';
 import { Geo, norm, ngon, cw } from './geo.js';
@@ -20,7 +21,7 @@ const croixFleur=(f,a,y,r,o)=>{ f.box(a-.035,a+.035,y-r*.8,y+r*.8,o,o+.04);f.box
 const sarcophage=(f,c,w,y0,y1,o,k=0)=>{ const u=w*2/3,h=y1-y0; for(let i=0;i<3;i++){ const a=c-w+u*(i+.5);f.frame(a-u/2+.03,a+u/2-.03,y0+.04,y1-.04,o,.055,CV,.04);f.m(ma,CV);(i+k)%2?croixFleur(f,a,(y0+y1)/2,h*.33,o):ecu(f,a,y0+h*.14,u*.29,h*.70,o); } };
 
 export function santaMariaNovella({S,W,statues,scene}){
-  const ROOF=W.ROOFC[1],inc=new Incrust(),tf=new THREE.TextureLoader().load('assets/smn/facciata.jpg'),sec=(a,b)=>{const p=P(a,b);return S(p[0],p[1]);}; const pierre=(f,c=PIE,t=0)=>f.m(LAY.oldstone,c,t);
+  const ROOF=W.ROOFC[1],inc=new Incrust(),tf=new THREE.TextureLoader().load(src('assets/smn/facciata.jpg')),sec=(a,b)=>{const p=P(a,b);return S(p[0],p[1]);}; const pierre=(f,c=PIE,t=0)=>f.m(LAY.oldstone,c,t);
   tf.colorSpace=THREE.SRGBColorSpace;tf.anisotropy=8;inc.fr=new Incrust(tf); // fresques d'Ulisse Ciocchi, 1616-1618
   facade(sec(0,2),inc,W,statues,ROOF);
   const {arch,versant,lancette,oculus,paroi,rosace,lesene,pignon,rampArcs,quad,fleche,gablets,pinacle,tourelle}=atelier({S,W,statues},{O:OR,A:EA,B:EB,ROOF});

@@ -1,5 +1,6 @@
 // Santa Maria Novella : dessin des marqueteries de marbre (blanc de Carrare, serpentine de Prato, rose de Maremme).
 // Tout est trace en metres, d'apres l'observation de photographies ; aucune photo n'est utilisee.
+import { src, PETIT } from './appareil.js';
 import * as THREE from 'three';
 import { rng, lit } from './materials.js';
 const N=4096,B='#e7e1d5',V='#66776b',RZ='#a88783',CR='#ddd2bd',T=Math.PI*2,C=Math.cos,S=Math.sin;
@@ -14,7 +15,9 @@ const UP=.8; export const VB=[-14.9,16.98+UP,.55],VH=[-8.35,22.69+UP,.53],VC=[[-
 const cat=(P,n=6)=>{ const o=[]; for(let i=0;i<P.length-1;i++){ const a=P[Math.max(0,i-1)],b=P[i],c=P[i+1],d=P[Math.min(P.length-1,i+2)]; for(let k=0;k<n;k++){ const t=k/n; o.push([0,1].map(j=>.5*(2*b[j]+(c[j]-a[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t*t+(3*b[j]-a[j]-3*c[j]+d[j])*t*t*t))); } } o.push(P[P.length-1]); return o; };
 export const COURBE=cat(VC,4);
 export const contourVolute=()=>{ const p=[[-7.85,16.28],[-14.9,16.28]]; for(let i=0;i<=9;i++){const t=(-90-115*i/9)*Math.PI/180;p.push([VB[0]+C(t)*VB[2],VB[1]+S(t)*VB[2]]);} p.push(...COURBE.slice(1,-1)); for(let i=0;i<=12;i++){const t=(-114-246*i/12)*Math.PI/180;p.push([VH[0]+C(t)*VH[2],VH[1]+S(t)*VH[2]]);} return p; };
-export function atlas(){
+// l'atlas est calcule une fois pour toutes dans assets/smn/atlas.webp ; dessine() le refait (outil de developpement)
+export function atlas(){ const t=new THREE.TextureLoader().load(src('assets/smn/atlas.webp'));t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=PETIT?4:16;return t; }
+export function dessine(){
   const c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d'),R=rng(1470);
   const ton=(h,v=.07)=>{ const n=parseInt(h.slice(1),16),k=1+(R()-.5)*2*v,t=(R()-.5)*6; return `rgb(${Math.min(255,(n>>16)*k+t)|0},${Math.min(255,(n>>8&255)*k)|0},${Math.min(255,(n&255)*k-t)|0})`; };
   let z; const zone=(q,f)=>{ z=q;g.save();g.setTransform(1,0,0,1,0,0);g.beginPath();g.rect(z.x-4,z.y-4,z.w*z.k+8,z.h*z.k+8);g.clip();g.setTransform(z.k,0,0,-z.k,z.x-z.a0*z.k,z.y+z.y1*z.k);f();g.restore(); };
@@ -84,7 +87,7 @@ export function atlas(){
   zone(Z.O,()=>{ bloc(-2.15,0,0,6.55,B,1,.45);bloc(-2.15,0,0,.55,'#8a785e',.8,.27);for(const y of[.9,1.9,2.9,3.55])bloc(-2.15,y-.17,0,y,V,.4);const pi=arcs(1.5,5.0,1.75),po=arcs(2.05,5.75,2.3);claveaux(pi,po,25);trait(arcs(2.1,5.85,2.36),B,.10);trait(arcs(2.14,5.95,2.42),'rgba(50,48,40,.5)',.02);salir(1.2); });
   // ---------- sgraffites de la chapelle de la Pura
   zone(Z.G,()=>{ const F='#cdbd9f',D='#7c6a50',E='#a8967a';bloc(-6,0,6,7.3,F,3,1.5,.02);const cad=(x0,y0,x1,y1,k=.0)=>{for(const [d,w,cc] of[[0,.10,D],[.2,.035,D],[.32,.05,E]]){const e=k&&!d?k:k*.8,a=x0+d,b=x1-d,p=y0+d,q=y1-d;trait([[a+e,p],[b-e,p],[b,p+e],[b,q-e],[b-e,q],[a+e,q],[a,q-e],[a,p+e]],cc,w,true);}};for(const s of[-1,1]){for(let j=0;j<14;j++)bloc(s<0?-6:5.25,j*.52+.04,s<0?-5.25+(j%2?.0:-.2):6,j*.52+.48,E,.8,1);for(const y of[.35,5.25])cad(s*3.1-1.9,y,s*3.1+1.9,y+1.55,.35);cad(s*3.5-1.45,2.15,s*3.5+1.45,3.35,.45);cad(s*3.5-1.45,3.75,s*3.5+1.45,4.95,.45);for(const y of[1.12,6.02]){trait([[s*3.1-1.2,y],[s*3.1,y+.38],[s*3.1+1.2,y],[s*3.1,y-.38]],D,.06,true);}}for(const y of[1.1,6.1]){cercle(0,y,.5,D,.09);cercle(0,y,.3,E,.05);disque(0,y,.12,D);}cercle(0,3.55,1.62,D,.09);cercle(0,3.55,1.42,E,.05);salir(1.6); });
-  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=16;return t; }
+  return c; }
 // recepteur de geometrie compatible avec Fac : les polygones prennent leur dessin dans l'atlas
 export class Incrust{
   constructor(tex=null){ this.tex=tex;this.P=[];this.Q=[];this.T=[];this.I=[];this.z=Z.B;this.f=null;this.sa=null;this.color=[1,1,1]; }

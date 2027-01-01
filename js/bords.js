@@ -1,0 +1,20 @@
+// Limites de la promenade : la ou une rue sort du plan, des barrieres de chantier la ferment (transenne grises, chevalets rouges et blancs, feu orange la nuit).
+import { Mod } from './modeles.js';
+const C=Math.cos,S=Math.sin;
+export const BORDS={
+  // barriere metallique de ville, 2 m
+  transenna(){ const m=new Mod(),g='#8f9493',o={me:.55,ro:.42}; m.tube([[-.97,.20,0],[-.97,1.04,0],[-.91,1.10,0],[.91,1.10,0],[.97,1.04,0],[.97,.20,0]],.019,g,{...o,s:22,n:8}); m.tube([[-.97,.22,0],[.97,.22,0]],.016,g,{...o,s:1,n:8}); for(let i=1;i<14;i++)m.cyl(.0065,.0065,.88,-.97+i*1.94/14,.22,0,g,{...o,n:6}); for(const s of[-1,1]){ m.tube([[s*.72,.03,-.27],[s*.72,.20,-.05],[s*.72,.24,0],[s*.72,.20,.05],[s*.72,.03,.27]],.016,g,{...o,s:12,n:7}); m.box(.05,.03,.07,s*.72,0,.26,'#2b2b2a',{ro:.9}).box(.05,.03,.07,s*.72,0,-.26,'#2b2b2a',{ro:.9}); m.tor(.028,.007,s*.985,.80,0,g,{...o,m:5,n:12}); } m.box(.62,.20,.006,0,.66,.014,'#f0efe9',{ro:.5}).box(.62,.20,.006,0,.66,-.014,'#f0efe9',{ro:.5}); for(const z of[.0185,-.0185])for(let i=0;i<3;i++)m.box(.10,.20,.002,-.20+i*.20,.66,z,'#c4231d',{ro:.45}); return m.geo(); },
+  // chevalet raye, lanterne de chantier
+  cavalletto(){ const m=new Mod(),b='#d9d4c8'; for(const s of[-1,1])for(const t of[-1,1])m.tube([[s*.66,1.0,t*.02],[s*.72,.0,t*.30]],.018,'#6d7072',{me:.4,ro:.5,s:1,n:7}); for(const [y,h] of[[.78,.20],[.42,.16]]){ m.box(1.5,h,.025,0,y,0,b,{ro:.55}); for(const z of[.0145,-.0145])for(let i=0;i<5;i++){ const q=m; q.box(.15,h,.003,-.60+i*.30,y,z,'#c4231d',{ro:.45}); } } m.cyl(.05,.05,.05,.55,1.0,0,'#22211f',{n:14}).lat([[.062,0],[.066,.05],[.060,.12],[.03,.15],[0,.155]],.55,1.05,0,'#e88a1c',{n:16,ro:.25,k:'lampe'}); return m.geo(); },
+  cono(){ const m=new Mod(); m.box(.30,.025,.30,0,0,0,'#25211f',{ro:.9}).lat([[.125,0],[.115,.02],[.030,.48],[.022,.50],[0,.50]],0,.025,0,'#d9431c',{n:20,ro:.55}); for(const [y,h] of[[.17,.07],[.31,.055]])m.lat([[.1205-.19*y,0],[.1205-.19*(y+h),h]],0,y+.025,0,'#f1efe8',{n:20,ro:.4}); return m.geo(); } };
+// pose les barrieres et ramene les bouts de rue du cote ouvert ; renvoie les lignes fermees
+export function fermer(W,met,R){ const N=W.map.nodes,E=W.map.edges,[X0,X1,Y0,Y1]=W.bounds,bord=(x,z)=>Math.min(x-X0,X1-x,-z-Y0,Y1+z),F=[]; const libre=(x,z)=>W.sdf(x,z)>.16&&!W.isWater(x,z);
+  for(const e of E){ let a=N[e[0]],b=N[e[1]];if(bord(a[0],-a[1])<bord(b[0],-b[1]))[a,b]=[b,a]; const da=bord(a[0],-a[1]),db=bord(b[0],-b[1]);if(db>9||da<=9)continue; const t=(da-9)/(da-db),x=a[0]+(b[0]-a[0])*t,z=-(a[1]+(b[1]-a[1])*t),L=Math.hypot(b[0]-a[0],b[1]-a[1])||1,ux=(b[0]-a[0])/L,uz=-(b[1]-a[1])/L,px=-uz,pz=ux;
+    if(!libre(x,z)||F.some(q=>Math.hypot(q.x-x,q.z-z)<3.5))continue; let g=0,d=0;while(g<13&&libre(x-px*(g+.3),z-pz*(g+.3)))g+=.3;while(d<13&&libre(x+px*(d+.3),z+pz*(d+.3)))d+=.3; const l=g+d;if(l<1.2)continue; F.push({x,z,ux,uz,px,pz,g,d}); }
+  // les rues se terminent avant la barriere
+  for(const n of N){ const x=n[0],z=-n[1],b=bord(x,z);if(b>13)continue;let m=1e9,q=null;for(const f of F){const k=Math.hypot(f.x-x,f.z-z);if(k<m){m=k;q=f;}}if(q&&m<26){const s=(x-q.x)*q.ux+(z-q.z)*q.uz;if(s>-2.2){n[0]=q.x-q.ux*2.6;n[1]=-(q.z-q.uz*2.6);}} }
+  const mis=[],seul=(x,z,r)=>{for(const q of mis)if(Math.hypot(q[0]-x,q[1]-z)<r)return false;mis.push([x,z]);return true;};
+  for(const f of F){ const l=f.g+f.d,yaw=Math.atan2(f.ux,f.uz),n=Math.max(1,Math.floor((l+.25)/2.08)),pas=Math.min(2.08,l/n),c=(f.d-f.g)/2; for(let i=0;i<n;i++){ const s=c+(i-(n-1)/2)*pas,av=(R()-.5)*.14; if(seul(f.x+f.px*s,f.z+f.pz*s,1.3))met('transenna',f.x+f.px*s+f.ux*av,f.z+f.pz*s+f.uz*av,yaw+(R()-.5)*.07,{o:[1.0,.28,.42]}); }
+    if(l>3){ const s=c+(R()-.5)*(l-2.4)*.5;if(seul(f.x+f.px*s-f.ux*1.15,f.z+f.pz*s-f.uz*1.15,.9)&&!mis.cav?.some(q=>Math.hypot(q[0]-f.x,q[1]-f.z)<9)&&(mis.cav??=[]).push([f.x,f.z]))met('cavalletto',f.x+f.px*s-f.ux*1.15,f.z+f.pz*s-f.uz*1.15,yaw+(R()-.5)*.25,{r:.5,o:[.8,.34,.5]}); for(const k of[-1,1])if(l>4.4){const q=c+k*(l/2-.45);met('cono',f.x+f.px*q-f.ux*.75,f.z+f.pz*q-f.uz*.75,R()*6,{o:[.2,.2,.7]});} }
+    for(let s=-f.g-.2;s<=f.d+.2;s+=.4)for(const k of[0,.5])W.stampDur(f.x+f.px*s+f.ux*k,f.z+f.pz*s+f.uz*k,.22); }
+  return F; }

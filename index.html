@@ -40,5 +40,14 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}button
 <div id="mqui"><span>Tu joues</span><button id="mjules" aria-pressed="true">Jules</button><button id="mmarie" aria-pressed="false">Marie</button></div><div id="mnote" role="status"></div></div>
 <div id="mh"><div id="mheure"></div><svg id="msol" viewBox="0 0 320 112" role="slider" tabindex="0" aria-label="Heure de la journée" aria-valuemin="0" aria-valuemax="24"><defs><clipPath id="mc1"><rect x="0" y="0" width="320" height="56"/></clipPath></defs><path id="mnuit"/><path id="mcourbe" clip-path="url(#mc1)"/><line x1="10" x2="310" y1="56" y2="56" stroke="#f3e3c2" stroke-opacity=".3"/><g id="mastre"><circle class="halo" r="15"/><circle r="8"/></g></svg></div></div><div id="mvoile"></div>
 <div id="load"><h1>Firenze</h1><div id="track"><div id="bar"></div></div><div id="ltxt">Chargement…</div></div>
-<script>function relance(){const n=+(sessionStorage.fzr||0);if(n<4){sessionStorage.fzr=n+1;setTimeout(()=>location.reload(),600);}else{sessionStorage.fzr=0;const e=document.getElementById('ltxt');e.textContent='Le jeu ne répond pas. Ferme la fenêtre du serveur, relance Lancer.bat, puis recharge la page.';e.classList.add('err');}}</script>
+<script>
+var fzLan=/^(localhost|127\.|192\.168\.|10\.|172\.)/.test(location.hostname);
+function fzDit(t){var e=document.getElementById('ltxt');e.textContent=t;e.classList.add('err');}
+function relance(){var n=+(sessionStorage.fzr||0);if(n<4){sessionStorage.fzr=n+1;setTimeout(function(){location.reload();},600);}else{sessionStorage.fzr=0;fzDit(fzLan?'Le jeu ne répond pas. Ferme la fenêtre du serveur, relance Lancer.bat, puis recharge la page.':'Le jeu ne se charge pas. Vérifie la connexion, puis recharge la page.');}}
+(function(){var S=window.HTMLScriptElement,ok=S&&S.supports&&S.supports('importmap'),gl=null;try{gl=document.createElement('canvas').getContext('webgl2');}catch(e){}
+if(!ok||!window.DecompressionStream){window.fzVieux=1;fzDit('Ce navigateur est trop ancien pour le jeu. Il faut Safari 16.4 ou plus (iPhone : Réglages, Général, Mise à jour), ou une version récente de Chrome, Edge ou Firefox.');}
+else if(!gl){window.fzVieux=1;fzDit('La 3D (WebGL 2) n’est pas disponible dans ce navigateur. Ouvre le jeu dans Safari ou Chrome plutôt que dans une application, et désactive l’économie d’énergie.');}
+else{var x=gl.getExtension('WEBGL_lose_context');x&&x.loseContext();}
+addEventListener('error',function(e){var l=document.getElementById('load');if(e.message&&l&&!l.classList.contains('off')&&!window.__g)fzDit('Le chargement a échoué : '+e.message);});})();
+</script>
 <script type="module" src="js/main.js" onload="sessionStorage.fzr=0" onerror="relance()"></script></body></html>

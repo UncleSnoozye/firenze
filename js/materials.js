@@ -1,3 +1,4 @@
+import { src, file, PETIT } from './appareil.js';
 import * as THREE from 'three';
 // ---- uniformes partages par tous les materiaux
 export const U = { uTime:{value:0}, uNight:{value:0}, uLamp:{value:null}, uLB:{value:new THREE.Vector4(0,0,1,1)}, uWind:{value:1}, uSky:{value:null}, uDist:{value:null}, uN:{value:null}, uDay:{value:1}, uLg:{value:Array.from({length:12},()=>new THREE.Vector4())}, uLr:{value:Array.from({length:12},()=>new THREE.Vector4())} };
@@ -5,7 +6,10 @@ export const U = { uTime:{value:0}, uNight:{value:0}, uLamp:{value:null}, uLB:{v
 export const LAY = { plaster:0, ashlar:1, rustic:2, oldstone:3, marble:4, duomo:5, frieze:6, bands:7, paving:8, asphalt:9, grass:10, roof:11, bark:12, wood:13, carved:14, brick:15, stain:16, bronze:17, slabs:18 };
 const SCALE = [2.6,1.25,2.3,2.3,2.6,6.6,.9,2.6,1.25,4,3,2.4,1.6,2,1,2.1,3.1];
 const FILES = ['rough_plaster_broken','rock_surface','quarry_wall','medieval_blocks_05','fi_marble','fi_panels','fi_frieze',null,null,null,'leafy_grass','clay_roof_tiles_02','bark_platanus',null,'fi_carved','red_brick_plaster_patch_02','worn_mossy_plasterwall'];
-export const loadImg = u => new Promise((ok,ko)=>{ const i=new Image(); i.onload=()=>ok(i); i.onerror=()=>ko(new Error('image '+u)); i.src=u; });
+// rend la memoire d'une texture calculee des qu'elle est sur la carte graphique (fonction a part : aucune fermeture ne garde les donnees)
+export const libereTex=t=>{ t.onUpdate=()=>{t.image.data=null;};return t; };
+export const rouge=d=>{ const o=new Uint8Array(d.length/4);for(let i=0;i<o.length;i++)o[i]=d[i*4];return o; };
+export const loadImg = u => new Promise((ok,ko)=>{ const i=new Image(); i.onload=()=>ok(i); i.onerror=()=>ko(new Error('image '+u)); i.src=src(u); });
 const canvas=(s,h=s)=>{ const c=document.createElement('canvas'); c.width=s;c.height=h; return [c,c.getContext('2d',{willReadFrequently:true})]; };
 export function rng(seed){ let a=(seed*2654435761)>>>0; return ()=>{ a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296; }; }
 function speckle(g,s,n,a,seed=1){ const r=rng(seed); for(let i=0;i<n;i++){ const v=r()<.5?0:255; g.fillStyle=`rgba(${v},${v},${v},${a*r()})`; const w=1+r()*r()*s/28; g.fillRect(r()*s,r()*s,w,w*(.4+r())); } }
@@ -16,18 +20,19 @@ function pattern(kind,s){
 }
 function heightToNormal(ctx,s,k){ const a=ctx.getImageData(0,0,s,s).data,o=new Uint8Array(s*s*2); for(let y=0;y<s;y++)for(let x=0;x<s;x++){ const p=(X,Y)=>a[(((Y+s)%s)*s+(X+s)%s)*4]; const dx=(p(x-1,y)-p(x+1,y))/255*k,dy=(p(x,y+1)-p(x,y-1))/255*k,l=1/Math.hypot(dx,dy,1); o[(y*s+x)*2]=(dx*l*.5+.5)*255;o[(y*s+x)*2+1]=(dy*l*.5+.5)*255; } return o; }
 export async function buildArrays(S,progress){
-  const n=SCALE.length, D=new Uint8Array(S*S*4*n), M=new Uint8Array(S*S*4*n), mean=new Float32Array(n*3).fill(1), L=v=>Math.pow(v/255,2.2);
+  const n=SCALE.length; let D=new Uint8Array(S*S*4*n), M=new Uint8Array(S*S*4*n); const mean=new Float32Array(n*3).fill(1), L=v=>Math.pow(v/255,2.2);
   const [c,g]=canvas(S); g.setTransform(1,0,0,-1,0,S); // v vers le haut
   const read=i=>{ g.clearRect(0,0,S,S); g.drawImage(i,0,0,S,S); return g.getImageData(0,0,S,S).data; };
   const avg=(d,l)=>{ const m=[0,0,0]; for(let i=0;i<d.length;i+=64) for(let k=0;k<3;k++) m[k]+=L(d[i+k]); for(let k=0;k<3;k++) mean[l*3+k]=m[k]/(d.length/64); };
-  await Promise.all(FILES.map(async(f,l)=>{ if(!f) return; const im=await Promise.all(['diff','nor','arm'].map(k=>loadImg(`assets/textures/${f}_${k}.jpg`)));
+  await file(FILES,PETIT?3:16,async(f,l)=>{ if(!f) return; const im=await Promise.all(['diff','nor','arm'].map(k=>loadImg(`assets/textures/${f}_${k}.jpg`)));
     const o=S*S*4*l; let d=read(im[0]); D.set(d,o); avg(d,l);
-    d=read(im[1]).slice(); const a=read(im[2]); for(let i=0;i<d.length;i+=4){ M[o+i]=d[i];M[o+i+1]=d[i+1];M[o+i+2]=a[i+1];M[o+i+3]=a[i]; } progress&&progress(); }));
+    d=read(im[1]).slice(); const a=read(im[2]); for(let i=0;i<d.length;i+=4){ M[o+i]=d[i];M[o+i+1]=d[i+1];M[o+i+2]=a[i+1];M[o+i+3]=a[i]; } progress&&progress(); });
   for(const [k,l] of [['asphalt',9],['wood',13]]){ const [a,b]=pattern(k,S); const o=S*S*4*l; const d=a.getContext('2d').getImageData(0,0,S,S).data; D.set(d,o); avg(d,l); const nn=heightToNormal(b.getContext('2d'),S,k==='asphalt'?1.6:2.2),ro=k==='asphalt'?225:150; for(let i=0;i<S*S;i++){ M[o+i*4]=nn[i*2];M[o+i*4+1]=nn[i*2+1];M[o+i*4+2]=ro;M[o+i*4+3]=255; } }
   mean.set([1,1,1],15); mean.set([1,1,1],18); // panneaux et mosaiques : couleurs propres
-  const mk=(d,srgb)=>{ const t=new THREE.DataArrayTexture(d,S,S,n); t.format=THREE.RGBAFormat;t.type=THREE.UnsignedByteType;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=true;t.anisotropy=8;if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;t.onUpdate=()=>{t.image.data=null}; return t; };
+  const mk=(d,srgb)=>{ const t=new THREE.DataArrayTexture(d,S,S,n); t.format=THREE.RGBAFormat;t.type=THREE.UnsignedByteType;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=true;t.anisotropy=8;if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;libereTex(t); return t; };
   const nt=new THREE.Texture(await loadImg('assets/textures/fi_noise.png')); nt.wrapS=nt.wrapT=THREE.RepeatWrapping;nt.anisotropy=4;nt.premultiplyAlpha=false;nt.needsUpdate=true; U.uN.value=nt;
-  return { uD:{value:mk(D,true)}, uM:{value:mk(M,false)}, uMean:{value:mean}, uScale:{value:new Float32Array(SCALE)} };
+  const tD=mk(D,true),tM=mk(M,false);D=M=null;
+  return { uD:{value:tD}, uM:{value:tM}, uMean:{value:mean}, uScale:{value:new Float32Array(SCALE)} };
 }
 // ---- patch commun : position monde, lanternes, lumiere du ciel par rue, poussiere
 export const SKYF=`

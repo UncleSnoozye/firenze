@@ -5,7 +5,7 @@ import { rng } from './materials.js';
 import { crowd, CL, newAgent, setClip, advance, souple, semer } from './people.js';
 import { troupe, dissoudre, rejoue } from './partage.js';
 const S=Math.sin,C=Math.cos,PI=Math.PI,TAU=PI*2,R=Math.random,pick=a=>a[(R()*a.length)|0],ang=d=>((d+PI*3)%TAU+TAU)%TAU-PI;
-const HOMMES='h01 h05 h08 h11 h16 h03 h13'.split(' '),FEMMES='g01 g02 g03 g08 g12 g17 g15 g05'.split(' '),ENFANTS=['e1','e2','e3','e4'];
+const HOMMES='h01 h05 h08 h11 h16 h03 h13'.split(' '),FEMMES='g01 g02 g03 g08 g12 g17 g15 g05'.split(' '),ENFANTS=['e1','e3','e4'];
 const GESTES={table:[CL.sit,CL.sit,CL.drink],assis:[CL.sit],cuisine:[CL.serve,CL.idle,CL.serve],fenetre:[CL.admire,CL.phone,CL.idle,CL.hips],regarde:[CL.admire,CL.hips,CL.point],cause:[CL.talk,CL.idle,CL.hips],courrier:[CL.serve,CL.idle],attend:[CL.phone,CL.idle]},SEANT=new Set(['table','assis']);
 const taille={appartement:[1,2,2,3,3,4],maison:[1,2,2,3,4,5],studio:[1,1,1,2],immeuble:[0,1,1,2,3]};
 // part du foyer presente : la journee on travaille, le soir on rentre, la nuit presque tout le monde dort
