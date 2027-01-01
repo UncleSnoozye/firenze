@@ -7,6 +7,8 @@ export const PIEDS=[]; export const SOLS=[0]; const sol=y=>SOLS.some(s=>Math.abs
 export const pied=(x,y,z,a,b,yaw,f=.62,r=0)=>PIEDS.push([x,y,z,a,b,yaw,f,r]);
 export const piedLigne=(p,q,y,f=.5)=>pied((p[0]+q[0])/2,y,(p[1]+q[1])/2,Math.hypot(q[0]-p[0],q[1]-p[1])/2,.01,Math.atan2(-(q[1]-p[1]),q[0]-p[0]),f);
 const demi=v=>THREE.DataUtils.toHalfFloat(+v||0);
+// L contient deja des demi-flottants encodes : on les relit tels quels, sans nouvelle conversion
+const demis=(u,s)=>{ return new THREE.BufferAttribute(typeof Float16Array!=='undefined'?new Float16Array(u.buffer,u.byteOffset,u.length):Float32Array.from(u,THREE.DataUtils.fromHalfFloat),s); };
 export class Geo{
   constructor(n=4096){ this.n=0;this.m=0;this.P=new Float32Array(n*3);this.N=new Int8Array(n*4);this.T=new Float32Array(n*2);this.C=new Uint8Array(n*4);this.L=new Uint16Array(n*4); /* demi-flottants */ this.l=[NaN,0,0,0];this.h=[0,0,0,0];this.I=new Uint32Array(n*2);
     this.color=[.8,.8,.8];this.layer=0;this.ground=0;this.band=-99;this.top=0; }
@@ -42,7 +44,7 @@ export class Geo{
     const dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz),ux=dx/L,uz=dz/L,nx=-uz,nz=ux,s=h/hw,W=hw+ov; const A=[a[0]-ux*ov*.6,a[1]-uz*ov*.6],B=[b[0]+ux*ov*.6,b[1]+uz*ov*.6];
     for(const k of[-1,1]) this.poly([[A[0]+nx*W*k,y-ov*s,A[1]+nz*W*k],[B[0]+nx*W*k,y-ov*s,B[1]+nz*W*k],[B[0],y+h,B[1]],[A[0],y+h,A[1]]],norm([nx*k*s,1,nz*k*s])); }
   gableEnd(a,dir,hw,y,h){ const nx=-dir[1],nz=dir[0]; this.poly([[a[0]-nx*hw,y,a[1]-nz*hw],[a[0]+nx*hw,y,a[1]+nz*hw],[a[0],y+h,a[1]]],[dir[0],0,dir[1]]); }
-  mesh(material){ const g=new THREE.BufferGeometry(),n=this.n; g.setAttribute('position',new THREE.BufferAttribute(this.P.slice(0,n*3),3));g.setAttribute('normal',new THREE.BufferAttribute(this.N.slice(0,n*4),4,true));g.setAttribute('aUv',new THREE.BufferAttribute(this.T.slice(0,n*2),2));g.setAttribute('color',new THREE.BufferAttribute(this.C.slice(0,n*4),4,true));g.setAttribute('aL',new THREE.Float16BufferAttribute(this.L.slice(0,n*4),4));g.setIndex(new THREE.BufferAttribute(this.I.slice(0,this.m),1)); g.computeBoundingSphere(); const m=new THREE.Mesh(g,material); m.castShadow=m.receiveShadow=true; m.matrixAutoUpdate=false; return m; }
+  mesh(material){ const g=new THREE.BufferGeometry(),n=this.n; g.setAttribute('position',new THREE.BufferAttribute(this.P.slice(0,n*3),3));g.setAttribute('normal',new THREE.BufferAttribute(this.N.slice(0,n*4),4,true));g.setAttribute('aUv',new THREE.BufferAttribute(this.T.slice(0,n*2),2));g.setAttribute('color',new THREE.BufferAttribute(this.C.slice(0,n*4),4,true));g.setAttribute('aL',demis(this.L.slice(0,n*4),4));g.setIndex(new THREE.BufferAttribute(this.I.slice(0,this.m),1)); g.computeBoundingSphere(); const m=new THREE.Mesh(g,material); m.castShadow=m.receiveShadow=true; m.matrixAutoUpdate=false; return m; }
 }
 export const norm=v=>{ const l=Math.hypot(...v)||1; return v.map(a=>a/l); };
 export function area(r){ let a=0; for(let i=0;i<r.length;i++){ const p=r[i],q=r[(i+1)%r.length]; a+=p[0]*q[1]-q[0]*p[1]; } return a/2; }
