@@ -1,5 +1,6 @@
 import { pitti, tailleur } from './pitti.js';
 import { eglises } from './eglises.js';
+import { bigallo } from './bigallo.js';
 import { odeon, bistrot } from './odeon.js';
 import { palaisNobles, blason, frontispice, parterres, sanLorenzo } from './palais.js';
 import { pontVecchio, portique } from './pontevecchio.js';
@@ -127,7 +128,7 @@ export function buildLandmarks({S,W,scene,addWin,details}){
     { // piazza de' Pitti : deux grands champs de petits paves bruns, bordes de dalles, de part et d'autre de l'allee du portail
       const A=[-355.6,554.7],L=172.7,u=[-.8524,.5229],n=[-.5229,-.8524],P=(s,o)=>[A[0]+u[0]*s+n[0]*o,A[1]+u[1]*s+n[1]*o];
       for(const [s0,s1] of[[20,L/2-4.5],[L/2+4.5,L-20]]){ const q=(d)=>[P(s0+d,16+d),P(s1-d,16+d),P(s1-d,46-d),P(s0+d,46-d)],c=P((s0+s1)/2,31),g=S(c[0],c[1]); g.mat(LAY.marble,[.36,.35,.32]).cap(q(0),.030);g.mat(LAY.plaster,[.150,.122,.092]).cap(q(.55),.040); W.steps.push({x:c[0],z:c[1],c:u[0],s:u[1],w:(s1-s0)/2,d:15,h:.038}); } }
-    parterres({S,W}); palaisNobles({S,W,statues}); odeon({S,W,scene,statues}); bistrot({W,scene}); eglises({S,W,statues}); }
+    parterres({S,W}); palaisNobles({S,W,statues}); odeon({S,W,scene,statues}); bistrot({W,scene}); eglises({S,W,statues}); bigallo({S,W,statues}); }
   // ================= PONTS
   for(const b of W.bridges){ if(b.n==='vecchio'){ pontVecchio({b,g:S((b.A[0]+b.B[0])/2,(b.A[1]+b.B[1])/2),W,statues,addWin,details}); portique({b,S,W,statues,addWin}); continue; } const pv=b.n==='vecchio',g=S((b.A[0]+b.B[0])/2,(b.A[1]+b.B[1])/2),u=b.u,n=[-u[1],u[0]]; const P=(t,o,)=>[b.A[0]+u[0]*t+n[0]*o,b.A[1]+u[1]*t+n[1]*o]; const c=b.n==='grazie'?[.46,.42,.35]:[.42,.34,.23]; const na=b.n==='grazie'?5:b.n==='carraia'?5:3,pr=pv?6:5,w=(b.L-10-pr*(na-1))/na; const arcs=[]; for(let i=0;i<na;i++){ const s=5+i*(w+pr); arcs.push({s0:s,s1:s+w,spring:pv?-4.3:-4.2,rise:pv?3.7:b.n==='grazie'?3.3:3.5}); }
     const HW=b.hw; g.mat(b.n==='grazie'?LAY.marble:LAY.oldstone,c); g.archWall(P(0,HW),P(b.L,HW),-9,s=>W.deck(b,s)-.02,arcs,2*HW,24); for(let i=1;i<na;i++){ const s=5+i*(w+pr)-pr/2; for(const k of[-1,1]){ const a=P(s-pr/2,HW*k),d=P(s+pr/2,HW*k),e=P(s,(HW+3.2)*k); const r=cw([a,d,e]); g.prism(r,-9,-1.6,false); const t=P(s,HW*k); for(let q=0;q<3;q++) g.poly([[r[q][0],-1.6,r[q][1]],[r[(q+1)%3][0],-1.6,r[(q+1)%3][1]],[t[0],-.2,t[1]]],null); } }

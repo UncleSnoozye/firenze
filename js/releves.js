@@ -105,6 +105,10 @@ export const RELEVES={
   '541408518':{h:22.0,c:'#dcc58e',rc:'#9a958a',rl:'bossage',g0:5.6,et:'qpnn',f:4,v:VT,sp:3.1,r:'b',co:1},
   '541408520':{h:18.0,c:'#e3d1a8',rc:'#9b978d',rl:'pierre',g0:5.2,et:'qnn',f:4,v:'#565149',sp:3.2,r:'d',bd:1},
   '307174628':{h:24.5,c:'#8f816b',l:'pierre',rc:'#847660',rl:'bossage',g0:6.6,et:'naan',f:5,v:'#3b332c',sp:3.1,r:'b',bd:1},
+  // ---- le Bigallo (facades modelees dans bigallo.js) et le palais a gauche de San Lorenzo
+  '166821304':{h:13.2,c:'#b9a583',rc:'#cfc8b6',g0:6.5,et:'n',f:3,v:0,bd:0},
+  '307153309':{c:'#e6ddc6',rc:'#b59a6e',g0:7.0,et:'nn',f:2,v:0,sp:3.2,r:'d',bd:1},
+  '495259318':{c:'#e6ddc6',rc:'#b59a6e',g0:7.0,et:'nn',f:2,v:0,sp:3.2,r:'d',bd:1},
   // ---- via dei Calzaiuoli
   '234429576':{c:'#a08a66',l:'pierre',g0:5,et:'',f:3,v:0,bd:0}, // San Carlo dei Lombardi, tout en pietraforte
   '542316315':{c:'#e6dcc2',rc:'#8a7657',rl:'pierre',g0:7.0,et:'psnn',f:3,v:'#573028',sp:2.9,r:'a',bd:1},
