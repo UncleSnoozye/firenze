@@ -96,7 +96,9 @@ export function loger(d,force){ const t0=performance.now(); const pris=i=>W.joue
 function vider(I){ retirer(I);scene.remove(I.groupe);I.groupe.traverse(q=>{if(q.isMesh)q.geometry.dispose();}); }
 let pose=null; function poser(I){ if(pose===I)return;pose=I; const L=I.lumieres.slice(0,12); for(let i=0;i<12;i++){ const q=L[i];U.uLg.value[i].set(...(q?q.slice(0,4):[0,0,0,0]));if(q)U.uLr.value[i].set(...piece(I,q[4])); } }
 function piece(I,[a,b,c,d]){ const ox=(I.x0+I.x1)/2,s=I.sens;const p=[s*a+ox,s*c+ox];return[Math.min(...p),Math.min(b,d),Math.max(...p),Math.max(b,d)]; }
-const matSol=k=>sols[k]??=lit(new THREE.MeshStandardMaterial({map:sol(k),roughness:k==='parquet'?.42:k==='damier'||k==='graniglia'?.28:.62,envMapIntensity:.8}),{key:'logisSol'});
+export const oublieLampes=()=>{pose=null;};
+export const imagesLogis=()=>matI??=lit(new THREE.MeshStandardMaterial({map:imgs??=tableaux(),roughness:.75,envMapIntensity:.6}),{key:'logisIm'});
+export const matSol=k=>sols[k]??=lit(new THREE.MeshStandardMaterial({map:sol(k),roughness:k==='parquet'?.42:k==='damier'||k==='graniglia'?.28:.62,envMapIntensity:.8}),{key:'logisSol'});
 const matCour=i=>cours[i]??=new THREE.MeshBasicMaterial({map:(t=>{t.wrapS=THREE.MirroredRepeatWrapping;t.needsUpdate=true;return t;})(cour(i)),fog:false,side:THREE.DoubleSide});
 // ------------------------------------------------------------------ la porte dans la rue : un vestibule en trompe-l'oeil, dont la profondeur est ecrasee juste devant le mur
 const SE={value:new THREE.Vector4(0,0,0,1)}; let vest=null;
@@ -111,5 +113,5 @@ function indexer(){ grille_=new Map(); const Mo=W.interieurs.filter(I=>!I.logis)
 export const portesLogis=()=>{if(!grille_)indexer();return[...grille_.values()].flat();};
 W.porteProche=(x,z,R)=>{ if(x>900)return null;if(!grille_)indexer(); let m=null,b=R; const a=Math.floor(x/8),c=Math.floor(z/8); for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(const d of grille_.get((a+i)+','+(c+j))||[]){const e=Math.hypot(d.x+S(d.yaw)*.5-x,d.z+C(d.yaw)*.5-z);if(e<b){b=e;m=d;}} return m&&{b,logis:1,porte:{x:m.x,z:m.z,n:[S(m.yaw),C(m.yaw)],yaw:m.yaw},creer:()=>loger(m)}; };
 W.preparerPorte=I=>{ if(I.porte.d)ouvrir(I.porte.d); };
-export function buildLogis(sc){ scene=sc;imgs=tableaux();matI=lit(new THREE.MeshStandardMaterial({map:imgs,roughness:.75,envMapIntensity:.6}),{key:'logisIm'}); for(const k of['cotto','parquet','graniglia'])matSol(k); }
+export function buildLogis(sc){ scene=sc;imagesLogis(); for(const k of['cotto','parquet','graniglia'])matSol(k); }
 export function majLogis(){ if(!vest)return; const P=PORTES.logis;vest.G.visible=P.k>0||P.but>0; }
