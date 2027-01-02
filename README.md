@@ -7,6 +7,7 @@ Une balade en 3D dans le centre de Florence, à pied, en calèche, en vespa ou p
 - Le centre historique d'après le plan réel d'OpenStreetMap : rues, places, quais de l'Arno, collines.
 - Quatre photomatons argentiques Fotoautomatica : on s'installe, on choisit ses poses, et la bande de quatre photos tombe dans la fente.
 - L’Hôtel Duomo, face à la cathédrale : ascenseur, réception et bar au premier étage, quatre chambres et deux suites avec balcon sur le dôme. L’intérieur est imaginé.
+- Small Blender-made details everywhere: carved front doors that really open, lion-head knockers, intercoms and house numbers, set café tables and dishes, glazed street shrines, cast-iron drinking fountains.
 - Des intérieurs à visiter : le Duomo, le Baptistère, Santa Croce, Santa Maria Novella, le Palazzo Vecchio, le Giunti Odeon, des boutiques, et les maisons et appartements avec leurs habitants.
 - Une ville vivante : passants, terrasses, marché, manège, calèches, taxis, pigeons, chiens et chats, heure réglable du matin à la nuit.
 - Une promenade à deux, entre deux PC de la même maison (version installée).

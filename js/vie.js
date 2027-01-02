@@ -11,14 +11,14 @@ const O=new THREE.Object3D(),M=new THREE.Matrix4(),N=new THREE.Matrix4(),Q=new T
 const NOM=n=>crowd.PP.findIndex(p=>p.n===n);
 let L={},X=[],T=[],scan=0,scene,dire=()=>{},rythme=0;
 export function buildVie(sc,opt={}){ scene=sc; dire=opt.dire||dire; const l=(n,g,cap,o=true)=>L[n]=new Lot(sc,g,cap,o);
-  l('couvert',leger(MOD.couvert(),.006),90,false);l('pizza',MOD.pizza(),40,false);{ const m=new Mod(),A='#c4c6c8',o={me:.9,ro:.25}; m.tube([[0,0,-.09],[0,.004,0],[0,0,.075]],.0028,A,{...o,s:3}).box(.020,.003,.030,0,-.001,.088,A,o);for(const q of[-.0075,-.0025,.0025,.0075])m.box(.0026,.002,.034,q,0,.118,A,o); l('fourchette',m.geo(),40,false); } l('verre',MOD.verre(),90,false);l('spritz',MOD.spritz(),60,false);l('tasse',leger(MOD.tasse(),.005),50,false);l('tasseN',leger(MOD.tasse(1),.005),40,false);l('soucoupe',MOD.soucoupe(),40,false);l('plateau',MOD.plateau(),14);
+  l('couvert',MOD.couvert(),60,false);l('pizza',MOD.pizza(),30,false);l('bruschette',MOD.bruschette(),30,false);l('tagliere',MOD.tagliere(),30,false);l('aperitivo',MOD.aperitivo(),40,false);{ const m=new Mod(),A='#c4c6c8',o={me:.9,ro:.25}; m.tube([[0,0,-.09],[0,.004,0],[0,0,.075]],.0028,A,{...o,s:3}).box(.020,.003,.030,0,-.001,.088,A,o);for(const q of[-.0075,-.0025,.0025,.0075])m.box(.0026,.002,.034,q,0,.118,A,o); l('fourchette',m.geo(),40,false); } l('verre',MOD.verre(),90,false);l('spritz',MOD.spritz(),60,false);l('tasse',leger(MOD.tasse(),.005),50,false);l('tasseN',leger(MOD.tasse(1),.005),40,false);l('soucoupe',MOD.soucoupe(),40,false);l('plateau',MOD.plateau(),14);
   { const m=new Mod(); m.loft([[0,-.02,.0,.165,.115],[0,-.18,.0,.185,.135],[0,-.42,.012,.20,.15],[0,-.52,.016,.205,.155]],'#1b1b1d',{ro:.9,n:20}); l('tablier',m.geo(),14); }
   { const m=new Mod(); m.lat([[.026,0],[.036,.03],[.030,.10],[.030,.105],[.005,.105]],0,0,0,'#f4f1ea',{ro:.5,n:14}); l('gobelet',m.geo(),30,false); }
 }
 // ---- objets tenus : position dans le repere de la main
 export const main=(a,S,dx,dy,dz,rx=0,ry=0,rz=0)=>{ const h=crowd.PP[a.p].rig,k=h.B['hand'+S],j=boneMatrix(a,k,N); return N.multiply(M.makeTranslation(j.x,j.y,j.z)).multiply(M.makeRotationFromQuaternion(Q.copy(h.A[k]).invert())).multiply(M.makeTranslation(dx,dy,dz)).multiply(M.makeRotationFromEuler(E.set(rx,ry,rz))); };
 const E=new THREE.Euler(),V=new THREE.Vector3();
-const MENU={cr:['spritz','tasse','verre'],r:['couvert','pizza','couvert']};
+const MENU={cr:['spritz','tasse','verre'],r:['couvert','pizza','couvert','bruschette','tagliere']};
 const assis=(c,t)=>{ const a=newAgent(c.x+Math.sin(c.yaw)*.03,c.z+Math.cos(c.yaw)*.03,{st:'sit'}); a.y=W.height(c.x,c.z);a.yaw=c.yaw;a.bag=null;a.clip=CL.sit;a.v=0;a.table=t;a.tc=2+R()*9;a.ch=c; return a; };
 // a deux, une terrasse deja garnie chez l'autre joueur est reprise telle quelle : memes clients, memes plats
 function ouvrir(t,h){ t.g=troupe(cleDe('t',t),t.x,t.z,{creer:()=>{garnir(t,h);return t.gens;},
@@ -28,7 +28,7 @@ function ouvrir(t,h){ t.g=troupe(cleDe('t',t),t.x,t.z,{creer:()=>{garnir(t,h);re
 function etale(t,X){ X.b.forEach((q,i)=>{const b=t.tables[i];if(b){b.plats=q[0];b.boit=q[1];b.att=q[2];b.vide=q[3];}});X.s.forEach((q,i)=>{const a=t.serv[i];if(a){a.plat=q[0];a.pose=q[1];a.charge=q[2];}}); }
 function garnir(t,h){ // garnit une terrasse
   const midi=h>11.6&&h<14.8,soir=h>18.8&&h<23.2,cafe=h>7.5&&h<24,occ=!cafe?0:midi||soir?.80:.52; t.gens=[];t.serv=[]; for(const b of t.tables){ b.plats=[null,null];b.boit=[null,null];b.att=0;b.qui=[];
-    if(R()<occ){ const n=R()<.80?2:1,rep=b.nappe&&(midi||soir)||R()<(midi||soir?.5:.1); for(let i=0;i<n;i++){ const c=b.ch[(i+(n===1&&R()<.5?1:0))%2],a=assis(c,b);a.i=b.ch.indexOf(c);b.qui.push(a);t.gens.push(a); if(R()<.86){ b.boit[a.i]=rep?'verre':pick(MENU.cr);if(rep&&R()<.8)b.plats[a.i]=pick(MENU.r); } else b.att=1; a.rep=rep; } } }
+    if(R()<occ){ const n=R()<.80?2:1,rep=b.nappe&&(midi||soir)||R()<(midi||soir?.5:.1); for(let i=0;i<n;i++){ const c=b.ch[(i+(n===1&&R()<.5?1:0))%2],a=assis(c,b);a.i=b.ch.indexOf(c);b.qui.push(a);t.gens.push(a); if(R()<.86){ b.boit[a.i]=rep?'verre':pick(MENU.cr);if(rep&&R()<.8)b.plats[a.i]=pick(MENU.r); else if(b.boit[a.i]==='spritz'&&R()<.7)b.plats[a.i]='aperitivo'; } else b.att=1; a.rep=rep; } } }
   if(t.gens.length){ const n=t.tables.length>=8?2:1; for(let i=0;i<n;i++){ const e=n>1?(i?-.62:.62):0,a=newAgent(t.x+t.nx*.7+t.ux*e,t.z+t.nz*.7+t.uz*e,{st:'serv',p:NOM(SERV[(R()*SERV.length)|0])}); a.T=[.62,.62,.62];a.bag=null;a.cv=a.lu=0;a.yaw=t.yaw;a.tq=1+R()*8+i*6;a.et='porte';a.v=0;a.sc*=1;a.y=W.height(a.x,a.z);a.cote=e;t.serv.push(a);t.gens.push(a); } } }
 const SERV=['h06','h11','g02','h08'];
 const vers=(a,x,z,v,dt)=>{ const dx=x-a.x,dz=z-a.z,d=Math.hypot(dx,dz); const w=ang(Math.atan2(dx,dz)-a.yaw); a.yaw+=Math.max(-3.4*dt,Math.min(3.4*dt,w*dt*7)); const want=d<.12?0:Math.min(v,d*2.2+.12)*Math.max(.15,Math.cos(w)); a.v+=(want-a.v)*(1-Math.exp(-dt*6)); const s=Math.min(d,a.v*dt); if(Math.abs(w)<1.2){a.x+=dx/(d||1)*s;a.z+=dz/(d||1)*s;} return d<.14; };

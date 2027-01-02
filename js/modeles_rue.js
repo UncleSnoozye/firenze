@@ -4,7 +4,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { Mod, G, donneAtlas } from './modeles.js';
 import { rng } from './materials.js';
 // ------------------------------------------------------------ atlas 16 x 16 cases de 128 px
-export const A={mag:0,journal:32,carte:48,sac:80,foulard:96,ceinture:112,signe:128,plaque:144,tee:160,aimant:176,menu:192,osier:208,fleur:209};
+export const A={mag:0,journal:32,carte:48,sac:80,foulard:96,ceinture:112,signe:128,plaque:144,tee:160,aimant:176,menu:192,osier:208,fleur:209,civico:216,telefono:213};
 export function atlas(){ const S=2048,c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d'),r=rng(4411),P=a=>a[(r()*a.length)|0]; g.fillStyle='#777';g.fillRect(0,0,S,S);
   const cs=(i,l,h,f)=>{ g.save();g.translate((i%16)*128,((i/16)|0)*128);g.beginPath();g.rect(0,0,128*l,128*h);g.clip();f(128*l,128*h);g.restore(); };
   const T=(t,x,y,p,col,f='Arial',a='center')=>{ g.fillStyle=col;g.font=`${p}px ${f}`;g.textAlign=a;g.fillText(t,x,y); };
@@ -26,6 +26,8 @@ export function atlas(){ const S=2048,c=document.createElement('canvas');c.width
   for(let i=0;i<4;i++)cs(A.menu+i,1,1,(w,h)=>{ g.fillStyle=i%2?'#26302a':'#f1ead8';g.fillRect(0,0,w,h);const k=i%2?'#efe8d6':'#5a2018';T('MENU',64,22,20,k,'Georgia');['Ribollita','Pappardelle','Bistecca','Tagliere','Tiramisù','Chianti'].forEach((t,q)=>{T(t,12,42+q*14,11,k,'Georgia','left');T(''+(6+((r()*18)|0)),114,42+q*14,11,k,'Georgia');}); });
   cs(A.osier,1,1,(w,h)=>{ g.fillStyle='#8a6034';g.fillRect(0,0,w,h);for(let y=0;y<16;y++)for(let x=0;x<16;x++){g.fillStyle=(x+y)%2?'#c69a5c':'#a87a42';g.fillRect(x*8+.5,y*8+1,7,6);} });
   for(let i=0;i<4;i++)cs(A.fleur+i,1,1,(w,h)=>{ g.fillStyle='#2f4a1c';g.fillRect(0,0,w,h);for(let k=0;k<160;k++){g.fillStyle=k<90?P(['#3d5a22','#4f6f2b','#2f4a1c','#6c8a3a']):P([['#c8323f','#e06070'],['#f0e8e0','#fff'],['#e0b020','#f0d050'],['#d86aa0','#f0a0c8']][i]);g.beginPath();g.ellipse(r()*w,r()*h,k<90?9:6,k<90?4:6,r()*3,0,7);g.fill();} });
+  cs(A.telefono,3,1,(w,h)=>{ g.fillStyle='#c2352b';g.fillRect(0,0,w,h);T('TELEFONO',w/2,84,58,'#fbf7ee'); });
+  for(let i=0;i<40;i++)cs(A.civico+i,1,1,(w,h)=>{ g.fillStyle='#f4f2ea';g.fillRect(0,0,w,h);g.strokeStyle='#23418a';g.lineWidth=5;g.strokeRect(6,6,w-12,h-12);const n=1+(i*37+(i>>2)*11)%98;g.save();g.translate(64,0);g.scale(.72,1);T(n+(i%9===4?'A':''),0,98,92,'#1f3a80','Georgia');g.restore(); });
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.flipY=false;t.anisotropy=8;donneAtlas(t);return t; }
 // ------------------------------------------------------------ outils
 const CH={me:.95,ro:.14},NO='#121314',PL='#1b1c1e';
