@@ -58,8 +58,9 @@ export function foyer({g,obj,im,pose,balaye,quad,X,E,LAMPES,Geo,loc,rang,bois,le
     g.mat(LAY.plaster,CF).archWall([X(c+wi),ZS],[X(c-wi),ZS],0,5.15,[{s0:wi-1.60,s1:wi+1.60,spring:3.10,rise:1.45}],.34); { const k=courbe(1.76,1.52,3.10,1.60);bandeau((s,t,h)=>{const p=k.at(s);return[cx+p[0]-p[2]*t*.24,p[1]-p[3]*t*.24,ZS-.012-h];},k.L,.24,.018,p=>[p[0],p[1],p[2]-9],.021,12); }
     // imposte : grille, rosace, le jour de la rue
     quad(im.rue,[[X(c-1.6),3.1,ZS+.33],[X(c+1.6),3.1,ZS+.33],[X(c+1.6),4.6,ZS+.33],[X(c-1.6),4.6,ZS+.33]],[0,0,-1],[[0,.78],[1,.78],[1,1],[0,1]]); obj.mat(LAY.plaster,FER);for(let i=-10;i<=10;i++){const x=i*.148,h=1.45*Math.sqrt(1-(x/1.6)**2);obj.box(X(c+x),3.1,ZS+.28,.016,h,.02);}for(let j=0;j<10;j++){const y=.07+j*.148,w=1.6*Math.sqrt(Math.max(0,1-(y/1.45)**2));obj.box(cx,3.1+y,ZS+.28,2*w,.016,.02);}pose('rosette',cx,3.72,ZS+.25,PI,3.2,FER);
-    // soubassement de bardiglio
-    for(const s of[-1,1]){ dado([[X(c+s*wi),0,ZI+.022],[X(c+s*(wn-.0)),0,ZI+.022],[X(c+s*wn),1.45,ZI+.022],[X(c+s*wi),1.45,ZI+.022]],[0,0,1]);dado([[X(c+s*wn),0,ZI+.022],[X(c+s*wn),0,ZI-.16],[X(c+s*wn),1.45,ZI-.16],[X(c+s*wn),1.45,ZI+.022]],[-s,0,0]);dado([[X(c+s*wi),0,ZS-.022],[X(c+s*1.6),0,ZS-.022],[X(c+s*1.6),1.45,ZS-.022],[X(c+s*wi),1.45,ZS-.022]],[0,0,-1]);
+    // soubassement de bardiglio ; 2 cm devant l'enduit, jamais dans le meme plan (sinon les deux clignotent)
+    const wm=wn-.02;
+    for(const s of[-1,1]){ dado([[X(c+s*wi),0,ZI+.022],[X(c+s*wm),0,ZI+.022],[X(c+s*wm),1.45,ZI+.022],[X(c+s*wi),1.45,ZI+.022]],[0,0,1]);dado([[X(c+s*wm),0,ZI+.022],[X(c+s*wm),0,ZI-.16],[X(c+s*wm),1.45,ZI-.16],[X(c+s*wm),1.45,ZI+.022]],[-s,0,0]);obj.mat(LAY.plaster,[.30,.33,.36]);quad(obj,[[X(c+s*wm),1.45,ZI+.022],[X(c+s*wn),1.45,ZI+.022],[X(c+s*wn),1.45,ZI-.16],[X(c+s*wm),1.45,ZI-.16]],[0,1,0]);dado([[X(c+s*wi),0,ZS-.022],[X(c+s*1.6),0,ZS-.022],[X(c+s*1.6),1.45,ZS-.022],[X(c+s*wi),1.45,ZS-.022]],[0,0,-1]);
       g.mat(LAY.marble,PSG.map(v=>v*1.25));g.box(X(c+s*(wi+wn)/2),1.45,ZI+.02,wi-wn,.055,.07);g.box(X(c+s*(wi+1.6)/2),1.45,ZS-.02,wi-1.6,.055,.07); }
     tambour(c);lanterne(c);if(c)fontaine(c); }
   // ================= arcs doubleaux et leurs pilastres
