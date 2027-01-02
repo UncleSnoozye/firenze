@@ -22,7 +22,16 @@ export const MORCEAUX={
   forme:[['A','m'],['B','m'],['A','a'],['B','ma'],['A','ma']] },
  notturno:{ titre:'Notturno',u:.36,mes:8,style:'nocturne',
   A:['D Bm G A7 D F#m G A7 Bm F#m G D Em A7 D D',S('F#5/6 E5/2 D5/6 C#5/2 B4/4 D5/4 E5/8 F#5/3 G5/1 A5/4 C#5/4 F#5/4 G5/3 F#5/1 D5/4 E5/8 D5/4 F#5/4 A5/4 F#5/2 C#5/2 B4/2 D5/2 G5/4 F#5/6 D5/2 G5/3 F#5/1 E5/2 B4/2 C#5/3 D5/1 E5/4 D5/8 -/8')],
-  forme:[['A','g'],['A','gm']] } };
+  forme:[['A','g'],['A','gm']] },
+ // swing a quatre temps, guitare en pompe ; la derniere reprise monte d'un ton
+ allegria:{ titre:'Allegria',u:.225,mes:8,style:'pompe',sec:1,
+  I:['C G7 C G7',S('-/8 -/8 -/8 -/4 G4/1 A4/1 B4/1 D5/1')],
+  A:['C C Dm G7 Dm G7 C G7',S('E5/2 G5/1 A5/1 G5/2 E5/2 C5/1 D5/1 E5/2 G5/4 F5/2 A5/1 C6/1 A5/2 F5/2 D5/1 E5/1 F5/2 B4/4 D5/1 F5/1 A5/2 G5/1 F5/1 D5/2 B4/1 D5/1 F5/2 E5/1 D5/1 B4/2 C5/2 E5/2 G5/2 C6/2 B5/1 A5/1 G5/2 D5/2 -/2')],
+  C:['C C Dm G7 Dm G7 C C',S('E5/2 G5/1 A5/1 G5/2 E5/2 C5/1 D5/1 E5/2 G5/4 F5/2 A5/1 C6/1 A5/2 F5/2 D5/1 E5/1 F5/2 B4/4 D5/1 F5/1 A5/2 C6/1 A5/1 F5/2 B5/1 A5/1 G5/2 F5/1 D5/1 B4/2 C5/1 E5/1 G5/1 A5/1 G5/2 E5/2 C5/6 -/2')],
+  B:['Am E7 Am A7 Dm Am Em A7',S('A5/3 E5/1 C5/2 E5/2 G#5/3 E5/1 B4/4 C5/1 D5/1 E5/2 A5/2 C6/2 C#6/4 A5/2 G5/2 F5/3 G5/1 A5/2 F5/2 E5/3 D5/1 C5/4 G5/1 A5/1 B5/2 G5/2 E5/2 C#6/4 A5/1 B5/1 C#6/2')],
+  D:['D D Em A7 Em A7 D D',S('F#5/2 A5/1 B5/1 A5/2 F#5/2 D5/1 E5/1 F#5/2 A5/4 G5/2 B5/1 D6/1 B5/2 G5/2 E5/1 F#5/1 G5/2 C#5/4 E5/1 G5/1 B5/2 D6/1 B5/1 G5/2 C#6/1 B5/1 A5/2 G5/1 E5/1 C#5/2 D5/1 F#5/1 A5/1 B5/1 A5/2 F#5/2 D5/6 -/2')],
+  Z:['G A7 D D',S('B5/1 A5/1 G5/2 B5/2 D6/2 C#6/1 B5/1 A5/2 E5/4 D5/1 F#5/1 A5/1 D6/5 -/8')],
+  forme:[['I','m'],['A','m'],['C','ma'],['B','a'],['D','ma'],['Z','ma']] } };
 
 // ---------- partition -> liste de notes {t,d,n,v,i}
 export function partition(nom,R){ const M=MORCEAUX[nom],E=[],u=M.u,B=M.mes*u,h=()=>(R()-.5)*.014; const add=(t,d,n,v,i)=>E.push({t:Math.max(0,t+h()),d,n,v:v*(.88+R()*.24),i}); let T=M.sec?0:.15;
@@ -30,11 +39,12 @@ export function partition(nom,R){ const M=MORCEAUX[nom],E=[],u=M.u,B=M.mes*u,h=(
     if(last){ add(t,B*1.6,bass(C),.75,'b');V.forEach((n,i)=>add(t+i*.045,B*1.7,n,.5,'g'));return; }
     if(sty==='valse'||sty==='fete'){ if(sty==='fete')for(let q=0;q<6;q++)add(t+q*u,.1,0,q===0?.10:q===2||q===4?.20:.07,'t'); add(t,u*2.2,bass(C,b%2),.72*f,'b');for(const q of[2,4])V.slice(1).forEach((n,i)=>add(t+q*u+i*.011,u*1.5,n,(q===2?.40:.33)*f,'g')); }
     else if(sty==='tarantelle'){ add(t,u*2,bass(C),.62*f,'b');add(t+3*u,u*2,bass(C,1),.5*f,'b');for(const q of[1,2,4,5])V.slice(1).forEach((n,i)=>add(t+q*u+i*.007,u*.9,n,(q%3===2?.30:.20)*f,'g'));for(let q=0;q<6;q++)add(t+q*u,.1,0,(q%3?.10:.24)*k,'t'); }
+    else if(sty==='pompe'){ for(const q of[0,4]){add(t+q*u,u*2.6,bass(C,q?1:0),.70*f,'b');add(t+q*u,u*.9,V[0],.22*f,'g');} for(const q of[2,6])V.slice(1).forEach((n,i)=>add(t+q*u+i*.008,u*.75,n,.42*f,'g')); add(t+7*u+u*.32,u*.5,V[2],.16*f,'g'); for(const q of[2,6])add(t+q*u,.1,0,.16*k,'t');for(const q of[3,7])add(t+(q+.32)*u,.1,0,.07*k,'t'); }
     else if(sty==='barcarolle'){ add(t,u*5,bass(C),.60,'b');[0,1,2,3,2,1].forEach((j,q)=>add(t+q*u,u*2.6,V[j],q?.34:.42,'g')); }
     else { add(t,u*7,bass(C),.50,'b');[0,1,2,3,2,3,2,1].forEach((j,q)=>add(t+q*u,u*3,V[j],.27,'g')); } };
   const intro=M[M.forme[0][0]][0].split(' ');if(!M.sec)for(let i=0;i<2;i++){accomp(intro[0],T,i,.6);T+=B;}
-  M.forme.forEach(([s,v],fi)=>{ const[acc,mel,sty]=M[s],ch=acc.split(' '),fin=fi===M.forme.length-1;ch.forEach((c,b)=>accomp(c,T+b*B,b,Math.min(1,.5+fi*.25),fin&&b===ch.length-1,sty)); let t=T,q=0; for(const[n,d]of mel){ if(n!==null){ const c=chord(ch[Math.min(ch.length-1,q/M.mes|0)]),ph=.80+.20*Math.sin(Math.PI*((q/M.mes%4)/4)),D=d*u*(fin&&q+d>=ch.length*M.mes?1.8:1); let lo=n-3;while(!c.q.some(i=>(c.r+i)%12===lo%12))lo--;
-      if(v.includes('m'))add(t,D,n,.62*ph,'m');if(v.includes('a')){add(t,D*.97,v.includes('m')?lo:n,.42*ph,'a');if(!v.includes('m')&&d>=3)add(t,D*.97,lo,.24*ph,'a');}if(v.includes('g')){add(t,D*1.5,v==='gm'?n-12:n,.72*ph,'g');if(d>=3&&v==='g')add(t+.02,D*1.3,lo,.34*ph,'g');} } t+=d*u;q+=d; } T+=ch.length*B; });
+  M.forme.forEach(([s,v],fi)=>{ const[acc,mel,sty]=M[s],ch=acc.split(' '),fin=fi===M.forme.length-1;ch.forEach((c,b)=>accomp(c,T+b*B,b,Math.min(1,.5+fi*.25),fin&&b===ch.length-1,sty)); let t=T,q=0; for(const[n,d]of mel){ const t0=t;if(M.style==='pompe'&&q%2===1)t+=.30*u; if(n!==null){ const c=chord(ch[Math.min(ch.length-1,q/M.mes|0)]),ph=.80+.20*Math.sin(Math.PI*((q/M.mes%4)/4)),D=d*u*(fin&&q+d>=ch.length*M.mes?1.8:1); let lo=n-3;while(!c.q.some(i=>(c.r+i)%12===lo%12))lo--;
+      if(v.includes('m'))add(t,D,n,.62*ph,'m');if(v.includes('a')){add(t,D*.97,v.includes('m')?lo:n,.42*ph,'a');if(!v.includes('m')&&d>=3)add(t,D*.97,lo,.24*ph,'a');}if(v.includes('g')){add(t,D*1.5,v==='gm'?n-12:n,.72*ph,'g');if(d>=3&&v==='g')add(t+.02,D*1.3,lo,.34*ph,'g');} } t=t0+d*u;q+=d; } T+=ch.length*B; });
   return{E,fin:T+3.2}; }
 
 // ---------- instruments
@@ -59,6 +69,6 @@ const lire=()=>{try{const v=parseFloat(localStorage.getItem('firenze.musique'));
 export class Musique{ constructor(c,dest){ this.c=c;this.g=c.createGain();this.g.gain.value=0;this.g.connect(dest);this.vol=lire();this.prev=this.vol||.55;this.at=c.currentTime+2.5;this.cur=null;this.last=null;this.duck=1; try{this.w=new Worker(new URL('./musique.js',import.meta.url),{type:'module'});this.w.onmessage=e=>this.joue(e.data);this.w.onerror=()=>{this.w=null;};}catch(e){this.w=null;} }
   set(v){ this.vol=v;if(v>0)this.prev=v;try{localStorage.setItem('firenze.musique',v);}catch(e){} }
   toggle(){ this.set(this.vol>0?0:this.prev);return this.vol>0; }
-  choix(h){ const L=h<6||h>=22?['notturno','sera']:h<11?['mercato','passeggiata']:h<17.5?['passeggiata','mercato','sera']:['sera','passeggiata','notturno'];const o=L.filter(n=>n!==this.last);return this.last===null?L[0]:o[Math.random()*o.length|0]; }
+  choix(h){ const L=h<6||h>=22?['notturno','sera']:h<11?['mercato','passeggiata']:h<17.5?['passeggiata','allegria','mercato','sera']:['sera','passeggiata','notturno'];const o=L.filter(n=>n!==this.last);return this.last===null?L[0]:o[Math.random()*o.length|0]; }
   joue({nom,o}){ this.att=0;const b=this.c.createBuffer(2,o[0].length,SR);o.forEach((x,i)=>b.copyToChannel(x,i));const s=this.c.createBufferSource();s.buffer=b;s.connect(this.g);s.onended=()=>{s.disconnect();if(this.cur===s){this.cur=null;this.at=this.c.currentTime+14+Math.random()*22;}};s.start(this.c.currentTime+.1);this.cur=s;this.last=nom;this.onTitre&&this.vol>0&&this.onTitre(MORCEAUX[nom].titre); }
   update(h,dedans){ const t=this.c.currentTime;this.g.gain.setTargetAtTime(this.vol*this.vol*(dedans===2?.12:dedans?.55:.8),t,.5);if(this.w&&!this.cur&&!this.att&&this.vol>0&&t>this.at){this.att=1;this.w.postMessage({nom:this.choix(h),graine:Math.random()*1e9|0});} } }
